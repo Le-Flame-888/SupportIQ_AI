@@ -1,0 +1,265 @@
+{
+  "summary": {
+    "timestamp_utc": "2026-11-30T21:58:16.578141+00:00",
+    "llm_model": "gemini-3.8-flash",
+    "embedding_model": "gemini-embedding-001",
+    "embedding_dim": 768,
+    "top_k": 3,
+    "total_questions": 10,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "unanswerable_abstention_rate": 1.0
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "language": "fr",
+      "register": "standard",
+      "question": "Comment augmenter le plafond de mon compte Orange Money à 100 000 DH et quels documents sont demandés ?",
+      "answerable": true,
+      "expected_heading": "Comment augmenter mon plafond ?",
+      "retrieved_headings": [
+        "Comment augmenter mon plafond ?",
+        "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+        "Comment trouver un point de vente Orange Money ?"
+      ],
+      "similarities": [
+        0.8285,
+        0.6892,
+        0.628
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "Pour augmenter gratuitement le plafond de votre compte Orange Money (jusqu'à 100 000 DH), vous pouvez procéder de deux manières :\n* Directement depuis votre mobile dans l'application : **Orange Money > Paramètres > Augmenter mon plafond**\n* En vous rendant dans une agence Orange.\n\n*(Source : Heading: Comment augmenter mon plafond ? | URL: https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide)*\n\n### Documents demandés pour le plafond de 100 000 DH :\nUn **justificatif de domicile** est nécessaire. Vous pouvez fournir l'un des documents suivants :\n* Certificat de résidence\n* Facture d'eau, d'électricité ou de ligne fixe\n* Contrat de bail\n\n*(Source : Heading: Comment augmenter mon plafond ? | URL: https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide)*",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q02",
+      "language": "fr",
+      "register": "standard",
+      "question": "J'ai oublié mon code secret à 6 chiffres d'Orange Money pour un compte plafonné à 20 000 DH, comment le réinitialiser ?",
+      "answerable": true,
+      "expected_heading": "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+      "retrieved_headings": [
+        "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+        "Comment modifier mon code secret ?",
+        "Comment augmenter mon plafond ?"
+      ],
+      "similarities": [
+        0.8448,
+        0.7791,
+        0.6772
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "Pour réinitialiser votre code secret Orange Money pour un compte avec un plafond de 20 000 DH, voici la procédure à suivre directement depuis l'application :\n\n1. Cliquez sur **« Code secret oublié »**.\n2. Téléchargez ou prenez en photo la pièce d'identité utilisée lors de la création de votre compte (une vérification automatique de votre identité sera effectuée en temps réel).\n3. Vous recevrez ensuite par SMS un code temporaire à saisir dans l'application.\n4. Ce code temporaire vous permettra de définir un nouveau code secret à 6 chiffres, puis de vous connecter avec ce nouveau code.\n\n**Source :**\n* *Heading:* J'ai oublié mon code secret Orange Money, comment le réinitialiser ? \n* *URL:* https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q03",
+      "language": "fr",
+      "register": "standard",
+      "question": "Quel est le maximum de cashback que je peux gagner sur mes recharges Orange et sur combien de recharges ?",
+      "answerable": true,
+      "expected_heading": "Comment profiter de cashback sur mes recharges Orange ?",
+      "retrieved_headings": [
+        "Comment profiter de cashback sur mes recharges Orange ?",
+        "Comment profiter de cashback sur mes factures Orange ?",
+        "Comment augmenter mon plafond ?"
+      ],
+      "similarities": [
+        0.7903,
+        0.7372,
+        0.6218
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "Pour vos recharges Orange avec Orange Money :\n\n* Vous pouvez gagner jusqu'à **20 DH de cashback par recharge** (correspondant à 10 % du montant de la recharge).\n* Vous pouvez profiter de cette offre sur **5 recharges tous les 30 jours glissants**.\n\n*(Source : Heading: Comment profiter de cashback sur mes recharges Orange ? | URL: https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide)*",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q04",
+      "language": "fr",
+      "register": "standard",
+      "question": "Si je paie ma facture Orange avec Orange Money, quel est le plafond mensuel de cashback ?",
+      "answerable": true,
+      "expected_heading": "Comment profiter de cashback sur mes factures Orange ?",
+      "retrieved_headings": [
+        "Comment profiter de cashback sur mes factures Orange ?",
+        "Comment profiter de cashback sur mes recharges Orange ?",
+        "Comment augmenter mon plafond ?"
+      ],
+      "similarities": [
+        0.7941,
+        0.7564,
+        0.6573
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "En payant votre facture Orange avec Orange Money, le plafond de cashback est de **jusqu'à 30 DH par mois**. \n\nCe cashback représente 10 % du montant de la facture et est valable sur une facture tous les 30 jours glissants.\n\n*(Source : Heading: Comment profiter de cashback sur mes factures Orange ? | URL: https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide)*",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q05",
+      "language": "darija",
+      "register": "arabic_script",
+      "question": "كيفاش نقدر نتوصل بلفلوس مرسولين ليا من الخارج مباشرة فحساب Orange Money ديالي؟",
+      "answerable": true,
+      "expected_heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+      "retrieved_headings": [
+        "Besoin de recevoir de l'argent depuis l'étranger ?",
+        "Comment trouver un point de vente Orange Money ?",
+        "Comment augmenter mon plafond ?"
+      ],
+      "similarities": [
+        0.8126,
+        0.684,
+        0.6823
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "باش توصل بالفلوس مرسولين ليك من الخارج مباشرة فـ حساب Orange Money ديالك، يكفي تبع هاد الخطوات:\n\n1. تطلب من الشخص اللي غادي يرسل ليك الفلوس يدخل **رقم الهاتف ديالك** كـ مستفيد (bénéficiaire).\n2. يختار **Orange Money** كقناة للاستلام (canal de réception).\n\nغادي توصل بفلوسك مباشرة فـ الحساب ديالك وفي الوقت الفعلي، بلا ما تحتاج تنقل لشي وكالة باش تجيبهم.\n\n**المصدر:**\n- Source: [Besoin de recevoir de l'argent depuis l'étranger ?](https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide)",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q06",
+      "language": "darija",
+      "register": "arabic_script",
+      "question": "واش نقدر نبدل الكود سكري ديالي ونحط نفس الكود القديم؟",
+      "answerable": true,
+      "expected_heading": "Comment modifier mon code secret ?",
+      "retrieved_headings": [
+        "Comment modifier mon code secret ?",
+        "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+        "Comment profiter de cashback sur mes factures Orange ?"
+      ],
+      "similarities": [
+        0.7431,
+        0.7094,
+        0.5799
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "لا، ما يمكنش ليك تستعمل نفس الكود القديم. فاش كتبدل الكود السري ديالك، خاصك ضروري تختار كود جديد مختلف على الكود القديم.\n\n المصدر:\n- **Comment modifier mon code secret ?** (https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide)",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q07",
+      "language": "darija",
+      "register": "arabizi",
+      "question": "ila bghit ntl3 l plafond l 4000 DH f Orange Money, achmn wraq khassni n3ti?",
+      "answerable": true,
+      "expected_heading": "Comment augmenter mon plafond ?",
+      "retrieved_headings": [
+        "Comment augmenter mon plafond ?",
+        "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+        "Comment trouver un point de vente Orange Money ?"
+      ],
+      "similarities": [
+        0.8233,
+        0.6977,
+        0.6586
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "باش تزيد فالسقف (plafond) ديال حساب Orange Money ديالك لـ **4 000 DH**، خاصك تقدم **وثيقة إثبات الهوية (Pièce d'identité)** حسب الحالة ديالك:\n\n- **بطاقة التعريف الوطنية (CNI) وجه وظهر** بالنسبة للمواطنين المغاربة.\n- **بطاقة الإقامة (Titre de séjour)** بالنسبة للأجانب المقيمين.\n- **جواز السفر (Passeport)** بالنسبة للأجانب غير المقيمين.\n\n*(المصدر: Heading: Comment augmenter mon plafond ? | URL: https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide)*",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q08",
+      "language": "darija",
+      "register": "arabizi",
+      "question": "nsit l code secret dyali f compte dyal 1000 DH, kifach n9dr nrdou?",
+      "answerable": true,
+      "expected_heading": "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+      "retrieved_headings": [
+        "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+        "Comment modifier mon code secret ?",
+        "Comment augmenter mon plafond ?"
+      ],
+      "similarities": [
+        0.7752,
+        0.7215,
+        0.6654
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "Ila nsiti l-code secret dyalk f compte dyal **1 000 DH**, t9dr treinitialisiha mn l'application b had l-khatawat:\n\n1. Kliquer 3la **« Code secret oublié »**.\n2. Ghadi twsl b SMS fih code temporaire khassk tdkhlo f l'application.\n3. Men b3d t9dr tkhtar code secret jdid fih **6 d l-chiffres**.\n\n---\n**Source :**\n- **Heading:** J'ai oublié mon code secret Orange Money, comment le réinitialiser ?\n- **URL:** https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q09",
+      "language": "darija",
+      "register": "arabizi",
+      "question": "fin n9dr nl9a point de vente Orange Money bach ndir l operations dyali?",
+      "answerable": true,
+      "expected_heading": "Comment trouver un point de vente Orange Money ?",
+      "retrieved_headings": [
+        "Comment trouver un point de vente Orange Money ?",
+        "Besoin de recevoir de l'argent depuis l'étranger ?",
+        "Comment augmenter mon plafond ?"
+      ],
+      "similarities": [
+        0.7935,
+        0.6703,
+        0.6678
+      ],
+      "hit@1": 1,
+      "hit@3": 1,
+      "abstained": false,
+      "abstention_ok": null,
+      "answer": "Tقدر تلقى كاع نقاط البيع (points de vente) dyal Orange Money فالموقع الإلكتروني: **www.orange.ma/orangemoney**\n\n** المصدر / Source:**\n- [Source 1] Heading: Comment trouver un point de vente Orange Money ? | URL: https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    },
+    {
+      "id": "Q10",
+      "language": "fr",
+      "register": "standard",
+      "question": "Est-ce que je peux demander un crédit immobilier via Orange Money ?",
+      "answerable": false,
+      "expected_heading": "NONE",
+      "retrieved_headings": [
+        "Besoin de recevoir de l'argent depuis l'étranger ?",
+        "Comment trouver un point de vente Orange Money ?",
+        "Comment profiter de cashback sur mes factures Orange ?"
+      ],
+      "similarities": [
+        0.6964,
+        0.6706,
+        0.6608
+      ],
+      "hit@1": null,
+      "hit@3": null,
+      "abstained": true,
+      "abstention_ok": 1,
+      "answer": "Je ne dispose pas de cette information dans la FAQ disponible. \n\nLes données fournies ne mentionnent pas la possibilité d'effectuer une demande de crédit immobilier via Orange Money.",
+      "manual_accurate": null,
+      "manual_hallucination": null
+    }
+  ]
+}
