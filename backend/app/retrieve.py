@@ -1,55 +1,191 @@
+from __future__ import annotations
+
+import json
+from typing import Any
+
 from google import genai
 from google.genai import types
+
 from app.config import settings
 from app.db import get_connection
 
-client = genai.Client(api_key=settings.gemini_api_key)
+
+_CLIENT: genai.Client | None = None
 
 
-def embed_query(query: str) -> list[float]:
-    response = client.models.embed_content(
-        model=settings.embedding_model,
-        contents=query,
+def _get_client() -> genai.Client:
+    global _CLIENT
+    if _CLIENT is None:
+        _CLIENT = genai.Client(api_key=settings.gemini_api_key)
+    return _CLIENT
+
+
+def _normalize_metadata(raw_meta: Any) -> dict[str, Any]:
+    if isinstance(raw_meta, dict):
+        return dict(raw_meta)
+    if isinstance(raw_meta, str) and raw_meta.strip():
+        return json.loads(raw_meta)
+    return {}
+
+
+def embed_query(
+    question: str,
+    *,
+    embedding_model: str | None = None,
+    embedding_dim: int | None = None,
+) -> list[float]:
+    model_name = str(embedding_model or settings.embedding_model).strip()
+    dim = int(embedding_dim if embedding_dim is not None else settings.embedding_dim)
+    cleaned = (question or "").strip()
+    if not cleaned:
+        raise ValueError("Cannot embed an empty or whitespace-only query string.")
+
+    client = _get_client()
+    resp = client.models.embed_content(
+        model=model_name,
+        contents=cleaned,
         config=types.EmbedContentConfig(
             task_type="RETRIEVAL_QUERY",
-            output_dimensionality=settings.embedding_dim,
+            output_dimensionality=dim,
         ),
     )
-    return response.embeddings[0].values
+    values = list(resp.embeddings[0].values)
+    if len(values) != dim:
+        raise ValueError(f"Dimension attendue {dim}, reçue {len(values)} pour {model_name}")
+    return values
 
 
-def retrieve_chunks(query: str, top_k: int = 3) -> list[dict]:
-    query_embedding = embed_query(query)
+def retrieve_chunks(
+    question: str,
+    *,
+    top_k: int = 3,
+    embedding_model: str | None = None,
+    embedding_dim: int | None = None,
+    doc_type: str | None = None,
+    doc_version: str | None = None,
+) -> list[dict[str, Any]]:
+    model_name = str(embedding_model or settings.embedding_model).strip()
+    dim = int(embedding_dim if embedding_dim is not None else settings.embedding_dim)
+    safe_top_k = max(1, int(top_k))
 
-    sql = """
-    SELECT
-        c.id,
-        c.chunk_index,
-        c.content,
-        c.metadata,
-        d.source_title,
-        d.source_url,
-        1 - (c.embedding <=> %s::vector) AS similarity
-    FROM chunks c
-    JOIN documents d ON d.id = c.document_id
-    ORDER BY c.embedding <=> %s::vector
-    LIMIT %s
+    query_vec = embed_query(
+        question,
+        embedding_model=model_name,
+        embedding_dim=dim,
+    )
+    vec_literal = "[" + ",".join(f"{x:.8f}" for x in query_vec) + "]"
+
+    clauses = [
+        "c.embedding_model = %(embedding_model)s::text",
+        "c.embedding_dim = %(embedding_dim)s::int",
+    ]
+    params: dict[str, Any] = {
+        "vec": vec_literal,
+        "embedding_model": model_name,
+        "embedding_dim": dim,
+        "top_k": safe_top_k,
+    }
+
+    if doc_type:
+        clauses.append("d.doc_type = %(doc_type)s::text")
+        params["doc_type"] = str(doc_type).strip()
+
+    if doc_version:
+        clauses.append("d.doc_version = %(doc_version)s::text")
+        params["doc_version"] = str(doc_version).strip()
+
+    # Column order:
+    #  0: chunk_id
+    #  1: document_id
+    #  2: chunk_index
+    #  3: content
+    #  4: embedding_model
+    #  5: embedding_dim
+    #  6: chunk_metadata
+    #  7: source_key
+    #  8: source_title
+    #  9: source_url
+    # 10: doc_type
+    # 11: doc_version
+    # 12: captured_at
+    # 13: doc_metadata
+    # 14: similarity
+    sql = f"""
+        SELECT
+            c.id AS chunk_id,
+            c.document_id,
+            c.chunk_index,
+            c.content,
+            c.embedding_model,
+            c.embedding_dim,
+            c.metadata AS chunk_metadata,
+            d.source_key,
+            d.source_title,
+            d.source_url,
+            d.doc_type,
+            d.doc_version,
+            d.captured_at,
+            d.metadata AS doc_metadata,
+            1 - (c.embedding <=> %(vec)s::vector) AS similarity
+        FROM chunks c
+        JOIN documents d ON d.id = c.document_id
+        WHERE {" AND ".join(clauses)}
+        ORDER BY c.embedding <=> %(vec)s::vector ASC
+        LIMIT %(top_k)s
     """
 
+    results: list[dict[str, Any]] = []
     with get_connection() as conn:
-        rows = conn.execute(sql, (query_embedding, query_embedding, top_k)).fetchall()
+        rows = conn.execute(sql, params).fetchall()
+        for row in rows:
+            chunk_id = row[0]
+            document_id = row[1]
+            chunk_index = row[2]
+            content = row[3]
+            row_emb_model = row[4]
+            row_emb_dim = row[5]
+            c_meta = _normalize_metadata(row[6])
+            source_key = row[7]
+            source_title = row[8]
+            source_url = row[9]
+            row_doc_type = row[10]
+            row_doc_version = row[11]
+            captured_raw = row[12]
+            d_meta = _normalize_metadata(row[13])
+            similarity = float(row[14])
 
-    results = []
-    for row in rows:
-        results.append(
-            {
-                "chunk_id": row[0],
-                "chunk_index": row[1],
-                "content": row[2],
-                "metadata": row[3] or {},
-                "source_title": row[4],
-                "source_url": row[5],
-                "similarity": float(row[6]),
+            captured_str = (
+                captured_raw.isoformat()
+                if hasattr(captured_raw, "isoformat")
+                else str(captured_raw)
+            )
+            merged_meta = {
+                **c_meta,
+                "doc_type": row_doc_type,
+                "doc_version": row_doc_version,
+                "captured_at": captured_str,
+                "source_key": source_key,
+                "embedding_model": row_emb_model,
+                "embedding_dim": row_emb_dim,
             }
-        )
+            results.append(
+                {
+                    "chunk_id": chunk_id,
+                    "document_id": document_id,
+                    "chunk_index": chunk_index,
+                    "content": content,
+                    "similarity": similarity,
+                    "source_key": source_key,
+                    "source_title": source_title,
+                    "source_url": source_url,
+                    "doc_type": row_doc_type,
+                    "doc_version": row_doc_version,
+                    "captured_at": captured_str,
+                    "embedding_model": row_emb_model,
+                    "embedding_dim": row_emb_dim,
+                    "doc_metadata": d_meta,
+                    "metadata": merged_meta,
+                }
+            )
+
     return results

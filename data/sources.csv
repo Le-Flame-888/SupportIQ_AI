@@ -1,0 +1,4 @@
+source_key,title,source_url,raw_path,doc_type,doc_version,captured_at,chunk_strategy
+orange_money_faq,Orange Maroc - Assistance Orange Money,https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide,raw/orange_money_faq.md,help_page,v1,2026-11-30,headings
+orange_money_cgu,Conditions Générales d'Utilisation - Orange Money Maroc,https://www.orange.ma/orangemoney,raw/orange_money_cgu.md,terms,v2.0,2026-12-01,articles
+orange_money_tarifs,Grille Tarifaire - Orange Money Maroc,https://www.orange.ma/orangemoney/Les-ressources-pratiques/Nos-tarifs,raw/orange_money_tarifs.md,tarifs,v2.0,2026-12-01,headings

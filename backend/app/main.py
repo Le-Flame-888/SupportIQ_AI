@@ -30,6 +30,9 @@ class CitationItem(BaseModel):
     source_title: str
     source_url: str | None = None
     similarity: float
+    doc_type: str | None = None
+    doc_version: str | None = None
+    captured_at: str | None = None
 
 
 class AskResponse(BaseModel):
@@ -65,6 +68,9 @@ def ask_question(payload: AskRequest):
             source_title=ch["source_title"],
             source_url=ch["source_url"],
             similarity=round(float(ch["similarity"]), 4),
+            doc_type=ch.get("doc_type"),
+            doc_version=ch.get("doc_version"),
+            captured_at=ch.get("captured_at"),
         )
         for ch in out["retrieved_chunks"]
     ]
