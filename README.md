@@ -1,138 +1,96 @@
 # SupportIQ AI — Customer Support RAG Assistant
 
-Application de support client basée sur **RAG (Retrieval-Augmented Generation)** avec recherche vectorielle **PostgreSQL + `pgvector`** (hébergée sur **Neon**), génération via l'API **Gemini** (avec fallback de modèles), citations des sources, gestion de l'abstention hors périmètre et une suite d'évaluation multilingue (**français**, **darija en alphabet arabe** et **arabizi**) sur une FAQ publique marocaine (*Assistance Orange Money*).
-
----
+Assistant de support pour l'aide **Orange Money**, en français, en darija (alphabet arabe) et en arabizi. Le backend FastAPI récupère les extraits pertinents dans Neon PostgreSQL avec `pgvector`, puis génère une réponse avec Gemini. Le frontend React, Vite et Tailwind permet de poser une question et de consulter les sources.
 
 ## Architecture & choix techniques
 
-- **Backend API :** FastAPI (`/health`, `/api/v1/ask`)
-- **Base de données & vecteurs :** PostgreSQL serverless (Neon) avec extension `pgvector` (index `HNSW` en distance cosinus)
-- **Embeddings :** `gemini-embedding-001` (`768` dimensions, `RETRIEVAL_DOCUMENT` à l'ingestion et `RETRIEVAL_QUERY` à la requête)
-- **Génération (LLM) :** `gemini-3.8-flash` (avec repli automatique vers des modèles de secours en cas d'indisponibilité temporaire `503`)
-- **Évaluation :** Jeu de 50 questions (`eval/test_questions.csv`) et journaux de résultats horodatés (`eval/results/`)
+- **Backend** — FastAPI, avec `GET /health` et `POST /api/v1/ask`.
+- **Recherche vectorielle** — Neon PostgreSQL, extension `pgvector` et index HNSW en distance cosinus. Les embeddings utilisent `gemini-embedding-001` sur 768 dimensions.
+- **Génération** — `gemini-3.5-flash-lite` avec la configuration locale ci-dessous. L'évaluation utilise le modèle configuré sans repli. L'API de démonstration conserve le repli de modèles.
+- **Frontend** — React, Vite et Tailwind. Le panneau de citations affiche le titre, la section, l'identifiant validé de l'extrait et les métadonnées de source disponibles. Les étapes séparées par `•` s'affichent sous forme de liste.
+- **Abstention** — Le frontend affiche un badge **Abstained** lorsque la réponse indique explicitement l'abstention. Avec l'API actuelle, qui renvoie `question`, `answer` et `citations`, il reconnaît aussi les formulations d'insuffisance prévues lorsqu'aucune citation n'est présente.
+
+## Référence d'évaluation
+
+La référence verrouillée au commit `75043e8` est de **61/62 réponses fiables (98,39 %)** avec `gemini-3.5-flash-lite` et le prompt `e1918427…`. Le jeu de questions et les règles de score de cette référence sont conservés. Ce résultat porte sur le jeu d'évaluation utilisé pendant la mise au point. [Résultat de référence](eval/results/eval_20261217_121152_202737.json) · [Jeu de questions](eval/test_questions.csv)
 
 ### Structure du dépôt
 
-```text
+~~~text
 SupportIQ_AI/
-├── README.md
-├── .gitignore
 ├── .env.example
 ├── data/
-│   ├── sources.csv               # Titre, URL, date de copie (versionné)
-│   └── raw/                      # Textes bruts copiés (ignoré par Git)
+│   ├── sources.csv               # Liste et métadonnées des sources
+│   └── raw/                      # Textes sources locaux, ignorés par Git
 ├── eval/
-│   ├── test_questions.csv        # 50 questions (FR, Darija, Arabizi, hors périmètre)
-│   └── results/                  # Rapports d'évaluation JSON par exécution
+│   ├── test_questions.csv        # 62 questions
+│   └── results/                  # Résultats JSON et tableau de bord généré
 ├── backend/
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── config.py             # Chargement de la configuration (.env)
-│   │   ├── db.py                 # Connexion psycopg + pgvector, initialisation du schéma
-│   │   ├── ingest.py             # Découpage par titres '##', embeddings et insertion Neon
-│   │   ├── retrieve.py           # Recherche top-k par similarité cosinus dans pgvector
-│   │   ├── answer.py             # Construction du contexte, prompt ancré, citations et abstention
-│   │   └── main.py               # Application FastAPI (/health et /api/v1/ask)
-│   ├── scripts/
-│   │   ├── check_db.py           # Vérification PostgreSQL et extension vector
-│   │   ├── init_db.py            # Création des tables et index
-│   │   ├── test_rag.py           # Test rapide de bout en bout (FR, Darija, Arabizi, hors périmètre)
-│   │   └── evaluate.py           # Exécution de l'évaluation et sauvegarde dans eval/results/
+│   ├── app/                      # API, ingestion, recherche et génération
+│   ├── scripts/                  # Initialisation, tests rapides et évaluation
 │   └── requirements.txt
-└── frontend/                     # Interface web (prévue lors d'une phase ultérieure)
-```
+└── frontend/                     # Application React et configuration Vite
+~~~
 
----
+## Utilisation locale
 
-## Prérequis et installation
+Prérequis : Python 3.11 ou compatible, Node.js 22.12+ avec npm, une base Neon et une clé API Gemini.
 
-1. **Cloner le dépôt et créer un environnement virtuel Python** (depuis la racine du projet) :
+### 1. Démarrer le backend
 
-   ```bash
-   python -m venv .venv
-   # Windows (Git Bash / PowerShell)
-   source .venv/Scripts/activate
-   # Linux / macOS
-   source .venv/bin/activate
-   ```
+Depuis la racine du dépôt, créez un environnement virtuel avec un interpréteur Python installé. Sous PowerShell, les commandes suivantes utilisent directement son exécutable :
 
-2. **Installer les dépendances backend :**
+~~~powershell
+python -m venv .venv
+..venvScriptspython.exe -m pip install -r backend/requirements.txt
+~~~
 
-   ```bash
-   pip install -r backend/requirements.txt
-   ```
+Sous Linux ou macOS, utilisez `.venv/bin/python` à la place de `..venvScriptspython.exe`. Sous Windows, si `python` ouvre le Microsoft Store, utilisez `py -3.11 -m venv .venv` si Python 3.11 est installé, ou le chemin de votre interpréteur Python 64 bits.
 
-3. **Configurer les variables d'environnement :**
+Créez un fichier `.env` à la racine à partir de `.env.example` et renseignez vos propres identifiants. Le fichier `.env` est ignoré par Git.
 
-   Copiez `.env.example` vers `.env` à la racine du projet et renseignez vos identifiants (ne jamais commiter `.env`) :
+~~~dotenv
+DATABASE_URL=postgresql://...
+GEMINI_API_KEY=...
+EMBEDDING_MODEL=gemini-embedding-001
+EMBEDDING_DIM=768
+LLM_MODEL=gemini-3.5-flash-lite
+~~~
 
-   ```env
-   DATABASE_URL=postgresql://...
-   GEMINI_API_KEY=...
-   EMBEDDING_MODEL=gemini-embedding-001
-   EMBEDDING_DIM=768
-   LLM_MODEL=gemini-3.8-flash
-   ```
+Avec une base déjà initialisée et alimentée, lancez l'API depuis la racine :
 
----
+~~~powershell
+..venvScriptspython.exe -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+~~~
 
-## Utilisation
+Consultez `http://127.0.0.1:8000/health` pour vérifier la connexion à Neon et `http://127.0.0.1:8000/docs` pour explorer l'API.
 
-Les commandes ci-dessous s'exécutent depuis le dossier `backend/` avec l'environnement virtuel activé.
+### 2. Démarrer le frontend
 
-### 1. Vérifier la connexion et initialiser la base Neon + `pgvector`
+Dans un deuxième terminal, depuis la racine du dépôt :
 
-```bash
-python scripts/check_db.py
+~~~bash
+cd frontend
+npm install
+npm run dev
+~~~
+
+Ouvrez `http://localhost:5173`. En développement, Vite transmet les requêtes `/api` à `http://127.0.0.1:8000`. Si FastAPI est arrêté, le proxy renvoie **HTTP 503** et l'interface invite à démarrer le backend puis à réessayer. Depuis `frontend/`, `npm run build` génère la version de production dans `dist/`.
+
+### Initialiser une nouvelle base et tester le RAG
+
+Depuis `backend/`, avec l'environnement virtuel activé :
+
+~~~bash
 python scripts/init_db.py
-```
+python scripts/check_db.py
+~~~
 
-### 2. Ingérer la FAQ dans `pgvector`
+Placez les textes nettoyés dans `data/raw/` et renseignez les chemins et métadonnées dans `data/sources.csv`. Lancez ensuite l'ingestion, puis un test rapide :
 
-Placez le texte nettoyé de la source dans `data/raw/orange_money_faq.md` et documentez la source dans `data/sources.csv`, puis lancez l'ingestion :
-
-```bash
+~~~bash
 python -m app.ingest
-```
-
-### 3. Tester le pipeline RAG
-
-```bash
 python scripts/test_rag.py
-```
+~~~
 
-### 4. Lancer l'évaluation sur `eval/test_questions.csv`
-
-```bash
-python scripts/evaluate.py
-```
-
-Les résultats détaillés sont enregistrés dans `eval/results/eval_<timestamp>.json` avec les métriques (`hit@1`, `hit@3`, taux d'abstention sur les questions hors périmètre), les similarités et les réponses générées.
-
-### 5. Démarrer l'API FastAPI
-
-```bash
-uvicorn app.main:app --reload
-```
-
-- **Santé & `pgvector` :** `GET http://127.0.0.1:8000/health`
-- **Question RAG avec citations :** `POST http://127.0.0.1:8000/api/v1/ask`
-- **Documentation interactive :** `http://127.0.0.1:8000/docs`
-
-Exemple de requête `POST /api/v1/ask` :
-
-```json
-{
-  "question": "ila bghit ntl3 l plafond l 4000 DH f Orange Money, achmn wraq khassni n3ti?",
-  "top_k": 3
-}
-```
-
----
-
-## Bonnes pratiques & limites actuelles
-
-- **Données publiques uniquement :** Les contenus ingérés proviennent de pages d'aide publiques et ne contiennent aucune donnée personnelle ou confidentielle.
-- **Ancrage et abstention :** Le système est instruit de répondre uniquement à partir des extraits récupérés, de citer la source et de refuser d'inventer des règles lorsque l'information est absente de la FAQ.
-- **Évolutions prévues :** Répartition détaillée des scores par langue/registre (`fr`, `darija`, `arabizi`), ajout de sources FAQ supplémentaires, authentification/journaux d'audit et interface frontend dédiée.
+L'ingestion appelle l'API d'embeddings Gemini. Pour un contrôle ciblé de l'évaluation depuis `backend/`, utilisez `python -m scripts.evaluate --limit 5`. Les résultats JSON et le tableau de bord `eval/results/metrics_comparison.html` sont générés à la fin du run. Les extraits complets restent dans des fichiers locaux `*.evidence.local.json` ignorés par Git.
