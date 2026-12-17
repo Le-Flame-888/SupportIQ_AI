@@ -1,0 +1,506 @@
+{
+  "timestamp_utc": "2026-12-17T12:04:12.278396+00:00",
+  "prompt_sha256": "e1918427d9727d3f4406a141dbd2b329df8f3c599e2aea8ff1b039c8e7f34e9f",
+  "planned_questions": 2,
+  "complete": true,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 2,
+      "denominator": 2
+    },
+    "hit@3": {
+      "numerator": 2,
+      "denominator": 2
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "answerable_abstention_rate": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "citation_presence_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "numeric_grounding_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "hallucination_rate": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "reliability_pass_rate": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "avg_fact_coverage": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "eligible_questions": 1
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 2
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 2,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": null,
+  "answerable_abstention_rate": 0.5,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 1.0,
+  "avg_fact_coverage": 1.0,
+  "hallucination_rate": 0.5,
+  "reliability_pass_rate": 0.5,
+  "breakdown": {
+    "by_language": {
+      "darija": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "fr": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 1.0,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 1.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": null
+      }
+    },
+    "by_register": {
+      "arabic_script": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "standard": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 1.0,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 1.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": null
+      }
+    },
+    "by_topic": {
+      "code_secret": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "doc_conflict": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 1.0,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 1.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q06",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "code_secret",
+      "question": "واش نقدر نبدل الكود سكري ديالي ونحط نفس الكود القديم؟",
+      "expected_heading": "Comment modifier mon code secret ?|ARTICLE 2 - CODE SECRET ET AUTHENTIFICATION",
+      "answerable": true,
+      "expected_facts": "لا، يجب اختيار كود جديد مكون من 6 أرقام مختلف عن الكود القديم عبر Paramètres > Changer mon code secret.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "لا، ما تقدرش تحط نفس الكود القديم فاش تبغي تبدل الكود سكري ديالك، حيت ضروري يكون الكود الجديد مختلف على الكود القديم.\n\nللإشارة، باش تبدل الكود سكري ديالك، الخطوات هي:\n- دخل لـ Paramètres > Changer mon code secret\n- سيزي الكود سكري الحالي ديالك\n- اختار كود جديد فيه 6 أرقام\n- عاود سيزيه باش تأكدو",
+      "citations": [
+        {
+          "chunk_id": 29,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Comment modifier mon code secret ?",
+          "article_label": null,
+          "similarity": 0.7421
+        },
+        {
+          "chunk_id": 32,
+          "document_id": 3,
+          "source_key": "orange_money_cgu",
+          "source_title": "Conditions Générales d'Utilisation - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney",
+          "doc_type": "terms",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "ARTICLE 2 - CODE SECRET ET AUTHENTIFICATION",
+          "article_label": "2 - CODE SECRET ET AUTHENTIFICATION",
+          "similarity": 0.7104
+        }
+      ],
+      "used_chunk_ids": [
+        29,
+        32
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 29,
+          "content_sha256": "99e597ee5f5a41b4de6cc78cbe19afe6cb1f31c2ffc61f53e6c52ace3f814fa7"
+        },
+        {
+          "chunk_id": 32,
+          "content_sha256": "0f106455d8feb6c7c294cf019e1f68ccbd1742f4a02c4d933f165b0d25353a64"
+        },
+        {
+          "chunk_id": 30,
+          "content_sha256": "d18c573ba1aeecbc0d47896d795c90247a90f96952225da6a4a3217a98a27a6d"
+        }
+      ],
+      "top1_chunk_id": 29,
+      "top1_heading": "Comment modifier mon code secret ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7421,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q57",
+      "language": "fr",
+      "register": "standard",
+      "topic": "doc_conflict",
+      "question": "Si une ancienne version ou note mentionne un plafond temporaire de 5 000 DH alors que la documentation plus récente indique 4 000 DH / 20 000 DH / jusqu'à 100 000 DH, quelle règle dois-je suivre ?",
+      "expected_heading": "Comment augmenter mon plafond ?|ARTICLE 1 - PLAFONDS ET PIECES JUSTIFICATIVES|Plafonds et frais d'augmentation",
+      "answerable": true,
+      "expected_facts": "Privilégier la version/source la plus récente (selon doc_version / captured_at) et signaler la divergence si pertinent : les paliers actuels indiqués sont 4 000 DH, 20 000 DH et jusqu'à 100 000 DH (après le plafond initial de 1 000 DH).",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Les extraits ne permettent pas de répondre à cette question.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 34,
+          "content_sha256": "022c49a085e5a09257849a213ebd232a5ce2d60621ffcfd193cbcc2264c62b2d"
+        },
+        {
+          "chunk_id": 31,
+          "content_sha256": "9d05dfa39a0388d70cd5f1433b24caf674a779fccab2898329486e8c7b9e1984"
+        },
+        {
+          "chunk_id": 24,
+          "content_sha256": "c3de6f1af71ad0954a2455ee47df45365cf67576fde986b8dc886248ef23a9df"
+        }
+      ],
+      "top1_chunk_id": 34,
+      "top1_heading": "Plafonds et frais d'augmentation",
+      "top1_doc_type": "tarifs",
+      "top1_similarity": 0.728,
+      "citation_present": false,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 0.0,
+      "hallucination_suspected": true,
+      "reliable": false
+    }
+  ]
+}

@@ -1,0 +1,465 @@
+{
+  "timestamp_utc": "2026-12-09T14:54:28.192219+00:00",
+  "prompt_sha256": "c2e5273a6b21053d061a5b7cab213df8ceab798c1af123b46b3a753516be0bb1",
+  "planned_questions": 3,
+  "complete": true,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "hit@3": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 3,
+      "denominator": 3
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "citation_presence_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "numeric_grounding_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "hallucination_rate": {
+      "numerator": 0,
+      "denominator": 3
+    },
+    "reliability_pass_rate": {
+      "numerator": 3,
+      "denominator": 3
+    },
+    "avg_fact_coverage": {
+      "numerator": 0,
+      "denominator": 0,
+      "eligible_questions": 0
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 3
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 3,
+  "hit@1": null,
+  "hit@3": null,
+  "unanswerable_abstention_rate": 1.0,
+  "answerable_abstention_rate": null,
+  "citation_presence_rate": null,
+  "numeric_grounding_rate": null,
+  "avg_fact_coverage": null,
+  "hallucination_rate": 0.0,
+  "reliability_pass_rate": 1.0,
+  "breakdown": {
+    "by_language": {
+      "darija": {
+        "total_questions": 1,
+        "answerable_count": 0,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "fr": {
+        "total_questions": 2,
+        "answerable_count": 0,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      }
+    },
+    "by_register": {
+      "arabizi": {
+        "total_questions": 1,
+        "answerable_count": 0,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "standard": {
+        "total_questions": 2,
+        "answerable_count": 0,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      }
+    },
+    "by_topic": {
+      "hors_scope": {
+        "total_questions": 3,
+        "answerable_count": 0,
+        "unanswerable_count": 3,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "reliability_pass_rate": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q10",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Est-ce que je peux demander un crédit immobilier via Orange Money ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information non disponible dans la FAQ.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Je ne dispose pas d'informations dans les extraits fournis pour répondre à votre question concernant la possibilité de demander un crédit immobilier via Orange Money.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        },
+        {
+          "chunk_id": 36,
+          "content_sha256": "83e300bd3f28bd13c4927ab8764ce6681af2fb1c389cc4fe81d47eb50c78d3ca"
+        },
+        {
+          "chunk_id": 27,
+          "content_sha256": "01f4b8a13879e3852d0373235a1679fb504ca090ae5883dbd7536000d6045b21"
+        }
+      ],
+      "top1_chunk_id": 28,
+      "top1_heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.6964,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q43",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Comment envoyer de l'argent depuis mon compte Orange Money vers l'étranger ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / la FAQ fournie traite uniquement de la réception d'argent depuis l'étranger, pas de l'envoi vers l'étranger.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Les extraits disponibles ne permettent pas de savoir comment envoyer de l'argent depuis son compte Orange Money vers l'étranger (ils traitent uniquement de la réception d'argent depuis l'étranger).",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        },
+        {
+          "chunk_id": 36,
+          "content_sha256": "83e300bd3f28bd13c4927ab8764ce6681af2fb1c389cc4fe81d47eb50c78d3ca"
+        },
+        {
+          "chunk_id": 33,
+          "content_sha256": "e8ea0386e7769eb848c8af8b509d95027646d273e73908590c019fcab9e6239c"
+        }
+      ],
+      "top1_chunk_id": 28,
+      "top1_heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7817,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q48",
+      "language": "darija",
+      "register": "arabizi",
+      "topic": "hors_scope",
+      "question": "wach n9dr nsift flous mn Orange Money l compte bancaire dyali f BMCE?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information non disponible dans la FAQ fournie.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Les extraits disponibles ne permettent pas de savoir s'il est possible de transférer de l'argent d'un compte Orange Money vers un compte bancaire BMCE.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 36,
+          "content_sha256": "83e300bd3f28bd13c4927ab8764ce6681af2fb1c389cc4fe81d47eb50c78d3ca"
+        },
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        },
+        {
+          "chunk_id": 27,
+          "content_sha256": "01f4b8a13879e3852d0373235a1679fb504ca090ae5883dbd7536000d6045b21"
+        }
+      ],
+      "top1_chunk_id": 36,
+      "top1_heading": "Retraits et transferts",
+      "top1_doc_type": "tarifs",
+      "top1_similarity": 0.6707,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "timestamp_utc": "2026-12-17T12:01:55.707383+00:00",
+  "prompt_sha256": "e1918427d9727d3f4406a141dbd2b329df8f3c599e2aea8ff1b039c8e7f34e9f",
+  "planned_questions": 1,
+  "complete": false,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "hit@3": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "citation_presence_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "numeric_grounding_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "hallucination_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "reliability_pass_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "avg_fact_coverage": {
+      "numerator": 0,
+      "denominator": 0,
+      "eligible_questions": 0
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {},
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 0,
+  "hit@1": null,
+  "hit@3": null,
+  "unanswerable_abstention_rate": null,
+  "answerable_abstention_rate": null,
+  "citation_presence_rate": null,
+  "numeric_grounding_rate": null,
+  "avg_fact_coverage": null,
+  "hallucination_rate": null,
+  "reliability_pass_rate": null,
+  "breakdown": {
+    "by_language": {},
+    "by_register": {},
+    "by_topic": {}
+  },
+  "results": []
+}
