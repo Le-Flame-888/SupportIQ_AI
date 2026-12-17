@@ -61,19 +61,7 @@ def ask_question(payload: AskRequest):
     except Exception as exc:
         raise HTTPException(status_code=502, detail=f"RAG pipeline error: {exc}")
 
-    citations = [
-        CitationItem(
-            chunk_id=ch["chunk_id"],
-            heading=ch.get("metadata", {}).get("heading"),
-            source_title=ch["source_title"],
-            source_url=ch["source_url"],
-            similarity=round(float(ch["similarity"]), 4),
-            doc_type=ch.get("doc_type"),
-            doc_version=ch.get("doc_version"),
-            captured_at=ch.get("captured_at"),
-        )
-        for ch in out["retrieved_chunks"]
-    ]
+    citations = [CitationItem(**cite) for cite in out["citations"]]
 
     return AskResponse(
         question=out["question"],
