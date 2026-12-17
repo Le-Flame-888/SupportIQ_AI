@@ -1,4 +1,4 @@
-# SupportIQ AI — Customer Support RAG Assistant
+# SupportIQ AI  Customer Support RAG Assistant
 
 Assistant de support pour l'aide **Orange Money**, en français, en darija (alphabet arabe) et en arabizi. Le backend FastAPI récupère les extraits pertinents dans Neon PostgreSQL avec `pgvector`, puis génère une réponse avec Gemini. Le frontend React, Vite et Tailwind permet de poser une question et de consulter les sources.
 
