@@ -1,0 +1,305 @@
+{
+  "timestamp_utc": "2026-12-09T15:21:53.159895+00:00",
+  "prompt_sha256": "07d17ef5cea315839c4fcf2d37def54fd7bfc368d84f7576603c3ec1c5119a22",
+  "planned_questions": 1,
+  "complete": true,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "hit@3": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "citation_presence_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "numeric_grounding_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "hallucination_rate": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "reliability_pass_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "avg_fact_coverage": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "eligible_questions": 1
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 1
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 1,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": null,
+  "answerable_abstention_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 1.0,
+  "avg_fact_coverage": 1.0,
+  "hallucination_rate": 0.0,
+  "reliability_pass_rate": 1.0,
+  "breakdown": {
+    "by_language": {
+      "fr": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_register": {
+      "standard": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_topic": {
+      "cashback_recharge": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q03",
+      "language": "fr",
+      "register": "standard",
+      "topic": "cashback_recharge",
+      "question": "Quel est le maximum de cashback que je peux gagner sur mes recharges Orange et sur combien de recharges ?",
+      "expected_heading": "Comment profiter de cashback sur mes recharges Orange ?|Cashback recharges et factures Orange",
+      "answerable": true,
+      "expected_facts": "10 % jusqu'à 20 DH par recharge sur 5 recharges tous les 30 jours glissants (plus 1 Go internet pendant 7 jours sur *3 20 DH, *5 30 DH, *6 50 DH et 30 DH).",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Vous pouvez gagner jusqu'à 20 DH de cashback par recharge Orange, sur un maximum de 5 recharges tous les 30 jours glissants. Le taux de cashback est de 10 % du montant de la recharge, quel que soit son montant ou son type. De plus, certaines recharges (*3 20 DH, *5 30 DH, *6 50 DH et 30 DH) vous offrent 1 Go d'internet valable pendant 7 jours.",
+      "citations": [
+        {
+          "chunk_id": 25,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Comment profiter de cashback sur mes recharges Orange ?",
+          "article_label": null,
+          "similarity": 0.7903
+        },
+        {
+          "chunk_id": 35,
+          "document_id": 4,
+          "source_key": "orange_money_tarifs",
+          "source_title": "Grille Tarifaire - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Nos-tarifs",
+          "doc_type": "tarifs",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "Cashback recharges et factures Orange",
+          "article_label": null,
+          "similarity": 0.789
+        }
+      ],
+      "used_chunk_ids": [
+        25,
+        35
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 25,
+          "content_sha256": "617151e3fa4628638baa19404f122a3832e399c6589ed8bcf2cda4f37e05a14f"
+        },
+        {
+          "chunk_id": 35,
+          "content_sha256": "c4b95568e4c3b206176404d0861a50df641bbd5a65ba7f40ff7d62fdd51ae003"
+        },
+        {
+          "chunk_id": 26,
+          "content_sha256": "c291f377f52cb8004e7d0001d20b8628c3d7d638b949c8ea976b95b20a0298f7"
+        }
+      ],
+      "top1_chunk_id": 25,
+      "top1_heading": "Comment profiter de cashback sur mes recharges Orange ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7903,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}

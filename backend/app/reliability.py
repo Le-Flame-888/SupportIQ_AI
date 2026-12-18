@@ -223,6 +223,7 @@ def evaluate_record_reliability(
     citations: list[dict[str, Any]],
     retrieved_chunks: list[dict[str, Any]],
     expected_facts: str = "",
+    structural_citations: bool = False,
 ) -> dict[str, Any]:
     """Calcule les indicateurs de fiabilité et d'absence d'hallucination pour une question."""
     if not answerable:
@@ -235,7 +236,11 @@ def evaluate_record_reliability(
             "reliable": abstained,
         }
 
-    citation_present = check_citation_presence(answer, citations) if not abstained else False
+    citation_present = False
+    if not abstained:
+        citation_present = (
+            bool(citations) if structural_citations else check_citation_presence(answer, citations)
+        )
     num_check = check_numeric_grounding(
         answer_text=answer,
         retrieved_chunks=retrieved_chunks,

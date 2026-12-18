@@ -3,9 +3,11 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
@@ -13,10 +15,8 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.answer import generate_answer
-from app.config import settings
-from app.db import get_connection
 from app.reliability import evaluate_record_reliability
+from scripts.plot_results import generate_dashboard
 
 
 def _parse_bool(val: str | None) -> bool:
@@ -40,57 +40,41 @@ def _heading_matches(
     return False
 
 
-def _mean_rate(values: list[bool]) -> float | None:
-    return round(sum(1 for v in values if v) / len(values), 4) if values else None
-
-
 def _compute_group_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    answerable_rows = [r for r in rows if r["answerable"]]
-    unanswerable_rows = [r for r in rows if not r["answerable"]]
-
-    hit_at_1 = _mean_rate([bool(r["hit@1"]) for r in answerable_rows])
-    hit_at_3 = _mean_rate([bool(r["hit@3"]) for r in answerable_rows])
-    unanswerable_abstention_rate = _mean_rate(
-        [bool(r["abstained"]) for r in unanswerable_rows]
-    )
-    answerable_abstention_rate = _mean_rate(
-        [bool(r["abstained"]) for r in answerable_rows]
-    )
-
-    answered_rows = [r for r in answerable_rows if not r["abstained"]]
-    citation_presence_rate = _mean_rate(
-        [bool(r.get("citation_present")) for r in answered_rows]
-    )
-    numeric_grounding_rate = _mean_rate(
-        [bool(r.get("numeric_grounded")) for r in answered_rows]
-    )
-    hallucination_rate = _mean_rate(
-        [bool(r.get("hallucination_suspected")) for r in rows]
-    )
-    reliability_pass_rate = _mean_rate([bool(r.get("reliable")) for r in rows])
-
-    fact_cov_vals = [
-        float(r["fact_coverage"])
-        for r in answered_rows
-        if r.get("fact_coverage") is not None
-    ]
-    avg_fact_coverage = (
-        round(sum(fact_cov_vals) / len(fact_cov_vals), 4) if fact_cov_vals else None
-    )
-
+    answerable = [r for r in rows if r["answerable"]]
+    unanswerable = [r for r in rows if not r["answerable"]]
+    answered = [r for r in answerable if not r["abstained"]]
+    populations = {
+        "hit@1": (answerable, "hit@1"),
+        "hit@3": (answerable, "hit@3"),
+        "unanswerable_abstention_rate": (unanswerable, "abstained"),
+        "answerable_abstention_rate": (answerable, "abstained"),
+        "citation_presence_rate": (answered, "citation_present"),
+        "numeric_grounding_rate": (answered, "numeric_grounded"),
+        "hallucination_rate": (rows, "hallucination_suspected"),
+        "reliability_pass_rate": (rows, "reliable"),
+    }
+    counts = {
+        name: {"numerator": sum(bool(r.get(key)) for r in population),
+               "denominator": len(population)}
+        for name, (population, key) in populations.items()
+    }
+    coverage = [float(r["fact_coverage"]) for r in answered if r.get("fact_coverage") is not None]
+    counts["avg_fact_coverage"] = {
+        "numerator": round(sum(coverage), 8),
+        "denominator": len(coverage),
+        "eligible_questions": len(answered),
+    }
     return {
         "total_questions": len(rows),
-        "answerable_count": len(answerable_rows),
-        "unanswerable_count": len(unanswerable_rows),
-        "hit@1": hit_at_1,
-        "hit@3": hit_at_3,
-        "unanswerable_abstention_rate": unanswerable_abstention_rate,
-        "answerable_abstention_rate": answerable_abstention_rate,
-        "citation_presence_rate": citation_presence_rate,
-        "numeric_grounding_rate": numeric_grounding_rate,
-        "avg_fact_coverage": avg_fact_coverage,
-        "hallucination_rate": hallucination_rate,
-        "reliability_pass_rate": reliability_pass_rate,
+        "answerable_count": len(answerable),
+        "unanswerable_count": len(unanswerable),
+        "metric_counts": counts,
+        **{
+            name: round(count["numerator"] / count["denominator"], 4)
+            if count["denominator"] else None
+            for name, count in counts.items()
+        },
     }
 
 
@@ -103,8 +87,11 @@ def _group_by(
     return {k: _compute_group_metrics(v) for k, v in sorted(buckets.items())}
 
 
-def _fmt_metric(val: float | None) -> str:
-    return f"{val:.4f}" if val is not None else "n/a"
+def _fmt_metric(metrics: dict[str, Any], key: str) -> str:
+    value = metrics[key]
+    count = metrics["metric_counts"][key]
+    rate = f"{value:.4f}" if value is not None else "n/a"
+    return f"{rate} ({count['numerator']}/{count['denominator']})"
 
 
 def _print_breakdown_table(
@@ -115,23 +102,77 @@ def _print_breakdown_table(
         print(
             f"  {group_name:<18} | n={m['total_questions']:<2} "
             f"(ans={m['answerable_count']}, unans={m['unanswerable_count']}) | "
-            f"hit@1={_fmt_metric(m['hit@1'])} | hit@3={_fmt_metric(m['hit@3'])} | "
-            f"unans_abstain={_fmt_metric(m['unanswerable_abstention_rate'])} | "
-            f"cite={_fmt_metric(m['citation_presence_rate'])} | "
-            f"num_ground={_fmt_metric(m['numeric_grounding_rate'])} | "
-            f"reliable={_fmt_metric(m['reliability_pass_rate'])}"
+            f"hit@1={_fmt_metric(m, 'hit@1')} | hit@3={_fmt_metric(m, 'hit@3')} | "
+            f"unans_abstain={_fmt_metric(m, 'unanswerable_abstention_rate')} | "
+            f"cite={_fmt_metric(m, 'citation_presence_rate')} | "
+            f"num_ground={_fmt_metric(m, 'numeric_grounding_rate')} | "
+            f"reliable={_fmt_metric(m, 'reliability_pass_rate')}"
         )
 
 
-def _load_chunk_map() -> dict[int, dict[str, Any]]:
-    with get_connection() as conn:
-        rows = conn.execute(
-            "SELECT id, content, metadata FROM public.chunks"
-        ).fetchall()
-    return {
-        int(r[0]): {"chunk_id": int(r[0]), "content": r[1], "metadata": r[2] or {}}
-        for r in rows
+def _digest(text: str) -> str:
+    return sha256(text.encode("utf-8")).hexdigest()
+
+
+def _evidence_path(path: Path) -> Path:
+    return path.with_suffix(".evidence.local.json")
+
+
+def _chunk_ref(chunk: dict[str, Any]) -> dict[str, Any]:
+    return {"chunk_id": chunk["chunk_id"], "content_sha256": _digest(chunk["content"])}
+
+
+def _write_json(path: Path, payload: dict[str, Any]) -> None:
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def snapshot_legacy_results(path: Path) -> None:
+    import psycopg
+    from dotenv import dotenv_values
+
+    env_path = BACKEND_DIR.parent / ".env"
+    database_url = os.getenv("DATABASE_URL") or dotenv_values(env_path).get("DATABASE_URL")
+    if not database_url:
+        raise SystemExit("Neon evidence read requires DATABASE_URL in the local environment.")
+
+    saved_bytes = path.read_bytes()
+    saved = json.loads(saved_bytes)
+    if saved.get("evidence_origin"):
+        raise ValueError("Legacy snapshot capture requires an original legacy results file.")
+    ids = sorted({c["chunk_id"] for r in saved["results"] for c in r["citations"]})
+    try:
+        with psycopg.connect(database_url, connect_timeout=10) as conn:
+            rows = conn.execute(
+                "SELECT id, content, metadata FROM public.chunks WHERE id = ANY(%s)",
+                (ids,),
+            ).fetchall()
+    except psycopg.Error:
+        raise SystemExit("Neon evidence read failed. Connection details omitted.") from None
+
+    chunks = {
+        str(chunk_id): {"chunk_id": chunk_id, "content": content, "metadata": metadata or {}}
+        for chunk_id, content, metadata in rows
     }
+    missing = sorted(set(ids) - {int(key) for key in chunks})
+    if missing:
+        raise ValueError(f"Missing historical chunk IDs: {missing}")
+    heading_mismatches = sorted({
+        c["chunk_id"]
+        for r in saved["results"]
+        for c in r["citations"]
+        if c.get("heading") != chunks[str(c["chunk_id"])]["metadata"].get("heading")
+    })
+    if heading_mismatches:
+        raise ValueError(f"Historical chunk heading mismatches: {heading_mismatches}")
+
+    snapshot = _evidence_path(path)
+    _write_json(snapshot, {
+        "origin": "reconstructed_from_neon",
+        "captured_at_utc": datetime.now(timezone.utc).isoformat(),
+        "results_sha256": sha256(saved_bytes).hexdigest(),
+        "chunks": chunks,
+    })
+    print(f"Captured {len(chunks)}/{len(ids)} historical chunk IDs in {snapshot}")
 
 
 def _finalize_and_save(
@@ -142,6 +183,8 @@ def _finalize_and_save(
     configured_llm: str,
     configured_emb: str,
     configured_dim: int,
+    provenance: dict[str, Any],
+    evidence: dict[str, Any],
 ) -> Path:
     overall = _compute_group_metrics(records)
     by_language = _group_by(records, "language")
@@ -150,11 +193,14 @@ def _finalize_and_save(
 
     now_utc = datetime.now(timezone.utc)
     results_dir.mkdir(parents=True, exist_ok=True)
-    out_file = results_dir / f"eval_{now_utc.strftime('%Y%m%d_%H%M%S')}.json"
+    out_file = results_dir / f"eval_{now_utc.strftime('%Y%m%d_%H%M%S_%f')}.json"
     models_used = dict(Counter(r.get("model_used") or "none" for r in records))
 
     payload = {
         "timestamp_utc": now_utc.isoformat(),
+        **provenance,
+        "evidence_origin": evidence["origin"],
+        "metric_counts": overall["metric_counts"],
         "llm_model": configured_llm,
         "models_used": models_used,
         "embedding_model": configured_emb,
@@ -178,9 +224,11 @@ def _finalize_and_save(
         "results": records,
     }
 
-    out_file.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
+    _write_json(_evidence_path(out_file), {
+        **evidence, "results_sha256": sha256(serialized).hexdigest()
+    })
+    out_file.write_bytes(serialized)
 
     print("Evaluation Summary:")
     print(f"  timestamp_utc: {payload['timestamp_utc']}")
@@ -190,36 +238,44 @@ def _finalize_and_save(
     print(f"  embedding_dim: {configured_dim}")
     print(f"  top_k: {top_k}")
     print(f"  total_questions: {overall['total_questions']}")
-    print(f"  hit@1: {overall['hit@1']}")
-    print(f"  hit@3: {overall['hit@3']}")
-    print(f"  unanswerable_abstention_rate: {overall['unanswerable_abstention_rate']}")
-    print(f"  answerable_abstention_rate: {overall['answerable_abstention_rate']}")
-    print(f"  citation_presence_rate: {overall['citation_presence_rate']}")
-    print(f"  numeric_grounding_rate: {overall['numeric_grounding_rate']}")
-    print(f"  avg_fact_coverage: {overall['avg_fact_coverage']}")
-    print(f"  hallucination_rate: {overall['hallucination_rate']}")
-    print(f"  reliability_pass_rate: {overall['reliability_pass_rate']}")
+    for metric in overall["metric_counts"]:
+        print(f"  {metric}: {_fmt_metric(overall, metric)}")
 
     _print_breakdown_table("language", by_language)
     _print_breakdown_table("register", by_register)
     _print_breakdown_table("topic", by_topic)
-    print(f"\nSaved full run to: {out_file}")
+    print(f"\nSaved results to: {out_file}")
+
+    try:
+        dashboard = generate_dashboard(results_dir)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        print(f"Dashboard generation failed ({type(exc).__name__}); results are saved.")
+    else:
+        print(f"Saved dashboard to: {dashboard}")
 
     return out_file
 
 
 def rescore_saved_results(results_path: Path, results_dir: Path) -> Path:
-    saved = json.loads(results_path.read_text(encoding="utf-8"))
-    chunk_map = _load_chunk_map()
+    saved_bytes = results_path.read_bytes()
+    saved = json.loads(saved_bytes)
+    snapshot = _evidence_path(results_path)
+    if not snapshot.is_file():
+        raise SystemExit(f"Missing local evidence snapshot: {snapshot}")
+    evidence = json.loads(snapshot.read_text(encoding="utf-8"))
+    if evidence["results_sha256"] != sha256(saved_bytes).hexdigest():
+        raise ValueError("Evidence snapshot does not match the results file.")
+    chunk_map = evidence["chunks"]
+    legacy = "evidence_origin" not in saved
     records: list[dict[str, Any]] = []
 
-    for r in saved.get("results") or []:
+    for r in saved["results"]:
         cites = r.get("citations") or []
-        chunks = [
-            chunk_map[c["chunk_id"]]
-            for c in cites
-            if c.get("chunk_id") in chunk_map
-        ]
+        refs = cites if legacy else r["retrieved_chunk_refs"]
+        chunks = [chunk_map[str(ref["chunk_id"])] for ref in refs]
+        actual_refs = [_chunk_ref(chunk) for chunk in chunks]
+        if not legacy and actual_refs != refs:
+            raise ValueError(f"Evidence content hashes differ for {r['id']}.")
         rel = evaluate_record_reliability(
             question=r.get("question") or "",
             answer=r.get("answer") or "",
@@ -229,16 +285,26 @@ def rescore_saved_results(results_path: Path, results_dir: Path) -> Path:
             citations=cites,
             retrieved_chunks=chunks,
             expected_facts=r.get("expected_facts") or "",
+            structural_citations=saved.get("citation_mode") == "structural",
         )
-        records.append({**r, **rel})
+        records.append({**r, "retrieved_chunk_refs": actual_refs, **rel})
 
     return _finalize_and_save(
         records,
         results_dir,
         top_k=int(saved.get("top_k") or 3),
-        configured_llm=str(saved.get("llm_model") or settings.llm_model),
-        configured_emb=str(saved.get("embedding_model") or settings.embedding_model),
-        configured_dim=int(saved.get("embedding_dim") or settings.embedding_dim),
+        configured_llm=saved["llm_model"],
+        configured_emb=saved["embedding_model"],
+        configured_dim=saved["embedding_dim"],
+        provenance={
+            "rescored_from": results_path.name,
+            "rescored_from_sha256": sha256(saved_bytes).hexdigest(),
+            "prompt_sha256": saved.get("prompt_sha256"),
+            "planned_questions": saved.get("planned_questions", saved["total_questions"]),
+            "complete": saved.get("complete"),
+            "citation_mode": saved.get("citation_mode", "legacy"),
+        },
+        evidence=evidence,
     )
 
 
@@ -248,16 +314,12 @@ def run_evaluation(
     *,
     top_k: int = 3,
     limit: int | None = None,
-    llm_model: str | None = None,
-    embedding_model: str | None = None,
-    embedding_dim: int | None = None,
 ) -> Path:
-    configured_llm = llm_model or settings.llm_model
-    configured_emb = embedding_model or settings.embedding_model
-    configured_dim = (
-        embedding_dim if embedding_dim is not None else settings.embedding_dim
-    )
+    from app.answer import SYSTEM_PROMPT, generate_answer
+    from app.config import settings
+
     records: list[dict[str, Any]] = []
+    evidence_chunks: dict[str, Any] = {}
 
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -280,12 +342,19 @@ def run_evaluation(
             expected_facts = (row.get("expected_facts") or "").strip()
 
             try:
-                out = generate_answer(question=question, top_k=top_k)
+                out = generate_answer(question=question, top_k=top_k, allow_fallback=False)
             except RuntimeError as exc:
                 print(f"{q_id}: generation failed ({exc}); saving partial results")
                 break
 
             retrieved_chunks = out.get("retrieved_chunks") or []
+            for chunk in retrieved_chunks:
+                key = str(chunk["chunk_id"])
+                snapshot_chunk = {
+                    field: chunk[field] for field in ("chunk_id", "content", "metadata")
+                }
+                if evidence_chunks.setdefault(key, snapshot_chunk) != snapshot_chunk:
+                    raise ValueError(f"Chunk {key} changed during the run.")
             abstained = bool(out.get("abstained"))
             citations = out.get("citations") or []
             answer_text = out.get("answer") or ""
@@ -310,6 +379,7 @@ def run_evaluation(
                 citations=citations,
                 retrieved_chunks=retrieved_chunks,
                 expected_facts=expected_facts,
+                structural_citations=True,
             )
 
             top_chunk = retrieved_chunks[0] if retrieved_chunks else {}
@@ -329,6 +399,9 @@ def run_evaluation(
                     "model_used": out.get("model_used"),
                     "answer": answer_text,
                     "citations": citations,
+                    "used_chunk_ids": out["used_chunk_ids"],
+                    "invalid_chunk_ids": out["invalid_chunk_ids"],
+                    "retrieved_chunk_refs": [_chunk_ref(chunk) for chunk in retrieved_chunks],
                     "top1_chunk_id": top_chunk.get("chunk_id"),
                     "top1_heading": (top_chunk.get("metadata") or {}).get("heading"),
                     "top1_doc_type": top_chunk.get("doc_type"),
@@ -343,9 +416,16 @@ def run_evaluation(
         records,
         results_dir,
         top_k=top_k,
-        configured_llm=configured_llm,
-        configured_emb=configured_emb,
-        configured_dim=configured_dim,
+        configured_llm=settings.llm_model,
+        configured_emb=settings.embedding_model,
+        configured_dim=settings.embedding_dim,
+        provenance={
+            "prompt_sha256": _digest(SYSTEM_PROMPT),
+            "planned_questions": len(rows),
+            "complete": len(records) == len(rows),
+            "citation_mode": "structural",
+        },
+        evidence={"origin": "recorded_at_generation", "chunks": evidence_chunks},
     )
 
 
@@ -358,7 +438,12 @@ if __name__ == "__main__":
         "--from-results",
         type=Path,
         default=None,
-        help="Re-score an existing eval JSON file offline using Neon chunk contents.",
+        help="Re-score an existing eval JSON file using its local evidence snapshot.",
+    )
+    parser.add_argument(
+        "--snapshot-legacy",
+        type=Path,
+        help="Read historical chunk IDs from Neon into a local evidence snapshot.",
     )
     parser.add_argument(
         "--limit",
@@ -374,9 +459,15 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
     results_dir = project_root / "eval" / "results"
-    if args.from_results:
+    if args.from_results and args.snapshot_legacy:
+        parser.error("Choose either --from-results or --snapshot-legacy.")
+    if args.snapshot_legacy:
+        snapshot_legacy_results(args.snapshot_legacy)
+    elif args.from_results:
         rescore_saved_results(args.from_results, results_dir)
     else:
+        if args.limit is not None and args.limit <= 0:
+            parser.error("--limit must be positive.")
         run_evaluation(
             csv_path=project_root / "eval" / "test_questions.csv",
             results_dir=results_dir,
