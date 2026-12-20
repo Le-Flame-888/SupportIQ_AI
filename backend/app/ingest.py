@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 from app.config import settings
 from app.db import get_connection
@@ -18,6 +21,138 @@ ARTICLE_PATTERN = re.compile(
 METADATA_LINE_PATTERN = re.compile(
     r"(?i)^(?:source|version|date(?:\s+(?:copied|de\s+capture(?:\s*/\s*effet)?))?)\s*:"
 )
+REQUIRED_SOURCE_COLUMNS = (
+    "source_key",
+    "title",
+    "source_url",
+    "raw_path",
+    "doc_type",
+    "doc_version",
+    "captured_at",
+    "chunk_strategy",
+)
+SUPPORTED_CHUNK_STRATEGIES = {"headings", "articles"}
+
+
+@dataclass(frozen=True)
+class ValidatedSource:
+    source_key: str
+    title: str
+    source_url: str
+    raw_path: Path
+    doc_type: str
+    doc_version: str
+    captured_at: str
+    chunk_strategy: str
+    chunk_count: int
+
+
+def validate_sources_csv(
+    csv_path: Path, base_dir: Path | None = None
+) -> list[ValidatedSource]:
+    if not csv_path.is_file():
+        raise FileNotFoundError(f"Source registry not found: {csv_path}")
+
+    resolved_base = base_dir or csv_path.parent
+    validated: list[ValidatedSource] = []
+    seen_keys: set[str] = set()
+
+    with csv_path.open("r", encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames:
+            raise ValueError(f"Source registry has no header: {csv_path}")
+        if len(reader.fieldnames) != len(set(reader.fieldnames)):
+            raise ValueError(f"Source registry has duplicate column names: {csv_path}")
+
+        missing_columns = sorted(set(REQUIRED_SOURCE_COLUMNS) - set(reader.fieldnames))
+        if missing_columns:
+            raise ValueError(
+                f"Source registry is missing required columns: {', '.join(missing_columns)}"
+            )
+
+        for line_number, row in enumerate(reader, start=2):
+            if None in row:
+                raise ValueError(f"Unexpected extra columns on registry line {line_number}")
+
+            values = {
+                column: str(row.get(column) or "").strip()
+                for column in REQUIRED_SOURCE_COLUMNS
+            }
+            missing_values = [
+                column for column, value in values.items() if not value
+            ]
+            if missing_values:
+                raise ValueError(
+                    f"Missing values on registry line {line_number}: "
+                    f"{', '.join(missing_values)}"
+                )
+
+            source_key = values["source_key"]
+            if source_key in seen_keys:
+                raise ValueError(
+                    f"Duplicate source_key '{source_key}' on registry line {line_number}"
+                )
+            seen_keys.add(source_key)
+
+            parsed_url = urlparse(values["source_url"])
+            if parsed_url.scheme != "https" or not parsed_url.netloc:
+                raise ValueError(
+                    f"Invalid HTTPS source_url on registry line {line_number}"
+                )
+
+            try:
+                captured_at = date.fromisoformat(values["captured_at"]).isoformat()
+            except ValueError as exc:
+                raise ValueError(
+                    f"Invalid captured_at date on registry line {line_number}: "
+                    f"{values['captured_at']}"
+                ) from exc
+
+            chunk_strategy = values["chunk_strategy"]
+            if chunk_strategy not in SUPPORTED_CHUNK_STRATEGIES:
+                supported = ", ".join(sorted(SUPPORTED_CHUNK_STRATEGIES))
+                raise ValueError(
+                    f"Unsupported chunk_strategy on registry line {line_number}: "
+                    f"{chunk_strategy} (expected one of: {supported})"
+                )
+
+            configured_path = Path(values["raw_path"])
+            if configured_path.is_absolute():
+                raw_path = configured_path
+            else:
+                raw_path = resolved_base / configured_path
+                if not raw_path.exists() and (csv_path.parent / configured_path).exists():
+                    raw_path = csv_path.parent / configured_path
+            raw_path = raw_path.resolve()
+            if not raw_path.is_file():
+                raise FileNotFoundError(
+                    f"Raw source file from registry line {line_number} not found: {raw_path}"
+                )
+
+            content = raw_path.read_text(encoding="utf-8").strip()
+            if not content:
+                raise ValueError(f"Raw source file is empty: {raw_path}")
+            sections = split_document(content, strategy=chunk_strategy)
+            if not sections or any(not section.get("content", "").strip() for section in sections):
+                raise ValueError(f"Raw source produced empty chunks: {raw_path}")
+
+            validated.append(
+                ValidatedSource(
+                    source_key=source_key,
+                    title=values["title"],
+                    source_url=values["source_url"],
+                    raw_path=raw_path,
+                    doc_type=values["doc_type"],
+                    doc_version=values["doc_version"],
+                    captured_at=captured_at,
+                    chunk_strategy=chunk_strategy,
+                    chunk_count=len(sections),
+                )
+            )
+
+    if not validated:
+        raise ValueError(f"Source registry contains no source rows: {csv_path}")
+    return validated
 
 
 def _is_metadata_preamble(text: str) -> bool:
@@ -230,36 +365,44 @@ def upsert_document_and_chunks(
 
 
 def ingest_from_sources_csv(csv_path: Path, base_dir: Path | None = None) -> list[dict[str, Any]]:
-    resolved_base = base_dir or csv_path.parent
     results: list[dict[str, Any]] = []
-    with csv_path.open("r", encoding="utf-8", newline="") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            raw_rel = row["raw_path"].strip()
-            if Path(raw_rel).is_absolute():
-                raw_path = Path(raw_rel)
-            else:
-                raw_path = resolved_base / raw_rel
-                if not raw_path.exists() and (csv_path.parent / raw_rel).exists():
-                    raw_path = csv_path.parent / raw_rel
-            res = upsert_document_and_chunks(
-                source_key=row["source_key"].strip(),
-                title=row["title"].strip(),
-                source_url=(row.get("source_url") or "").strip() or None,
-                raw_path=raw_path,
-                doc_type=(row.get("doc_type") or "help_page").strip(),
-                doc_version=(row.get("doc_version") or "v1").strip(),
-                captured_at=(row.get("captured_at") or "").strip() or None,
-                chunk_strategy=(row.get("chunk_strategy") or "headings").strip(),
-            )
-            results.append(res)
+    for source in validate_sources_csv(csv_path, base_dir):
+        res = upsert_document_and_chunks(
+            source_key=source.source_key,
+            title=source.title,
+            source_url=source.source_url,
+            raw_path=source.raw_path,
+            doc_type=source.doc_type,
+            doc_version=source.doc_version,
+            captured_at=source.captured_at,
+            chunk_strategy=source.chunk_strategy,
+        )
+        results.append(res)
     return results
 
 
 if __name__ == "__main__":
-    project_root = Path(__file__).resolve().parents[2]
-    summary = ingest_from_sources_csv(
-        csv_path=project_root / "data" / "sources.csv",
-        base_dir=project_root / "data",
+    parser = argparse.ArgumentParser(description="Ingest registered Orange Money sources.")
+    parser.add_argument(
+        "--validate-only",
+        action="store_true",
+        help="Validate source metadata and chunking without calling external APIs.",
     )
+    args = parser.parse_args()
+    project_root = Path(__file__).resolve().parents[2]
+    csv_path = project_root / "data" / "sources.csv"
+    base_dir = project_root / "data"
+    if args.validate_only:
+        sources = validate_sources_csv(csv_path=csv_path, base_dir=base_dir)
+        summary = [
+            {
+                "source_key": source.source_key,
+                "title": source.title,
+                "raw_path": source.raw_path.relative_to(project_root).as_posix(),
+                "chunks": source.chunk_count,
+            }
+            for source in sources
+        ]
+    else:
+        summary = ingest_from_sources_csv(csv_path=csv_path, base_dir=base_dir)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

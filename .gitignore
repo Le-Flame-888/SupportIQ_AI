@@ -1,6 +1,7 @@
 .env
 data/raw/
 *.db
+*.zip
 __pycache__/
 .venv/
 node_modules/

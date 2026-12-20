@@ -1,0 +1,1222 @@
+{
+  "timestamp_utc": "2026-12-19T17:00:30.778742+00:00",
+  "prompt_sha256": "669a8ab9cf0578d7dc7f874a344850fd3ad97d17c6dff9ffb9ce102835e50c20",
+  "planned_questions": 9,
+  "complete": true,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 7,
+      "denominator": 8
+    },
+    "hit@3": {
+      "numerator": 8,
+      "denominator": 8
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 8
+    },
+    "citation_presence_rate": {
+      "numerator": 8,
+      "denominator": 8
+    },
+    "numeric_grounding_rate": {
+      "numerator": 8,
+      "denominator": 8
+    },
+    "hallucination_rate": {
+      "numerator": 0,
+      "denominator": 9
+    },
+    "reliability_pass_rate": {
+      "numerator": 8,
+      "denominator": 9
+    },
+    "avg_fact_coverage": {
+      "numerator": 7.75,
+      "denominator": 8,
+      "eligible_questions": 8
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 9
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 9,
+  "hit@1": 0.875,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": 1.0,
+  "answerable_abstention_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 1.0,
+  "avg_fact_coverage": 0.9688,
+  "hallucination_rate": 0.0,
+  "reliability_pass_rate": 0.8889,
+  "breakdown": {
+    "by_language": {
+      "darija": {
+        "total_questions": 3,
+        "answerable_count": 3,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 3
+          },
+          "hit@3": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "citation_presence_rate": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "numeric_grounding_rate": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 3
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.75,
+            "denominator": 3,
+            "eligible_questions": 3
+          }
+        },
+        "hit@1": 0.6667,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.6667,
+        "avg_fact_coverage": 0.9167
+      },
+      "fr": {
+        "total_questions": 6,
+        "answerable_count": 5,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hit@3": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "citation_presence_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "numeric_grounding_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 6,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 5.0,
+            "denominator": 5,
+            "eligible_questions": 5
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_register": {
+      "arabic_script": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.75,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 0.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": 0.75
+      },
+      "arabizi": {
+        "total_questions": 2,
+        "answerable_count": 2,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "standard": {
+        "total_questions": 6,
+        "answerable_count": 5,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hit@3": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "citation_presence_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "numeric_grounding_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 6,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 5.0,
+            "denominator": 5,
+            "eligible_questions": 5
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_topic": {
+      "bill_payment": {
+        "total_questions": 2,
+        "answerable_count": 2,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "cash_in": {
+        "total_questions": 2,
+        "answerable_count": 2,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "cash_out": {
+        "total_questions": 2,
+        "answerable_count": 2,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.75,
+            "denominator": 2,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 0.5,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.5,
+        "avg_fact_coverage": 0.875
+      },
+      "domestic_transfer": {
+        "total_questions": 2,
+        "answerable_count": 2,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "hors_scope": {
+        "total_questions": 1,
+        "answerable_count": 0,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q63",
+      "language": "fr",
+      "register": "standard",
+      "topic": "cash_in",
+      "question": "Quelles options existent pour alimenter mon compte Orange Money ?",
+      "expected_heading": "Moyens d'alimentation",
+      "answerable": true,
+      "expected_facts": "Carte bancaire via Max it; point de vente agréé; Cash Plus; Damane Cash.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Les options existantes pour alimenter votre compte Orange Money sont par carte bancaire dans l'application Max it ou par dépôt auprès d'un point de vente agréé (agences Orange, Cash Plus et Damane Cash). Pour effectuer un dépôt en point de vente, il faut présenter sa CIN, indiquer le numéro de téléphone associé au compte à alimenter et le montant souhaité, puis attendre le SMS de confirmation.",
+      "citations": [
+        {
+          "chunk_id": 37,
+          "document_id": 8,
+          "source_key": "orange_money_deposit",
+          "source_title": "Alimenter un compte Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Alimenter-mon-compte",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Moyens d'alimentation",
+          "article_label": null,
+          "similarity": 0.7919
+        },
+        {
+          "chunk_id": 39,
+          "document_id": 8,
+          "source_key": "orange_money_deposit",
+          "source_title": "Alimenter un compte Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Alimenter-mon-compte",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Dépôt en point de vente",
+          "article_label": null,
+          "similarity": 0.7317
+        }
+      ],
+      "used_chunk_ids": [
+        37,
+        39
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 37,
+          "content_sha256": "4eed07e8670c747f7c6f0668f25dc225b23764a9f061e66091629c0930ca3ca9"
+        },
+        {
+          "chunk_id": 39,
+          "content_sha256": "bb32fbb8852b932c61b8f12d4f20a66368b80c749b14f1049baa47c9002eeeaf"
+        },
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        }
+      ],
+      "top1_chunk_id": 37,
+      "top1_heading": "Moyens d'alimentation",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.7919,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q64",
+      "language": "fr",
+      "register": "standard",
+      "topic": "cash_in",
+      "question": "Est-ce qu'une carte bancaire étrangère est acceptée pour alimenter Orange Money ?",
+      "expected_heading": "Alimentation par carte bancaire",
+      "answerable": true,
+      "expected_facts": "Les cartes émises par un établissement bancaire marocain sont les seules acceptées.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Non, une carte bancaire étrangère n'est pas acceptée pour alimenter un compte Orange Money. Seules les cartes émises par un établissement bancaire marocain sont acceptées. Pour effectuer l'alimentation par carte bancaire, les étapes sont les suivantes : • Saisir le montant dans l'application • Renseigner les informations de la carte • Valider l'opération • Attendre la notification de confirmation.",
+      "citations": [
+        {
+          "chunk_id": 37,
+          "document_id": 8,
+          "source_key": "orange_money_deposit",
+          "source_title": "Alimenter un compte Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Alimenter-mon-compte",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Moyens d'alimentation",
+          "article_label": null,
+          "similarity": 0.6998
+        },
+        {
+          "chunk_id": 38,
+          "document_id": 8,
+          "source_key": "orange_money_deposit",
+          "source_title": "Alimenter un compte Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Alimenter-mon-compte",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Alimentation par carte bancaire",
+          "article_label": null,
+          "similarity": 0.7255
+        }
+      ],
+      "used_chunk_ids": [
+        37,
+        38
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 38,
+          "content_sha256": "88693a7085df19d368f759aa8076de532dc11b6181fa25a066f2a3621caa3a09"
+        },
+        {
+          "chunk_id": 37,
+          "content_sha256": "4eed07e8670c747f7c6f0668f25dc225b23764a9f061e66091629c0930ca3ca9"
+        },
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        }
+      ],
+      "top1_chunk_id": 38,
+      "top1_heading": "Alimentation par carte bancaire",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.7255,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q65",
+      "language": "fr",
+      "register": "standard",
+      "topic": "cash_out",
+      "question": "Où puis-je retirer l'argent de mon compte Orange Money ?",
+      "expected_heading": "Points de retrait",
+      "answerable": true,
+      "expected_facts": "Point de vente agréé; agence Orange; Cash Plus; Damane Cash.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Vous pouvez retirer l'argent de votre compte Orange Money dans un point de vente agréé. Les lieux indiqués sont les agences Orange ainsi que les agences Cash Plus et Damane Cash. Vous pouvez également retrouver l'ensemble des points de vente sur le site www.orange.ma/orangemoney.",
+      "citations": [
+        {
+          "chunk_id": 47,
+          "document_id": 9,
+          "source_key": "orange_money_withdrawal",
+          "source_title": "Retirer de l'argent avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Retirer-de-l-argent",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Points de retrait",
+          "article_label": null,
+          "similarity": 0.8096
+        },
+        {
+          "chunk_id": 27,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Comment trouver un point de vente Orange Money ?",
+          "article_label": null,
+          "similarity": 0.7291
+        }
+      ],
+      "used_chunk_ids": [
+        47,
+        27
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 47,
+          "content_sha256": "e5cea56b7cb69f12b3c6e3cd621b5dba7f950e646afabb96bd88ab311c561658"
+        },
+        {
+          "chunk_id": 27,
+          "content_sha256": "01f4b8a13879e3852d0373235a1679fb504ca090ae5883dbd7536000d6045b21"
+        },
+        {
+          "chunk_id": 36,
+          "content_sha256": "83e300bd3f28bd13c4927ab8764ce6681af2fb1c389cc4fe81d47eb50c78d3ca"
+        }
+      ],
+      "top1_chunk_id": 47,
+      "top1_heading": "Points de retrait",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.8096,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q66",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "cash_out",
+      "question": "كيفاش نقدر نسحب الفلوس من حساب Orange Money ديالي؟",
+      "expected_heading": "Étapes du retrait",
+      "answerable": true,
+      "expected_facts": "إحضار CIN؛ ذكر رقم الهاتف المرتبط بالحساب المراد الخصم منه؛ تحديد المبلغ المراد سحبه؛ تأكيد العملية باستخدام الرمز السري.",
+      "hit@1": false,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "باش تسحب الفلوس من حساب Orange Money ديالك، خاصك تمشي لنقطة بيع معتمدة بحال وكالات Orange ولا وكالات Cash Plus و Damane Cash. و باش دير هاد العملية، كاينين الخطوات التالية:\n- جيب بطاقة التعريف الوطنية (CIN).\n- عطِ رقم الهاتف المرتبط بالحساب اللي غادي تسحب منو.\n- حدّد المبلغ اللي بغيتي تسحب.\n- أكّد العملية بالكود السري ديال الحساب.",
+      "citations": [
+        {
+          "chunk_id": 47,
+          "document_id": 9,
+          "source_key": "orange_money_withdrawal",
+          "source_title": "Retirer de l'argent avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Retirer-de-l-argent",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Points de retrait",
+          "article_label": null,
+          "similarity": 0.7706
+        },
+        {
+          "chunk_id": 49,
+          "document_id": 9,
+          "source_key": "orange_money_withdrawal",
+          "source_title": "Retirer de l'argent avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Retirer-de-l-argent",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Étapes du retrait en darija",
+          "article_label": null,
+          "similarity": 0.7212
+        }
+      ],
+      "used_chunk_ids": [
+        47,
+        49
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 47,
+          "content_sha256": "e5cea56b7cb69f12b3c6e3cd621b5dba7f950e646afabb96bd88ab311c561658"
+        },
+        {
+          "chunk_id": 49,
+          "content_sha256": "f5532b33f9588b311930cef519c6619d79b38cd7e0e012e715787826d99a15ca"
+        },
+        {
+          "chunk_id": 27,
+          "content_sha256": "01f4b8a13879e3852d0373235a1679fb504ca090ae5883dbd7536000d6045b21"
+        }
+      ],
+      "top1_chunk_id": 47,
+      "top1_heading": "Points de retrait",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.7706,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 0.75,
+      "hallucination_suspected": false,
+      "reliable": false
+    },
+    {
+      "id": "Q67",
+      "language": "fr",
+      "register": "standard",
+      "topic": "domestic_transfer",
+      "question": "Quelles conditions et étapes faut-il pour envoyer de l'argent à quelqu'un au Maroc avec Orange Money ?",
+      "expected_heading": "Conditions du transfert|Étapes du transfert",
+      "answerable": true,
+      "expected_facts": "L'expéditeur et le bénéficiaire doivent tous deux disposer d'un compte Orange Money; numéro du bénéficiaire; saisir le numéro du bénéficiaire et le montant; valider l'opération avec le code secret.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour envoyer de l'argent au Maroc avec Orange Money, l'expéditeur et le bénéficiaire doivent tous deux disposer d'un compte Orange Money. Le transfert s'effectue depuis l'application Max it vers le numéro de téléphone choisi.\n\nVoici les étapes à suivre :\n- Ouvrir l'espace Orange Money\n- Choisir le menu « Transfert d'argent »\n- Saisir le numéro du bénéficiaire et le montant\n- Valider l'opération avec le code secret",
+      "citations": [
+        {
+          "chunk_id": 43,
+          "document_id": 10,
+          "source_key": "orange_money_domestic_transfers",
+          "source_title": "Envoyer de l'argent au Maroc avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Conditions du transfert",
+          "article_label": null,
+          "similarity": 0.7627
+        },
+        {
+          "chunk_id": 44,
+          "document_id": 10,
+          "source_key": "orange_money_domestic_transfers",
+          "source_title": "Envoyer de l'argent au Maroc avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Étapes du transfert",
+          "article_label": null,
+          "similarity": 0.7765
+        }
+      ],
+      "used_chunk_ids": [
+        43,
+        44
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 44,
+          "content_sha256": "86d9eff0710187d8b662b764873c31d1c509e564010844e14030b83309fb2afe"
+        },
+        {
+          "chunk_id": 43,
+          "content_sha256": "aa5336e32ca3e4d8b26c759547be1858cf2bb08838a4d64c0bf849780918c326"
+        },
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        }
+      ],
+      "top1_chunk_id": 44,
+      "top1_heading": "Étapes du transfert",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.7765,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q68",
+      "language": "darija",
+      "register": "arabizi",
+      "topic": "domestic_transfer",
+      "question": "kifach nsift flous l chi wahed f lmaghrib b Orange Money?",
+      "expected_heading": "Conditions du transfert|Étapes du transfert",
+      "answerable": true,
+      "expected_facts": "خاص المرسل والمستفيد بجوج يكونو عندهم حساب Orange Money؛ numéro du bénéficiaire؛ saisir le numéro du bénéficiaire et le montant؛ التأكيد بالكود السري.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Bach tsift flous l chi wahed f lmaghrib b Orange Money, khass l'expéditeur w l bénéficiaire ykono koullhoum 3ndhom compte Orange Money, w kaytsift l'argent men l'application Max it l noumrou dyal téléphone lmakhtar. Hadchi kayt dar b l'étapes taliya: - Ouvrir l'espace Orange Money - Choisir le menu « Transfert d'argent » - Saisir le numéro du bénéficiaire et le montant - Valider l'opération avec le code secret",
+      "citations": [
+        {
+          "chunk_id": 43,
+          "document_id": 10,
+          "source_key": "orange_money_domestic_transfers",
+          "source_title": "Envoyer de l'argent au Maroc avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Conditions du transfert",
+          "article_label": null,
+          "similarity": 0.7524
+        },
+        {
+          "chunk_id": 44,
+          "document_id": 10,
+          "source_key": "orange_money_domestic_transfers",
+          "source_title": "Envoyer de l'argent au Maroc avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Étapes du transfert",
+          "article_label": null,
+          "similarity": 0.7692
+        }
+      ],
+      "used_chunk_ids": [
+        43,
+        44
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 44,
+          "content_sha256": "86d9eff0710187d8b662b764873c31d1c509e564010844e14030b83309fb2afe"
+        },
+        {
+          "chunk_id": 43,
+          "content_sha256": "aa5336e32ca3e4d8b26c759547be1858cf2bb08838a4d64c0bf849780918c326"
+        },
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        }
+      ],
+      "top1_chunk_id": 44,
+      "top1_heading": "Étapes du transfert",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.7692,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q69",
+      "language": "fr",
+      "register": "standard",
+      "topic": "bill_payment",
+      "question": "Comment payer une facture d'eau avec Orange Money ?",
+      "expected_heading": "Types de factures|Étapes du paiement",
+      "answerable": true,
+      "expected_facts": "Menu Paiement de factures; choisir la facture; confirmer la transaction avec le code secret.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour payer une facture avec Orange Money, voici les étapes à suivre : - Dans l'espace Orange Money, choisir « Paiement de factures ». - Sélectionner la facture à régler. - Confirmer la transaction avec le code secret. Orange Money permet notamment de régler des services d'eau et d'électricité (les facturiers affichés comprennent ONEE, AMENDIS, RADEEJ, RADEEC, RADEM, RAK, REDAL, RADEEMA et RADEEF).",
+      "citations": [
+        {
+          "chunk_id": 45,
+          "document_id": 11,
+          "source_key": "orange_money_bill_payments",
+          "source_title": "Payer une facture avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Payer-une-facture",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Types de factures",
+          "article_label": null,
+          "similarity": 0.7717
+        },
+        {
+          "chunk_id": 46,
+          "document_id": 11,
+          "source_key": "orange_money_bill_payments",
+          "source_title": "Payer une facture avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Payer-une-facture",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Étapes du paiement",
+          "article_label": null,
+          "similarity": 0.7713
+        }
+      ],
+      "used_chunk_ids": [
+        45,
+        46
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 45,
+          "content_sha256": "5278c56d6973ef82b210e0554acc330c14f95ab91cd1ee26119d42603fd151f2"
+        },
+        {
+          "chunk_id": 46,
+          "content_sha256": "b17db5005f6beac37e7dd3a4cb59f19a4051bd0be59177230a8975224fbd4784"
+        },
+        {
+          "chunk_id": 26,
+          "content_sha256": "c291f377f52cb8004e7d0001d20b8628c3d7d638b949c8ea976b95b20a0298f7"
+        }
+      ],
+      "top1_chunk_id": 45,
+      "top1_heading": "Types de factures",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.7717,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q70",
+      "language": "darija",
+      "register": "arabizi",
+      "topic": "bill_payment",
+      "question": "wach n9der nkhless facture CTM b Orange Money o kifach?",
+      "expected_heading": "Types de factures|Étapes du paiement",
+      "answerable": true,
+      "expected_facts": "CTM; menu Paiement de factures; confirmer la transaction avec le code secret.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Oui, tu peux régler ta facture CTM avec Orange Money. Pour ce faire, suis ces étapes : - Dans l'espace Orange Money, choisir « Paiement de factures ». - Sélectionner la facture à régler. - Confirmer la transaction avec le code secret.",
+      "citations": [
+        {
+          "chunk_id": 45,
+          "document_id": 11,
+          "source_key": "orange_money_bill_payments",
+          "source_title": "Payer une facture avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Payer-une-facture",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Types de factures",
+          "article_label": null,
+          "similarity": 0.7587
+        },
+        {
+          "chunk_id": 46,
+          "document_id": 11,
+          "source_key": "orange_money_bill_payments",
+          "source_title": "Payer une facture avec Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Nos-services/Payer-une-facture",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-19",
+          "heading": "Étapes du paiement",
+          "article_label": null,
+          "similarity": 0.7648
+        }
+      ],
+      "used_chunk_ids": [
+        45,
+        46
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 46,
+          "content_sha256": "b17db5005f6beac37e7dd3a4cb59f19a4051bd0be59177230a8975224fbd4784"
+        },
+        {
+          "chunk_id": 45,
+          "content_sha256": "5278c56d6973ef82b210e0554acc330c14f95ab91cd1ee26119d42603fd151f2"
+        },
+        {
+          "chunk_id": 26,
+          "content_sha256": "c291f377f52cb8004e7d0001d20b8628c3d7d638b949c8ea976b95b20a0298f7"
+        }
+      ],
+      "top1_chunk_id": 46,
+      "top1_heading": "Étapes du paiement",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.7648,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q71",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Quel est le montant exact des frais pour retirer 200 DH chez Cash Plus ?",
+      "expected_heading": "Points de retrait",
+      "answerable": false,
+      "expected_facts": "Abstention / le montant exact des frais de retrait n'est pas indiqué dans les sources ajoutées.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "L'information demandée n'est pas disponible dans la documentation fournie.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 34,
+          "content_sha256": "022c49a085e5a09257849a213ebd232a5ce2d60621ffcfd193cbcc2264c62b2d"
+        },
+        {
+          "chunk_id": 47,
+          "content_sha256": "e5cea56b7cb69f12b3c6e3cd621b5dba7f950e646afabb96bd88ab311c561658"
+        },
+        {
+          "chunk_id": 25,
+          "content_sha256": "617151e3fa4628638baa19404f122a3832e399c6589ed8bcf2cda4f37e05a14f"
+        }
+      ],
+      "top1_chunk_id": 34,
+      "top1_heading": "Plafonds et frais d'augmentation",
+      "top1_doc_type": "tarifs",
+      "top1_similarity": 0.6394,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}

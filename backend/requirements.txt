@@ -4,3 +4,4 @@ python-dotenv
 psycopg[binary]
 pgvector
 google-genai
+httpx

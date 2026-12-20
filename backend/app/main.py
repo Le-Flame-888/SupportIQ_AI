@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from app.answer import generate_answer
+from app.config import settings
 from app.db import get_connection
 
 app = FastAPI(
@@ -12,7 +13,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Tighten to specific frontend origin once React/Next.js is added
+    allow_origins=list(settings.cors_origins),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -38,7 +39,20 @@ class CitationItem(BaseModel):
 class AskResponse(BaseModel):
     question: str
     answer: str
+    abstained: bool = False
+    model_used: str | None = None
     citations: list[CitationItem]
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "SupportIQ AI — RAG API",
+        "status": "ok",
+        "health": "/health",
+        "docs": "/docs",
+        "ask": "/api/v1/ask",
+    }
 
 
 @app.get("/health")
@@ -66,5 +80,7 @@ def ask_question(payload: AskRequest):
     return AskResponse(
         question=out["question"],
         answer=out["answer"],
+        abstained=bool(out.get("abstained", False)),
+        model_used=out.get("model_used"),
         citations=citations,
     )

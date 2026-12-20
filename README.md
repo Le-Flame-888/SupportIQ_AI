@@ -1,4 +1,4 @@
-# SupportIQ AI  Customer Support RAG Assistant
+# SupportIQ AI — Customer Support RAG Assistant
 
 Assistant de support pour l'aide **Orange Money**, en français, en darija (alphabet arabe) et en arabizi. Le backend FastAPI récupère les extraits pertinents dans Neon PostgreSQL avec `pgvector`, puis génère une réponse avec Gemini. Le frontend React, Vite et Tailwind permet de poser une question et de consulter les sources.
 
@@ -8,7 +8,7 @@ Assistant de support pour l'aide **Orange Money**, en français, en darija (alph
 - **Recherche vectorielle** — Neon PostgreSQL, extension `pgvector` et index HNSW en distance cosinus. Les embeddings utilisent `gemini-embedding-001` sur 768 dimensions.
 - **Génération** — `gemini-3.5-flash-lite` avec la configuration locale ci-dessous. L'évaluation utilise le modèle configuré sans repli. L'API de démonstration conserve le repli de modèles.
 - **Frontend** — React, Vite et Tailwind. Le panneau de citations affiche le titre, la section, l'identifiant validé de l'extrait et les métadonnées de source disponibles. Les étapes séparées par `•` s'affichent sous forme de liste.
-- **Abstention** — Le frontend affiche un badge **Abstained** lorsque la réponse indique explicitement l'abstention. Avec l'API actuelle, qui renvoie `question`, `answer` et `citations`, il reconnaît aussi les formulations d'insuffisance prévues lorsqu'aucune citation n'est présente.
+- **Abstention** — Le frontend affiche un badge **Abstained** ou **Grounded** selon le champ `abstained` renvoyé par `/api/v1/ask`, et reconnaît aussi les formulations d'insuffisance prévues en secours lorsqu'aucune citation n'est présente.
 
 ## Référence d'évaluation
 
@@ -21,6 +21,7 @@ SupportIQ_AI/
 ├── .env.example
 ├── data/
 │   ├── sources.csv               # Liste et métadonnées des sources
+│   ├── curated/                  # Résumés paraphrasés et versionnés de sources officielles
 │   └── raw/                      # Textes sources locaux, ignorés par Git
 ├── eval/
 │   ├── test_questions.csv        # 62 questions
@@ -38,14 +39,16 @@ Prérequis : Python 3.11 ou compatible, Node.js 22.12+ avec npm, une base Neon e
 
 ### 1. Démarrer le backend
 
+Ce projet utilise **FastAPI + Uvicorn** (il n'y a donc pas de fichier `manage.py` ; le point d'entrée ASGI est `app.main:app` dans `backend/app/main.py`).
+
 Depuis la racine du dépôt, créez un environnement virtuel avec un interpréteur Python installé. Sous PowerShell, les commandes suivantes utilisent directement son exécutable :
 
 ~~~powershell
 python -m venv .venv
-..venvScriptspython.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
 ~~~
 
-Sous Linux ou macOS, utilisez `.venv/bin/python` à la place de `..venvScriptspython.exe`. Sous Windows, si `python` ouvre le Microsoft Store, utilisez `py -3.11 -m venv .venv` si Python 3.11 est installé, ou le chemin de votre interpréteur Python 64 bits.
+Sous Linux ou macOS, utilisez `.venv/bin/python` à la place de `.\.venv\Scripts\python.exe`. Sous Windows, si `python` ouvre le Microsoft Store, utilisez `py -3.11 -m venv .venv` si Python 3.11 est installé, ou le chemin de votre interpréteur Python 64 bits.
 
 Créez un fichier `.env` à la racine à partir de `.env.example` et renseignez vos propres identifiants. Le fichier `.env` est ignoré par Git.
 
@@ -55,12 +58,13 @@ GEMINI_API_KEY=...
 EMBEDDING_MODEL=gemini-embedding-001
 EMBEDDING_DIM=768
 LLM_MODEL=gemini-3.5-flash-lite
+CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ~~~
 
 Avec une base déjà initialisée et alimentée, lancez l'API depuis la racine :
 
 ~~~powershell
-..venvScriptspython.exe -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
 ~~~
 
 Consultez `http://127.0.0.1:8000/health` pour vérifier la connexion à Neon et `http://127.0.0.1:8000/docs` pour explorer l'API.
@@ -86,11 +90,17 @@ python scripts/init_db.py
 python scripts/check_db.py
 ~~~
 
-Placez les textes nettoyés dans `data/raw/` et renseignez les chemins et métadonnées dans `data/sources.csv`. Lancez ensuite l'ingestion, puis un test rapide :
+Les sept entrées actuelles de `data/sources.csv` pointent vers des résumés paraphrasés dans `data/curated/`; versionnez ces fichiers pour qu'un clone propre puisse prévalider et ingérer le corpus. Réservez `data/raw/` aux captures locales ignorées par Git. Pour ajouter une source, placez son résumé vérifié dans `data/curated/` ou son texte nettoyé local dans `data/raw/`, puis renseignez son chemin et ses métadonnées dans le registre. Vérifiez le registre et le découpage sans appeler les API :
+
+~~~bash
+python -m app.ingest --validate-only
+~~~
+
+Lancez ensuite l'ingestion, puis un test rapide :
 
 ~~~bash
 python -m app.ingest
 python scripts/test_rag.py
 ~~~
 
-L'ingestion appelle l'API d'embeddings Gemini. Pour un contrôle ciblé de l'évaluation depuis `backend/`, utilisez `python -m scripts.evaluate --limit 5`. Les résultats JSON et le tableau de bord `eval/results/metrics_comparison.html` sont générés à la fin du run. Les extraits complets restent dans des fichiers locaux `*.evidence.local.json` ignorés par Git.
+L'ingestion appelle l'API d'embeddings Gemini. Pour un contrôle ciblé de l'évaluation depuis `backend/`, utilisez `python -m scripts.evaluate --limit 5`. Pour évaluer le jeu complémentaire sans modifier la référence verrouillée, utilisez `python -m scripts.evaluate --questions ..\eval\additional_test_questions.csv --top-k 3`. Les résultats JSON et le tableau de bord `eval/results/metrics_comparison.html` sont générés à la fin du run. Les extraits complets restent dans des fichiers locaux `*.evidence.local.json` ignorés par Git.

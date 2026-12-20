@@ -1,17 +1,82 @@
-﻿import { StrictMode, useState } from 'react'
+import { StrictMode, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import { EyeTracker } from './components/EyeTracker'
+import GreetingPreloader from './components/ui/components-preloaders-greetings'
+import { ShiningText } from './components/ui/shining-text'
 
-const apiBase = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '')
-const requestTimeout = 60_000
-const questionLimit = 1000
-const defaultAbstention = "L'information demandée n'est pas disponible dans la documentation fournie."
+const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+const maxQuestionLength = 1000
+const supportGreetings = [
+  { text: 'Bonjour', language: 'French' },
+  { text: 'مرحبا', language: 'Darija / Arabic' },
+  { text: 'Salam', language: 'Arabizi' },
+  { text: 'Azul', language: 'Amazigh' },
+  { text: 'Hello', language: 'English' },
+]
+
+function Icon({ name, className = 'size-4' }) {
+  const props = {
+    'aria-hidden': true,
+    className,
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    strokeWidth: 1.8,
+    viewBox: '0 0 24 24',
+  }
+
+  if (name === 'send') {
+    return (
+      <svg {...props}>
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    )
+  }
+
+  if (name === 'plus') {
+    return (
+      <svg {...props}>
+        <path d="M12 5v14" />
+        <path d="M5 12h14" />
+      </svg>
+    )
+  }
+
+  if (name === 'rotate') {
+    return (
+      <svg {...props}>
+        <path d="M20 7v5h-5" />
+        <path d="M4.93 9A8 8 0 0 1 19 7l1 5" />
+        <path d="M4 17v-5h5" />
+        <path d="M19.07 15A8 8 0 0 1 5 17l-1-5" />
+      </svg>
+    )
+  }
+
+  if (name === 'external') {
+    return (
+      <svg {...props}>
+        <path d="M14 4h6v6" />
+        <path d="m20 4-9 9" />
+        <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg {...props}>
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  )
+}
 
 function sourceLink(value) {
-  if (!value) return null
   try {
     const url = new URL(value)
-    return ['https:', 'http:'].includes(url.protocol) ? url.href : null
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
   } catch {
     return null
   }
@@ -19,170 +84,390 @@ function sourceLink(value) {
 
 function AnswerText({ text }) {
   const blocks = []
-  for (const line of text.split(/\r?\n/)) {
-    const [prose, ...items] = line.split('•')
-    if (prose.trim() || items.length === 0) {
-      const previous = blocks.at(-1)
-      if (previous?.lines) previous.lines.push(prose)
-      else blocks.push({ lines: [prose] })
-    }
-    const bullets = items.map((item) => item.trim()).filter(Boolean)
-    if (bullets.length) {
-      const previous = blocks.at(-1)
-      if (previous?.items) previous.items.push(...bullets)
-      else blocks.push({ items: bullets })
+  let paragraph = []
+  let listItems = []
+
+  function flushParagraph() {
+    if (paragraph.length) {
+      blocks.push({ type: 'paragraph', text: paragraph.join(' ') })
+      paragraph = []
     }
   }
 
+  function flushList() {
+    if (listItems.length) {
+      blocks.push({ type: 'list', items: listItems })
+      listItems = []
+    }
+  }
+
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim()
+    if (!line) {
+      flushParagraph()
+      flushList()
+      continue
+    }
+
+    const bullet = line.match(/^(?:[•*-]|\d+[.)])\s+(.+)$/)
+    if (bullet) {
+      flushParagraph()
+      listItems.push(bullet[1])
+      continue
+    }
+
+    const inlineBullets = line.split(/\s*•\s*/)
+    if (inlineBullets.length > 1) {
+      flushParagraph()
+      flushList()
+      if (inlineBullets[0]) {
+        blocks.push({ type: 'paragraph', text: inlineBullets[0] })
+      }
+      blocks.push({ type: 'list', items: inlineBullets.slice(1).filter(Boolean) })
+      continue
+    }
+
+    flushList()
+    paragraph.push(line)
+  }
+
+  flushParagraph()
+  flushList()
+
   return (
-    <div className="mt-5 space-y-3 wrap-break-word leading-7" dir="auto">
-      {blocks.map((block, index) => block.items ? (
-        <ul key={index} className="list-disc space-y-1 ps-6">
-          {block.items.map((item, itemIndex) => <li key={itemIndex}>{item}</li>)}
-        </ul>
-      ) : block.lines.some((line) => line.trim()) && (
-        <p key={index} className="whitespace-pre-wrap">{block.lines.join('\n').trim()}</p>
-      ))}
+    <div className="answer-body">
+      {blocks.map((block, index) =>
+        block.type === 'list' ? (
+          <ul key={`list-${index}`}>
+            {block.items.map((item, itemIndex) => (
+              <li dir="auto" key={`${index}-${itemIndex}`}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p dir="auto" key={`paragraph-${index}`}>
+            {block.text}
+          </p>
+        ),
+      )}
     </div>
   )
 }
 
-function Answer({ result }) {
-  const abstained = result.abstained === true || (
-    result.abstained == null && result.citations.length === 0 && (
-      result.answer.trim() === defaultAbstention || /ne permettent pas de r\u00e9pondre/iu.test(result.answer)
-    )
-  )
-  const citations = abstained ? [] : result.citations
-  const badge = abstained
-    ? { label: 'Abstained', color: 'bg-amber-100 text-amber-900' }
-    : result.abstained === false
-      ? { label: 'Grounded', color: 'bg-emerald-100 text-emerald-900' }
-      : { label: citations.length ? 'Sources cited' : 'Grounding status unavailable', color: 'bg-slate-100 text-slate-700' }
+function CitationList({ citations }) {
+  if (!citations.length) return null
 
   return (
-    <section aria-labelledby="answer-title" className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="answer-title" className="text-xl font-semibold">Answer</h2>
-        <span className={`rounded-full px-3 py-1 text-sm font-medium ${badge.color}`}>{badge.label}</span>
+    <details className="citations">
+      <summary className="citations__summary">
+        <span>Sources ({citations.length})</span>
+        <Icon className="citations__chevron" name="chevron" />
+      </summary>
+      <ul className="citations__list">
+        {citations.map((citation, index) => {
+          const href = sourceLink(citation.source_url)
+          const title = citation.source_title || 'Documentation Orange Money'
+          const similarity =
+            typeof citation.similarity === 'number'
+              ? `${Math.round(citation.similarity * 100)} %`
+              : null
+          const metadata = [
+            citation.doc_type,
+            citation.doc_version,
+            citation.captured_at,
+            similarity,
+          ].filter(Boolean)
+
+          return (
+            <li className="citation-row" key={citation.chunk_id || `${title}-${index}`}>
+              <div className="citation-row__top">
+                {href ? (
+                  <a
+                    className="citation-row__title"
+                    href={href}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {title}
+                  </a>
+                ) : (
+                  <span className="citation-row__title citation-row__title--static">{title}</span>
+                )}
+                {href && <Icon className="size-3.5 shrink-0 text-ink-subtle" name="external" />}
+              </div>
+              {citation.heading && (
+                <p className="citation-row__heading" dir="auto">
+                  {citation.heading}
+                </p>
+              )}
+              {metadata.length > 0 && (
+                <p className="citation-row__meta">{metadata.join(' · ')}</p>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </details>
+  )
+}
+
+function AssistantMessage({ result, isLatest }) {
+  const abstained = Boolean(result.abstained)
+
+  return (
+    <article className="msg-assistant">
+      <div className="msg-assistant__header">
+        <div className="msg-assistant__title">
+          <span className="msg-assistant__avatar">
+            <EyeTracker
+              size={28}
+              shape="Ball"
+              eyeScale={1.35}
+              idle={!isLatest}
+              within=".workspace"
+            />
+          </span>
+          <span>SupportIQ</span>
+          {result.model_used && <span className="msg-assistant__model">{result.model_used}</span>}
+        </div>
+        <span
+          className={`status-text ${
+            abstained ? 'status-text--abstained' : 'status-text--grounded'
+          }`}
+        >
+          {abstained ? 'Hors documentation' : 'Sourcé'}
+        </span>
       </div>
-      <p className="mt-2 text-sm text-slate-600" dir="auto">{result.question}</p>
       <AnswerText text={result.answer} />
-      {citations.length > 0 && (
-        <details className="mt-6 border-t border-slate-200 pt-4">
-          <summary className="cursor-pointer font-medium">Citations ({citations.length})</summary>
-          <ul className="mt-4 space-y-3">
-            {citations.map((citation) => {
-              const url = sourceLink(citation.source_url)
-              const metadata = [
-                Number.isInteger(citation.chunk_id) ? `Chunk ${citation.chunk_id}` : null,
-                citation.doc_type,
-                citation.doc_version,
-                citation.captured_at,
-              ].filter(Boolean).join(' · ')
-              return (
-                <li key={citation.chunk_id} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  {url ? (
-                    <a className="font-medium text-orange-800 underline underline-offset-2" href={url} target="_blank" rel="noopener noreferrer">
-                      {citation.source_title}
-                    </a>
-                  ) : <p className="font-medium">{citation.source_title}</p>}
-                  {citation.heading && <p className="mt-1 text-sm" dir="auto">{citation.heading}</p>}
-                  {metadata && <p className="mt-2 text-sm text-slate-600">{metadata}</p>}
-                </li>
-              )
-            })}
-          </ul>
-        </details>
-      )}
-    </section>
+      {!abstained && <CitationList citations={result.citations} />}
+    </article>
   )
 }
 
 function App() {
+  const [messages, setMessages] = useState([])
   const [question, setQuestion] = useState('')
-  const [result, setResult] = useState(null)
-  const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const textareaRef = useRef(null)
+  const messageId = useRef(0)
 
-  async function ask(text) {
-    if (!text || loading) return
-    setLoading(true)
+  function nextId() {
+    messageId.current += 1
+    return messageId.current
+  }
+
+  async function sendQuestion(text, addUserMessage = true) {
+    const trimmedQuestion = text.trim()
+    if (!trimmedQuestion || loading) return
+
     setError(null)
-    setResult(null)
+    if (addUserMessage) {
+      setMessages((current) => [...current, { id: nextId(), role: 'user', text: trimmedQuestion }])
+    }
+
+    setLoading(true)
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), requestTimeout)
+    const timeout = setTimeout(() => controller.abort(), 30_000)
+
     try {
       const response = await fetch(`${apiBase}/api/v1/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text, top_k: 3 }),
+        body: JSON.stringify({ question: trimmedQuestion, top_k: 3 }),
         signal: controller.signal,
       })
+
       if (!response.ok) {
-        const details = await response.json().catch(() => null)
-        if (response.status === 503 && details?.code === 'BACKEND_UNREACHABLE') {
-          throw new Error('Could not reach FastAPI. Start the backend on port 8000 and retry.')
-        }
-        throw new Error(`The request failed (HTTP ${response.status}).`)
+        throw new Error(
+          response.status === 503
+            ? 'Backend inaccessible sur le port 8000. Démarrez FastAPI puis réessayez.'
+            : `La requête a échoué (HTTP ${response.status}).`,
+        )
       }
-      const payload = await response.json()
-      if (typeof payload?.question !== 'string' || typeof payload.answer !== 'string' || !Array.isArray(payload.citations)) {
-        throw new Error('The server returned an unexpected response.')
+
+      const result = await response.json()
+      if (typeof result.answer !== 'string' || !Array.isArray(result.citations)) {
+        throw new Error('Réponse serveur inattendue.')
       }
-      setResult(payload)
-    } catch (failure) {
-      const message = controller.signal.aborted
-        ? 'The request timed out.'
-        : failure instanceof TypeError
-          ? 'Could not reach the backend. Check that it is running.'
-          : failure instanceof SyntaxError
-            ? 'The server returned an unexpected response.'
-            : failure.message
-      setError({ message, question: text })
+
+      setMessages((current) => [...current, { id: nextId(), role: 'assistant', result }])
+    } catch (requestError) {
+      setError({
+        question: trimmedQuestion,
+        message:
+          requestError.name === 'AbortError'
+            ? 'Délai dépassé. Vérifiez la connexion ou réessayez.'
+            : requestError.message || 'Une erreur est survenue.',
+      })
     } finally {
-      clearTimeout(timer)
+      clearTimeout(timeout)
       setLoading(false)
     }
   }
 
+  function submitQuestion(event) {
+    event.preventDefault()
+    const trimmedQuestion = question.trim()
+    if (!trimmedQuestion || loading) return
+
+    setQuestion('')
+    if (textareaRef.current) textareaRef.current.style.height = 'auto'
+    void sendQuestion(trimmedQuestion)
+  }
+
+  function handleQuestionChange(event) {
+    setQuestion(event.target.value)
+    event.target.style.height = 'auto'
+    event.target.style.height = `${Math.min(event.target.scrollHeight, 160)}px`
+  }
+
+  function startNewChat() {
+    if (loading) return
+    setMessages([])
+    setQuestion('')
+    setError(null)
+    if (textareaRef.current) textareaRef.current.style.height = 'auto'
+  }
+
+  const canSend = Boolean(question.trim()) && !loading
+
   return (
-    <main className="mx-auto grid max-w-3xl gap-6 px-4 py-10 sm:px-8 sm:py-16">
-      <header>
-        <p className="font-semibold text-orange-800">SupportIQ</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Orange Money help</h1>
-      </header>
-      <form onSubmit={(event) => { event.preventDefault(); ask(question.trim()) }} className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-        <label htmlFor="question" className="block font-semibold">Your question</label>
-        <textarea
-          id="question"
-          dir="auto"
-          rows={4}
-          maxLength={questionLimit}
-          value={question}
-          onChange={(event) => setQuestion(event.target.value)}
-          placeholder="Ask in French or Darija"
-          className="mt-3 block w-full resize-y rounded-xl border border-slate-300 p-3 leading-6 placeholder:text-slate-500"
-        />
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-          <button type="submit" disabled={loading || !question.trim()} className="rounded-lg bg-orange-700 px-5 py-2.5 font-semibold text-white enabled:hover:bg-orange-800 disabled:opacity-50">
-            {loading ? 'Sending…' : 'Ask SupportIQ'}
-          </button>
-          <span className="text-sm tabular-nums text-slate-600">{question.length}/{questionLimit}</span>
-        </div>
-      </form>
-      <div role="status" aria-busy={loading} className={loading || result ? '' : 'sr-only'}>
-        {loading && <p className="text-slate-600">Looking up your question…</p>}
-        {result && <Answer result={result} />}
+    <>
+      <GreetingPreloader greetings={supportGreetings} intervalMs={460} />
+      <div className="app-shell">
+        <header className="topbar" id="navbar">
+          <div className="topbar__inner">
+            <div className="brand">
+              <div className="min-w-0">
+                <p className="brand__title">SupportIQ</p>
+                <p className="brand__sub">Orange Money Maroc</p>
+              </div>
+            </div>
+
+            <div className="topbar__right">
+              <span className="lang-pill">FR · العربية · Arabizi</span>
+              {messages.length > 0 && (
+                <button
+                  className="reset-btn"
+                  disabled={loading}
+                  onClick={startNewChat}
+                  type="button"
+                >
+                  <Icon className="size-3.5" name="plus" />
+                  <span>Nouvelle discussion</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <main className="workspace" id="main-content">
+          {messages.length === 0 ? (
+            <section className="intro">
+              <div className="intro__head">
+                <div className="intro__tracker">
+                  <EyeTracker size={56} shape="Ball" eyeScale={1.2} within=".workspace" />
+                </div>
+                <div className="min-w-0">
+                  <h1 className="intro__title">Assistance Orange Money</h1>
+                  <p className="intro__lead">
+                    Posez votre question en français, darija ou arabizi. Réponses ancrées dans les documents officiels.
+                  </p>
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section aria-busy={loading} aria-label="Échanges" className="thread">
+              {messages.map((message, index) =>
+                message.role === 'user' ? (
+                  <div className="msg-user" key={message.id}>
+                    <div className="msg-user__bubble" dir="auto">
+                      {message.text}
+                    </div>
+                  </div>
+                ) : (
+                  <AssistantMessage
+                    key={message.id}
+                    result={message.result}
+                    isLatest={index === messages.length - 1 && !loading}
+                  />
+                ),
+              )}
+
+              {loading && (
+                <div aria-live="polite" className="loading-inline" role="status">
+                  <span className="msg-assistant__avatar">
+                    <EyeTracker size={28} shape="Ball" eyeScale={1.35} within=".workspace" />
+                  </span>
+                  <ShiningText text="Recherche dans les sources…" />
+                </div>
+              )}
+
+              {error && !loading && (
+                <div className="error-inline" role="alert">
+                  <span>{error.message}</span>
+                  <button
+                    className="error-inline__retry"
+                    onClick={() => void sendQuestion(error.question, false)}
+                    type="button"
+                  >
+                    <Icon className="size-3.5" name="rotate" />
+                    Réessayer
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
+        </main>
+
+        <footer className="composer-bar">
+          <div className="composer-bar__inner">
+            <form className="composer-box" onSubmit={submitQuestion}>
+              <label className="sr-only" htmlFor="question">
+                Votre question sur Orange Money
+              </label>
+              <textarea
+                dir="auto"
+                id="question"
+                maxLength={maxQuestionLength}
+                onChange={handleQuestionChange}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                    event.preventDefault()
+                    event.currentTarget.form?.requestSubmit()
+                  }
+                }}
+                placeholder="Posez votre question en français, darija ou arabizi…"
+                ref={textareaRef}
+                rows={1}
+                value={question}
+              />
+              <div className="composer-box__footer">
+                <p className="composer-box__hint">
+                  Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne
+                </p>
+                <div className="composer-box__actions">
+                  <span className="composer-box__counter">
+                    {question.length}/{maxQuestionLength}
+                  </span>
+                  <button className="send-btn" disabled={!canSend} type="submit">
+                    <span>Envoyer</span>
+                    <Icon className="size-3.5" name="send" />
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </footer>
       </div>
-      {error && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 p-4 text-red-950">
-          <p role="alert">{error.message}</p>
-          <button type="button" onClick={() => ask(error.question)} className="rounded-lg border border-red-700 px-3 py-2 font-medium hover:bg-red-100">Retry</button>
-        </div>
-      )}
-    </main>
+    </>
   )
 }
 
-createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

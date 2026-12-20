@@ -452,6 +452,12 @@ if __name__ == "__main__":
         help="Optional maximum number of questions to evaluate from the CSV.",
     )
     parser.add_argument(
+        "--questions",
+        type=Path,
+        default=None,
+        help="Optional CSV question set; defaults to eval/test_questions.csv.",
+    )
+    parser.add_argument(
         "--top-k",
         type=int,
         default=3,
@@ -461,6 +467,8 @@ if __name__ == "__main__":
     results_dir = project_root / "eval" / "results"
     if args.from_results and args.snapshot_legacy:
         parser.error("Choose either --from-results or --snapshot-legacy.")
+    if args.questions and (args.from_results or args.snapshot_legacy):
+        parser.error("--questions applies only to a new evaluation run.")
     if args.snapshot_legacy:
         snapshot_legacy_results(args.snapshot_legacy)
     elif args.from_results:
@@ -469,7 +477,7 @@ if __name__ == "__main__":
         if args.limit is not None and args.limit <= 0:
             parser.error("--limit must be positive.")
         run_evaluation(
-            csv_path=project_root / "eval" / "test_questions.csv",
+            csv_path=args.questions or project_root / "eval" / "test_questions.csv",
             results_dir=results_dir,
             top_k=args.top_k,
             limit=args.limit,
