@@ -1,10 +1,13 @@
-import { StrictMode, useRef, useState } from 'react'
+import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { useReducedMotion } from 'framer-motion'
 import './index.css'
 import { EyeTracker } from './components/EyeTracker'
+import CursorRingField from './components/ui/cursor-ring-field'
 import GreetingPreloader from './components/ui/components-preloaders-greetings'
 import { ShiningText } from './components/ui/shining-text'
 
+const ReactMarkdown = lazy(() => import('react-markdown'))
 const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 const maxQuestionLength = 1000
 const supportGreetings = [
@@ -14,6 +17,46 @@ const supportGreetings = [
   { text: 'Azul', language: 'Amazigh' },
   { text: 'Hello', language: 'English' },
 ]
+const starterQuestions = {
+  fr: [
+    'Quels sont les plafonds de compte ?',
+    'Comment réinitialiser mon code secret oublié ?',
+    'Où retirer de l’argent avec Orange Money ?',
+    'Comment envoyer de l’argent au Maroc ?',
+  ],
+  ar: [
+    'شنو هي سقوف الحساب؟',
+    'كيفاش نعاود نضبط الكود السري إلا نسيتو؟',
+    'فين نقدر نسحب الفلوس ديالي؟',
+    'كيفاش نصيفط الفلوس فالمغرب؟',
+  ],
+  arabizi: [
+    'ch7al howa plafond dyal compte?',
+    'nsit code secret, kifach n3awd nconfigurih?',
+    'fin n9der ns7eb flousi?',
+    'kifach nsift flous f lmaghrib?',
+  ],
+}
+const welcomeCopy = {
+  fr: {
+    title: 'Assistance Orange Money',
+    description:
+      'Posez votre question en français, darija ou arabizi. Réponses ancrées dans les documents officiels.',
+    starters: 'Questions fréquentes',
+  },
+  ar: {
+    title: 'مساعدة Orange Money',
+    description:
+      'سول على خدمات Orange Money بالدارجة أو العربية، والجواب غادي يعتمد على المعلومات المتوفرة.',
+    starters: 'أسئلة شائعة',
+  },
+  arabizi: {
+    title: 'Msa3da Orange Money',
+    description:
+      'Sowel b français, darija wla arabizi. L-ajwiba mabniya 3la l-ma3loumat l-motawifra.',
+    starters: 'As2ila kayt3awdou',
+  },
+}
 
 function Icon({ name, className = 'size-4' }) {
   const props = {
@@ -30,8 +73,8 @@ function Icon({ name, className = 'size-4' }) {
   if (name === 'send') {
     return (
       <svg {...props}>
-        <path d="M5 12h14" />
-        <path d="m12 5 7 7-7 7" />
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
       </svg>
     )
   }
@@ -82,75 +125,29 @@ function sourceLink(value) {
   }
 }
 
-function AnswerText({ text }) {
-  const blocks = []
-  let paragraph = []
-  let listItems = []
-
-  function flushParagraph() {
-    if (paragraph.length) {
-      blocks.push({ type: 'paragraph', text: paragraph.join(' ') })
-      paragraph = []
-    }
-  }
-
-  function flushList() {
-    if (listItems.length) {
-      blocks.push({ type: 'list', items: listItems })
-      listItems = []
-    }
-  }
-
-  for (const rawLine of text.split(/\r?\n/)) {
-    const line = rawLine.trim()
-    if (!line) {
-      flushParagraph()
-      flushList()
-      continue
-    }
-
-    const bullet = line.match(/^(?:[•*-]|\d+[.)])\s+(.+)$/)
-    if (bullet) {
-      flushParagraph()
-      listItems.push(bullet[1])
-      continue
-    }
-
-    const inlineBullets = line.split(/\s*•\s*/)
-    if (inlineBullets.length > 1) {
-      flushParagraph()
-      flushList()
-      if (inlineBullets[0]) {
-        blocks.push({ type: 'paragraph', text: inlineBullets[0] })
-      }
-      blocks.push({ type: 'list', items: inlineBullets.slice(1).filter(Boolean) })
-      continue
-    }
-
-    flushList()
-    paragraph.push(line)
-  }
-
-  flushParagraph()
-  flushList()
-
+function AnswerText({ text, language, isStreaming = false }) {
+  const isArabic = language === 'ar'
   return (
-    <div className="answer-body">
-      {blocks.map((block, index) =>
-        block.type === 'list' ? (
-          <ul key={`list-${index}`}>
-            {block.items.map((item, itemIndex) => (
-              <li dir="auto" key={`${index}-${itemIndex}`}>
-                {item}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p dir="auto" key={`paragraph-${index}`}>
-            {block.text}
-          </p>
-        ),
-      )}
+    <div
+      aria-busy={isStreaming}
+      className={`answer-body${isArabic ? ' answer-body--arabic' : ''}`}
+      dir={isArabic ? 'rtl' : 'auto'}
+      lang={isArabic ? 'ar' : undefined}
+    >
+      <Suspense fallback={<p aria-hidden="true" className="answer-body__loading" />}>
+        <ReactMarkdown
+          components={{
+            p: ({ node: _node, ...props }) => <p dir="auto" {...props} />,
+            li: ({ node: _node, ...props }) => <li dir="auto" {...props} />,
+            h1: ({ node: _node, ...props }) => <h1 dir="auto" {...props} />,
+            h2: ({ node: _node, ...props }) => <h2 dir="auto" {...props} />,
+            h3: ({ node: _node, ...props }) => <h3 dir="auto" {...props} />,
+          }}
+        >
+          {text}
+        </ReactMarkdown>
+      </Suspense>
+      {isStreaming && <span aria-hidden="true" className="streaming-cursor" />}
     </div>
   )
 }
@@ -168,15 +165,10 @@ function CitationList({ citations }) {
         {citations.map((citation, index) => {
           const href = sourceLink(citation.source_url)
           const title = citation.source_title || 'Documentation Orange Money'
-          const similarity =
-            typeof citation.similarity === 'number'
-              ? `${Math.round(citation.similarity * 100)} %`
-              : null
           const metadata = [
             citation.doc_type,
             citation.doc_version,
             citation.captured_at,
-            similarity,
           ].filter(Boolean)
 
           return (
@@ -212,8 +204,59 @@ function CitationList({ citations }) {
   )
 }
 
-function AssistantMessage({ result, isLatest }) {
+function InspectionDetails({ result }) {
+  const hasScores = result.citations.some((citation) => typeof citation.similarity === 'number')
+  if (!result.model_used && !hasScores) return null
+
+  return (
+    <details className="inspection">
+      <summary className="inspection__summary">Détails techniques</summary>
+      <dl className="inspection__list">
+        {result.model_used && (
+          <div className="inspection__row">
+            <dt>Modèle</dt>
+            <dd>{result.model_used}</dd>
+          </div>
+        )}
+        {hasScores && (
+          <div className="inspection__row">
+            <dt>Scores de retrieval</dt>
+            <dd>
+              {result.citations
+                .filter((citation) => typeof citation.similarity === 'number')
+                .map((citation) => `${citation.chunk_id}: ${Math.round(citation.similarity * 100)} %`)
+                .join(' · ')}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </details>
+  )
+}
+
+function AssistantMessage({ result, isLatest, isStreaming, language, onStreamComplete }) {
   const abstained = Boolean(result.abstained)
+  const [streamedAnswer, setStreamedAnswer] = useState('')
+
+  useEffect(() => {
+    if (!isStreaming) return
+
+    const characters = Array.from(result.answer)
+    const chunkSize = Math.max(1, Math.ceil(characters.length / 160))
+    let visibleLength = 0
+
+    const intervalId = window.setInterval(() => {
+      visibleLength = Math.min(visibleLength + chunkSize, characters.length)
+      setStreamedAnswer(characters.slice(0, visibleLength).join(''))
+
+      if (visibleLength >= characters.length) {
+        window.clearInterval(intervalId)
+        onStreamComplete()
+      }
+    }, 24)
+
+    return () => window.clearInterval(intervalId)
+  }, [isStreaming, onStreamComplete, result.answer])
 
   return (
     <article className="msg-assistant">
@@ -222,14 +265,13 @@ function AssistantMessage({ result, isLatest }) {
           <span className="msg-assistant__avatar">
             <EyeTracker
               size={28}
-              shape="Ball"
+              shape="Hexagon"
               eyeScale={1.35}
               idle={!isLatest}
               within=".workspace"
             />
           </span>
           <span>SupportIQ</span>
-          {result.model_used && <span className="msg-assistant__model">{result.model_used}</span>}
         </div>
         <span
           className={`status-text ${
@@ -239,8 +281,13 @@ function AssistantMessage({ result, isLatest }) {
           {abstained ? 'Hors documentation' : 'Sourcé'}
         </span>
       </div>
-      <AnswerText text={result.answer} />
+      <AnswerText
+        isStreaming={isStreaming}
+        language={language}
+        text={isStreaming ? streamedAnswer : result.answer}
+      />
       {!abstained && <CitationList citations={result.citations} />}
+      <InspectionDetails result={result} />
     </article>
   )
 }
@@ -248,21 +295,78 @@ function AssistantMessage({ result, isLatest }) {
 function App() {
   const [messages, setMessages] = useState([])
   const [question, setQuestion] = useState('')
+  const [language, setLanguage] = useState('fr')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [streamingMessageId, setStreamingMessageId] = useState(null)
   const textareaRef = useRef(null)
+  const threadRef = useRef(null)
+  const followOutputRef = useRef(true)
   const messageId = useRef(0)
+  const prefersReducedMotion = useReducedMotion()
+  const handleStreamComplete = useCallback(() => setStreamingMessageId(null), [])
+
+  useEffect(() => {
+    let previousScrollY = window.scrollY
+
+    function handleScroll() {
+      const currentScrollY = window.scrollY
+      const distanceFromBottom =
+        document.documentElement.scrollHeight -
+        currentScrollY -
+        document.documentElement.clientHeight
+
+      if (distanceFromBottom <= 120) {
+        followOutputRef.current = true
+      } else if (currentScrollY < previousScrollY) {
+        followOutputRef.current = false
+      }
+
+      previousScrollY = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const thread = threadRef.current
+    if (!thread) return
+
+    function scrollToLatest() {
+      if (!followOutputRef.current) return
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'auto',
+      })
+    }
+
+    const observer = new ResizeObserver(scrollToLatest)
+    observer.observe(thread)
+    window.requestAnimationFrame(() => {
+      if (followOutputRef.current) {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth',
+        })
+      }
+    })
+
+    return () => observer.disconnect()
+  }, [loading, messages.length, streamingMessageId])
 
   function nextId() {
     messageId.current += 1
     return messageId.current
   }
 
-  async function sendQuestion(text, addUserMessage = true) {
+  async function sendQuestion(text, addUserMessage = true, responseLanguage = language) {
     const trimmedQuestion = text.trim()
     if (!trimmedQuestion || loading) return
 
     setError(null)
+    followOutputRef.current = true
+    setStreamingMessageId(null)
     if (addUserMessage) {
       setMessages((current) => [...current, { id: nextId(), role: 'user', text: trimmedQuestion }])
     }
@@ -292,10 +396,16 @@ function App() {
         throw new Error('Réponse serveur inattendue.')
       }
 
-      setMessages((current) => [...current, { id: nextId(), role: 'assistant', result }])
+      const assistantId = nextId()
+      setMessages((current) => [
+        ...current,
+        { id: assistantId, role: 'assistant', result, language: responseLanguage },
+      ])
+      setStreamingMessageId(assistantId)
     } catch (requestError) {
       setError({
         question: trimmedQuestion,
+        language: responseLanguage,
         message:
           requestError.name === 'AbortError'
             ? 'Délai dépassé. Vérifiez la connexion ou réessayez.'
@@ -328,15 +438,35 @@ function App() {
     setMessages([])
     setQuestion('')
     setError(null)
+    followOutputRef.current = true
+    setStreamingMessageId(null)
     if (textareaRef.current) textareaRef.current.style.height = 'auto'
   }
 
   const canSend = Boolean(question.trim()) && !loading
+  const intro = welcomeCopy[language]
+  const placeholder =
+    language === 'ar'
+      ? 'اكتب سؤالك حول Orange Money…'
+      : language === 'arabizi'
+        ? 'kteb sou2alek 3la Orange Money…'
+        : 'Posez votre question ici…'
 
   return (
     <>
       <GreetingPreloader greetings={supportGreetings} intervalMs={460} />
-      <div className="app-shell">
+      <div className="app-shell" data-language={language}>
+        <div aria-hidden="true" className="app-background">
+          <CursorRingField
+            background="transparent"
+            density={220}
+            dotSize={400}
+            interactive={!prefersReducedMotion}
+            speed={prefersReducedMotion ? 12 : 26}
+            style={{ minWidth: 0, minHeight: 0, opacity: 0.48, pointerEvents: 'none' }}
+            key={prefersReducedMotion ? 'reduced-motion' : 'interactive'}
+          />
+        </div>
         <header className="topbar" id="navbar">
           <div className="topbar__inner">
             <div className="brand">
@@ -345,9 +475,26 @@ function App() {
                 <p className="brand__sub">Orange Money Maroc</p>
               </div>
             </div>
-
             <div className="topbar__right">
-              <span className="lang-pill">FR · العربية · Arabizi</span>
+              <div aria-label="Choisir la langue" className="lang-selector" role="group">
+                {[
+                  { id: 'fr', label: 'FR' },
+                  { id: 'ar', label: 'العربية' },
+                  { id: 'arabizi', label: 'Arabizi' },
+                ].map((option) => (
+                  <button
+                    aria-pressed={language === option.id}
+                    className={`lang-selector__option${language === option.id ? ' is-active' : ''}`}
+                    dir={option.id === 'ar' ? 'rtl' : 'ltr'}
+                    lang={option.id === 'ar' ? 'ar' : undefined}
+                    key={option.id}
+                    onClick={() => setLanguage(option.id)}
+                    type="button"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
               {messages.length > 0 && (
                 <button
                   className="reset-btn"
@@ -365,21 +512,45 @@ function App() {
 
         <main className="workspace" id="main-content">
           {messages.length === 0 ? (
-            <section className="intro">
+            <section
+              className="intro"
+              dir={language === 'ar' ? 'rtl' : 'ltr'}
+              lang={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
+            >
               <div className="intro__head">
                 <div className="intro__tracker">
-                  <EyeTracker size={56} shape="Ball" eyeScale={1.2} within=".workspace" />
+                  <EyeTracker size={56} shape="Hexagon" eyeScale={1.2} within=".workspace" />
                 </div>
                 <div className="min-w-0">
-                  <h1 className="intro__title">Assistance Orange Money</h1>
-                  <p className="intro__lead">
-                    Posez votre question en français, darija ou arabizi. Réponses ancrées dans les documents officiels.
-                  </p>
+                  <h1 className="intro__title">{intro.title}</h1>
+                  <p className="intro__lead">{intro.description}</p>
+                </div>
+              </div>
+              <div className="starter-prompts">
+                <p className="starter-prompts__label">{intro.starters}</p>
+                <div className="starter-prompts__list">
+                  {starterQuestions[language].map((starter) => (
+                    <button
+                      className="starter-chip"
+                      dir={language === 'ar' ? 'rtl' : 'auto'}
+                      disabled={loading}
+                      key={starter}
+                      onClick={() => void sendQuestion(starter)}
+                      type="button"
+                    >
+                      {starter}
+                    </button>
+                  ))}
                 </div>
               </div>
             </section>
           ) : (
-            <section aria-busy={loading} aria-label="Échanges" className="thread">
+            <section
+              aria-busy={loading}
+              aria-label="Échanges"
+              className="thread"
+              ref={threadRef}
+            >
               {messages.map((message, index) =>
                 message.role === 'user' ? (
                   <div className="msg-user" key={message.id}>
@@ -391,7 +562,10 @@ function App() {
                   <AssistantMessage
                     key={message.id}
                     result={message.result}
+                    language={message.language}
                     isLatest={index === messages.length - 1 && !loading}
+                    isStreaming={message.id === streamingMessageId && index === messages.length - 1}
+                    onStreamComplete={handleStreamComplete}
                   />
                 ),
               )}
@@ -399,7 +573,7 @@ function App() {
               {loading && (
                 <div aria-live="polite" className="loading-inline" role="status">
                   <span className="msg-assistant__avatar">
-                    <EyeTracker size={28} shape="Ball" eyeScale={1.35} within=".workspace" />
+                    <EyeTracker size={28} shape="Hexagon" eyeScale={1.35} within=".workspace" />
                   </span>
                   <ShiningText text="Recherche dans les sources…" />
                 </div>
@@ -410,7 +584,7 @@ function App() {
                   <span>{error.message}</span>
                   <button
                     className="error-inline__retry"
-                    onClick={() => void sendQuestion(error.question, false)}
+                    onClick={() => void sendQuestion(error.question, false, error.language)}
                     type="button"
                   >
                     <Icon className="size-3.5" name="rotate" />
@@ -429,8 +603,9 @@ function App() {
                 Votre question sur Orange Money
               </label>
               <textarea
-                dir="auto"
+                dir={language === 'ar' ? 'rtl' : 'auto'}
                 id="question"
+                lang={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
                 maxLength={maxQuestionLength}
                 onChange={handleQuestionChange}
                 onKeyDown={(event) => {
@@ -439,21 +614,22 @@ function App() {
                     event.currentTarget.form?.requestSubmit()
                   }
                 }}
-                placeholder="Posez votre question en français, darija ou arabizi…"
+                placeholder={placeholder}
                 ref={textareaRef}
                 rows={1}
                 value={question}
               />
               <div className="composer-box__footer">
-                <p className="composer-box__hint">
-                  Entrée pour envoyer · Maj + Entrée pour une nouvelle ligne
-                </p>
                 <div className="composer-box__actions">
                   <span className="composer-box__counter">
                     {question.length}/{maxQuestionLength}
                   </span>
-                  <button className="send-btn" disabled={!canSend} type="submit">
-                    <span>Envoyer</span>
+                  <button
+                    aria-label="Envoyer la question"
+                    className="send-btn"
+                    disabled={!canSend}
+                    type="submit"
+                  >
                     <Icon className="size-3.5" name="send" />
                   </button>
                 </div>
