@@ -10,6 +10,13 @@ Assistant de support pour l'aide **Orange Money**, en français, en darija (alph
 - **Frontend** — React, Vite et Tailwind. Le panneau de citations affiche le titre, la section, l'identifiant validé de l'extrait et les métadonnées de source disponibles. Les étapes séparées par `•` s'affichent sous forme de liste.
 - **Abstention** — Le frontend affiche un badge **Abstained** ou **Grounded** selon le champ `abstained` renvoyé par `/api/v1/ask`, et reconnaît aussi les formulations d'insuffisance prévues en secours lorsqu'aucune citation n'est présente.
 
+## Screenshots
+
+![SupportIQ introduction](docs/supportIQ_intro.png)
+![SupportIQ application](docs/supportIQ_app.png)
+![SupportIQ thinking](docs/supportIQ_thinking.png)
+![SupportIQ answer](docs/supportIQ_answer.png)
+
 ## Référence d'évaluation
 
 La référence verrouillée au commit `75043e8` est de **61/62 réponses fiables (98,39 %)** avec `gemini-3.5-flash-lite` et le prompt `e1918427…`. Le jeu de questions et les règles de score de cette référence sont conservés. Ce résultat porte sur le jeu d'évaluation utilisé pendant la mise au point. [Résultat de référence](eval/results/eval_20261217_121152_202737.json) · [Jeu de questions](eval/test_questions.csv)
