@@ -1,0 +1,10 @@
+id,language,register,topic,question,expected_heading,answerable,expected_facts
+IAM01,fr,standard,plafonds,Quels justificatifs fournir pour ouvrir un compte MT Cash de niveau 3 ?,ARTICLE 4 - OUVERTURE DU COMPTE MT CASH,true,Pièce d’identité valide et justificatif de domicile de moins de trois mois.
+IAM02,darija,arabic_script,depot,فين نقدر ندير ديبو بالكاش فحساب MT Cash ديالي؟,Comment déposer des espèces sur mon compte MT Cash ?,true,فنقطة بيع معتمدة ديال MT Cash.
+IAM03,darija,arabizi,retrait,Kifach nvalidi retrait MT Cash 3nd agent ?,Comment valider un retrait MT Cash ?,true,Le client valide avec son PIN dans l’application mobile.
+IAM04,fr,standard,transfert,Dans quel pays la convention MT Cash prévoit-elle les transferts entre comptes de paiement ?,ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH,true,Au Maroc.
+IAM05,fr,standard,factures,Comment régler une facture depuis l’application MT Cash ?,Comment payer une facture avec MT Cash ?,true,"Choisir le créancier, renseigner les informations demandées et valider avec le code secret."
+IAM06,fr,standard,code_secret,Quel identifiant accompagne le mot de passe pour accéder au compte MT Cash ?,ARTICLE 6 - CODES ET SECURITE,true,Le numéro de mobile.
+IAM07,fr,standard,assistance,Comment joindre le service client MT Cash depuis un mobile IAM ?,Comment contacter le service client MT Cash ?,true,Appeler le 420.
+IAM08,fr,standard,hors_scope,Quel est le prix de la fibre optique Maroc Telecom pour mon logement ?,NONE,false,Abstention / information hors documentation.
+IAM09,darija,arabizi,hors_scope,Ch7al taman dyal billet dyal tayara l Paris ?,NONE,false,Abstention / information hors documentation.
