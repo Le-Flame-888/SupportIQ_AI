@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from app import uploads
-from app.answer import generate_answer
+from app.answer import ResponseLanguage, generate_answer
 from app.config import settings
 from app.db import get_connection
 from app.operators import Operator, OperatorFilter
@@ -32,6 +32,9 @@ app.add_middleware(
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
+    language: ResponseLanguage | None = Field(
+        default=None, description="Response language. Omit to follow the question."
+    )
     session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
     operator: OperatorFilter = "orange"
     top_k: int = Field(default=3, ge=1, le=10)
@@ -89,7 +92,7 @@ def ask_question(payload: AskRequest):
     try:
         out = generate_answer(
             question=payload.question, top_k=payload.top_k, operator=payload.operator,
-            session_chunks=uploads_for_request,
+            session_chunks=uploads_for_request, language=payload.language,
         )
     except Exception:
         logger.exception("RAG pipeline failed")

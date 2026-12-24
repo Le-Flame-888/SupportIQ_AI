@@ -405,7 +405,7 @@ function App() {
     return messageId.current
   }
 
-  async function sendQuestion(text, addUserMessage = true, responseLanguage = language) {
+  async function sendQuestion(text, addUserMessage = true) {
     const trimmedQuestion = text.trim()
     if (!trimmedQuestion || loading || busy) return
 
@@ -418,13 +418,19 @@ function App() {
 
     setLoading(true)
     const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 30_000)
+    const timeout = setTimeout(() => controller.abort(), 60_000)
 
     try {
       const response = await fetch(`${apiBase}/api/v1/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: trimmedQuestion, top_k: 3, operator, session_id: session?.session_id }),
+        body: JSON.stringify({
+          question: trimmedQuestion,
+          language,
+          top_k: 3,
+          operator,
+          session_id: session?.session_id,
+        }),
         signal: controller.signal,
       })
 
@@ -448,13 +454,12 @@ function App() {
       const assistantId = nextId()
       setMessages((current) => [
         ...current,
-        { id: assistantId, role: 'assistant', result, language: responseLanguage },
+        { id: assistantId, role: 'assistant', result, language },
       ])
       setStreamingMessageId(assistantId)
     } catch (requestError) {
       setError({
         question: trimmedQuestion,
-        language: responseLanguage,
         message:
           requestError.name === 'AbortError'
             ? 'Délai dépassé. Vérifiez la connexion ou réessayez.'
@@ -635,7 +640,7 @@ function App() {
                   <span>{error.message}</span>
                   <button
                     className="error-inline__retry"
-                    onClick={() => void sendQuestion(error.question, false, error.language)}
+                    onClick={() => void sendQuestion(error.question, false)}
                     type="button"
                   >
                     <Icon className="size-3.5" name="rotate" />
