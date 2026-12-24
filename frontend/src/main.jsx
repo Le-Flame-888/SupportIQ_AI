@@ -21,7 +21,7 @@ const starterQuestions = {
   fr: [
     'Quels sont les plafonds de compte ?',
     'Comment réinitialiser mon code secret oublié ?',
-    'Où retirer de l’argent avec Orange Money ?',
+    'Où retirer de l’argent ?',
     'Comment envoyer de l’argent au Maroc ?',
   ],
   ar: [
@@ -41,7 +41,7 @@ const welcomeCopy = {
   fr: {
     title: 'Assistance Orange Money',
     description:
-      'Posez votre question en français, darija ou arabizi. Réponses ancrées dans les documents officiels.',
+      'Posez votre question en français, darija ou arabizi. Joignez un document pour le comparer aux sources officielles.',
     starters: 'Questions fréquentes',
   },
   ar: {
@@ -136,6 +136,7 @@ function AnswerText({ text, language, isStreaming = false }) {
     >
       <Suspense fallback={<p aria-hidden="true" className="answer-body__loading" />}>
         <ReactMarkdown
+          disallowedElements={['img']}
           components={{
             p: ({ node: _node, ...props }) => <p dir="auto" {...props} />,
             li: ({ node: _node, ...props }) => <li dir="auto" {...props} />,
@@ -164,8 +165,10 @@ function CitationList({ citations }) {
       <ul className="citations__list">
         {citations.map((citation, index) => {
           const href = sourceLink(citation.source_url)
-          const title = citation.source_title || 'Documentation Orange Money'
+          const title = citation.source_title || 'Documentation'
           const metadata = [
+            citation.source_scope === 'session' ? 'Source utilisateur — session' : 'Source officielle',
+            operators[citation.operator],
             citation.doc_type,
             citation.doc_version,
             citation.captured_at,
@@ -292,7 +295,49 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
   )
 }
 
+const operators = { orange: 'Orange Money', inwi: 'inwi money', iam: 'MT Cash', all: 'Tous les opérateurs' }
+
 function App() {
+  const [operator, setOperator] = useState('orange')
+  const [session, setSession] = useState(null)
+  const [uploadError, setUploadError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const picker = useRef(null)
+  const wallet = operators[operator]
+
+  useEffect(() => {
+    if (!session) return
+    const timer = setTimeout(() => {
+      setSession(null)
+      setUploadError('Session expirée. Ajoutez à nouveau vos documents.')
+    }, session.expires_in * 1000)
+    return () => clearTimeout(timer)
+  }, [session])
+
+  async function updateFiles(file) {
+    setBusy(true)
+    setUploadError('')
+    try {
+      const body = new FormData()
+      if (file) body.append('file', file)
+      if (session) body.append('session_id', session.session_id)
+      const response = await fetch(`${apiBase}/api/v1/uploads`, file
+        ? { method: 'POST', body }
+        : { method: 'DELETE', headers: { 'X-Session-Id': session.session_id } })
+      if (response.status === 404) setSession(null)
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}))
+        throw new Error(typeof data.detail === 'string' ? data.detail : 'Opération impossible.')
+      }
+      setSession(file ? await response.json() : null)
+      return true
+    } catch (err) {
+      setUploadError(err.message)
+      return false
+    } finally {
+      setBusy(false)
+    }
+  }
   const [messages, setMessages] = useState([])
   const [question, setQuestion] = useState('')
   const [language, setLanguage] = useState('fr')
@@ -362,7 +407,7 @@ function App() {
 
   async function sendQuestion(text, addUserMessage = true, responseLanguage = language) {
     const trimmedQuestion = text.trim()
-    if (!trimmedQuestion || loading) return
+    if (!trimmedQuestion || loading || busy) return
 
     setError(null)
     followOutputRef.current = true
@@ -379,11 +424,15 @@ function App() {
       const response = await fetch(`${apiBase}/api/v1/ask`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: trimmedQuestion, top_k: 3 }),
+        body: JSON.stringify({ question: trimmedQuestion, top_k: 3, operator, session_id: session?.session_id }),
         signal: controller.signal,
       })
 
       if (!response.ok) {
+        if (response.status === 404 && session) {
+          setSession(null)
+          throw new Error('Session expirée. Ajoutez à nouveau vos documents.')
+        }
         throw new Error(
           response.status === 503
             ? 'Backend inaccessible sur le port 8000. Démarrez FastAPI puis réessayez.'
@@ -420,7 +469,7 @@ function App() {
   function submitQuestion(event) {
     event.preventDefault()
     const trimmedQuestion = question.trim()
-    if (!trimmedQuestion || loading) return
+    if (!trimmedQuestion || loading || busy) return
 
     setQuestion('')
     if (textareaRef.current) textareaRef.current.style.height = 'auto'
@@ -433,8 +482,10 @@ function App() {
     event.target.style.height = `${Math.min(event.target.scrollHeight, 160)}px`
   }
 
-  function startNewChat() {
-    if (loading) return
+  async function startNewChat() {
+    if (loading || busy) return
+    if (session && !(await updateFiles(null))) return
+    setUploadError('')
     setMessages([])
     setQuestion('')
     setError(null)
@@ -443,13 +494,13 @@ function App() {
     if (textareaRef.current) textareaRef.current.style.height = 'auto'
   }
 
-  const canSend = Boolean(question.trim()) && !loading
+  const canSend = Boolean(question.trim()) && !loading && !busy
   const intro = welcomeCopy[language]
   const placeholder =
     language === 'ar'
-      ? 'اكتب سؤالك حول Orange Money…'
+      ? 'اكتب سؤالك هنا…'
       : language === 'arabizi'
-        ? 'kteb sou2alek 3la Orange Money…'
+        ? 'kteb sou2alek hna…'
         : 'Posez votre question ici…'
 
   return (
@@ -472,7 +523,7 @@ function App() {
             <div className="brand">
               <div className="min-w-0">
                 <p className="brand__title">SupportIQ</p>
-                <p className="brand__sub">Orange Money Maroc</p>
+                <p className="brand__sub">{wallet}</p>
               </div>
             </div>
             <div className="topbar__right">
@@ -498,7 +549,7 @@ function App() {
               {messages.length > 0 && (
                 <button
                   className="reset-btn"
-                  disabled={loading}
+                  disabled={loading || busy}
                   onClick={startNewChat}
                   type="button"
                 >
@@ -522,8 +573,8 @@ function App() {
                   <EyeTracker size={56} shape="Hexagon" eyeScale={1.2} within=".workspace" />
                 </div>
                 <div className="min-w-0">
-                  <h1 className="intro__title">{intro.title}</h1>
-                  <p className="intro__lead">{intro.description}</p>
+                  <h1 className="intro__title">{intro.title.replace('Orange Money', wallet)}</h1>
+                  <p className="intro__lead">{intro.description.replace('Orange Money', wallet)}</p>
                 </div>
               </div>
               <div className="starter-prompts">
@@ -533,7 +584,7 @@ function App() {
                     <button
                       className="starter-chip"
                       dir={language === 'ar' ? 'rtl' : 'auto'}
-                      disabled={loading}
+                      disabled={loading || busy}
                       key={starter}
                       onClick={() => void sendQuestion(starter)}
                       type="button"
@@ -598,9 +649,34 @@ function App() {
 
         <footer className="composer-bar">
           <div className="composer-bar__inner">
+            <div className="source-tools">
+              <select aria-label="Opérateur" value={operator} disabled={loading || busy}
+                onChange={event => setOperator(event.target.value)}>
+                {Object.entries(operators).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
+              <input hidden ref={picker} type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"
+                onChange={event => {
+                  const file = event.target.files[0]
+                  event.target.value = ''
+                  if (file) void updateFiles(file)
+                }} />
+              <button type="button" disabled={loading || busy || session?.files.length >= 5}
+                onClick={() => picker.current.click()}>
+                {busy ? 'Traitement…' : '+ Joindre'}
+              </button>
+              <small>PDF ou image · 5 Mo · 30 min · Lecture par Gemini</small>
+            </div>
+            {session && (
+              <div className="source-tools" role="status">
+                <strong>Source utilisateur — session</strong>
+                <span>{session.files.join(' · ')}</span>
+                <button type="button" disabled={loading || busy} onClick={() => updateFiles(null)}>Tout retirer</button>
+              </div>
+            )}
+            {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
             <form className="composer-box" onSubmit={submitQuestion}>
               <label className="sr-only" htmlFor="question">
-                Votre question sur Orange Money
+                Votre question sur {wallet}
               </label>
               <textarea
                 dir={language === 'ar' ? 'rtl' : 'auto'}

@@ -1,8 +1,10 @@
 import logging
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from app import uploads
 from app.answer import generate_answer
 from app.config import settings
 from app.db import get_connection
@@ -11,10 +13,13 @@ from app.operators import Operator, OperatorFilter
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
+    lifespan=uploads.lifespan,
     title="SupportIQ AI — RAG API",
     version="0.1.0",
     description="Grounded customer support RAG API with pgvector retrieval and source citations.",
 )
+
+app.include_router(uploads.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -27,13 +32,15 @@ app.add_middleware(
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
+    session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
     operator: OperatorFilter = "orange"
     top_k: int = Field(default=3, ge=1, le=10)
 
 
 class CitationItem(BaseModel):
     chunk_id: int
-    operator: Operator = "orange"
+    source_scope: Literal["official", "session"] = "official"
+    operator: Operator | None = "orange"
     heading: str | None = None
     source_title: str
     source_url: str | None = None
@@ -78,9 +85,11 @@ def health_check():
 
 @app.post("/api/v1/ask", response_model=AskResponse)
 def ask_question(payload: AskRequest):
+    uploads_for_request = uploads.store.read(payload.session_id) if payload.session_id else []
     try:
         out = generate_answer(
-            question=payload.question, top_k=payload.top_k, operator=payload.operator
+            question=payload.question, top_k=payload.top_k, operator=payload.operator,
+            session_chunks=uploads_for_request,
         )
     except Exception:
         logger.exception("RAG pipeline failed")

@@ -35,6 +35,8 @@ ALTER TABLE documents
 
 CREATE UNIQUE INDEX IF NOT EXISTS uq_documents_operator_source_key
     ON documents (operator, source_key);
+-- Older deployments used either a UNIQUE constraint or a standalone index.
+ALTER TABLE documents DROP CONSTRAINT IF EXISTS uq_documents_source_key;
 DROP INDEX IF EXISTS uq_documents_source_key;
 
 CREATE INDEX IF NOT EXISTS idx_documents_type_version

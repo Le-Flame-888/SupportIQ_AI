@@ -721,6 +721,29 @@
   margin: 0 auto;
 }
 
+.source-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 0 4px 8px;
+  color: #ddd;
+  font-size: 13px;
+}
+.source-tools :is(select, button) {
+  background: #1d1b19;
+  border: 1px solid #ffffff30;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.source-tools :is(select, button):hover { border-color: #f89745; }
+.source-tools :disabled { opacity: .55; }
+.source-tools small { color: #bdb8b4; }
+.source-tools strong { color: #ffad67; font-weight: 500; }
+.source-tools span { flex: 1 1 130px; overflow-wrap: anywhere; max-height: 58px; overflow: auto; }
+.upload-error { font-size: 13px; color: #ffb19a; padding: 0 4px 8px; }
+
 .composer-box {
   position: relative;
   display: flex;
