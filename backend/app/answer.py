@@ -6,6 +6,7 @@ from typing import Any
 
 from app.config import settings
 from app.retrieve import retrieve_chunks
+from app.operators import OperatorFilter
 from google import genai
 from google.genai import types
 from google.genai.errors import APIError
@@ -276,6 +277,7 @@ def generate_answer(
     question: str,
     *,
     top_k: int = 3,
+    operator: OperatorFilter = "orange",
     min_similarity: float = 0.0,
     doc_type: str | None = None,
     doc_version: str | None = None,
@@ -284,6 +286,7 @@ def generate_answer(
     chunks = retrieve_chunks(
         question,
         top_k=top_k,
+        operator=operator,
         doc_type=doc_type,
         doc_version=doc_version,
     )
@@ -333,6 +336,7 @@ Réponds uniquement à partir des extraits ci-dessus en respectant les règles s
     citations = [
         {
             "chunk_id": ch["chunk_id"],
+            "operator": ch["operator"],
             "document_id": ch["document_id"],
             "source_key": ch["source_key"],
             "source_title": ch["source_title"],

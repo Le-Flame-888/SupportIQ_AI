@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from app.answer import generate_answer
 from app.config import settings
 from app.db import get_connection
+from app.operators import Operator, OperatorFilter
 
 logger = logging.getLogger(__name__)
 
@@ -26,11 +27,13 @@ app.add_middleware(
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
+    operator: OperatorFilter = "orange"
     top_k: int = Field(default=3, ge=1, le=10)
 
 
 class CitationItem(BaseModel):
     chunk_id: int
+    operator: Operator = "orange"
     heading: str | None = None
     source_title: str
     source_url: str | None = None
@@ -76,7 +79,9 @@ def health_check():
 @app.post("/api/v1/ask", response_model=AskResponse)
 def ask_question(payload: AskRequest):
     try:
-        out = generate_answer(question=payload.question, top_k=payload.top_k)
+        out = generate_answer(
+            question=payload.question, top_k=payload.top_k, operator=payload.operator
+        )
     except Exception:
         logger.exception("RAG pipeline failed")
         raise HTTPException(status_code=502, detail="Internal server error") from None

@@ -11,6 +11,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from app.config import settings
+from app.operators import Operator, validate_operator
 from app.db import get_connection
 from google import genai
 from google.genai import types
@@ -45,6 +46,7 @@ class ValidatedSource:
     captured_at: str
     chunk_strategy: str
     chunk_count: int
+    operator: Operator = "orange"
 
 
 def validate_sources_csv(
@@ -55,7 +57,7 @@ def validate_sources_csv(
 
     resolved_base = base_dir or csv_path.parent
     validated: list[ValidatedSource] = []
-    seen_keys: set[str] = set()
+    seen_keys: set[tuple[str, str]] = set()
 
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -88,11 +90,12 @@ def validate_sources_csv(
                 )
 
             source_key = values["source_key"]
-            if source_key in seen_keys:
+            operator = validate_operator((row.get("operator") or "").strip() or "orange")
+            if (operator, source_key) in seen_keys:
                 raise ValueError(
                     f"Duplicate source_key '{source_key}' on registry line {line_number}"
                 )
-            seen_keys.add(source_key)
+            seen_keys.add((operator, source_key))
 
             parsed_url = urlparse(values["source_url"])
             if parsed_url.scheme != "https" or not parsed_url.netloc:
@@ -139,6 +142,7 @@ def validate_sources_csv(
             validated.append(
                 ValidatedSource(
                     source_key=source_key,
+                    operator=operator,
                     title=values["title"],
                     source_url=values["source_url"],
                     raw_path=raw_path,
@@ -247,6 +251,7 @@ def embed_texts(client: genai.Client, texts: list[str], model: str, dim: int) ->
 def upsert_document_and_chunks(
     *,
     source_key: str,
+    operator: Operator = "orange",
     title: str,
     source_url: str | None,
     raw_path: Path,
@@ -257,6 +262,7 @@ def upsert_document_and_chunks(
     embedding_model: str | None = None,
     embedding_dim: int | None = None,
 ) -> dict[str, Any]:
+    validate_operator(operator)
     model_name = embedding_model or settings.embedding_model
     dim = embedding_dim or settings.embedding_dim
     capture_date = date.fromisoformat(captured_at) if captured_at else date.today()
@@ -284,11 +290,11 @@ def upsert_document_and_chunks(
         doc_row = conn.execute(
             """
             INSERT INTO documents (
-                source_key, source_title, source_url, language,
+                operator, source_key, source_title, source_url, language,
                 doc_type, doc_version, captured_at, metadata
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb)
-            ON CONFLICT (source_key) DO UPDATE SET
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+            ON CONFLICT (operator, source_key) DO UPDATE SET
                 source_title = EXCLUDED.source_title,
                 source_url = EXCLUDED.source_url,
                 language = COALESCE(EXCLUDED.language, documents.language),
@@ -299,6 +305,7 @@ def upsert_document_and_chunks(
             RETURNING id
             """,
             (
+                operator,
                 source_key,
                 title,
                 source_url,
@@ -318,11 +325,11 @@ def upsert_document_and_chunks(
         conn.execute(
             """
             DELETE FROM chunks
-            WHERE document_id = %s
+            WHERE document_id = %s AND operator = %s
               AND embedding_model = %s
               AND embedding_dim = %s
             """,
-            (doc_id, model_name, dim),
+            (doc_id, operator, model_name, dim),
         )
 
         for idx, (sec, vec) in enumerate(zip(sections, embeddings)):
@@ -338,12 +345,13 @@ def upsert_document_and_chunks(
             conn.execute(
                 """
                 INSERT INTO chunks (
-                    document_id, chunk_index, content, embedding,
+                    operator, document_id, chunk_index, content, embedding,
                     embedding_model, embedding_dim, metadata
                 )
-                VALUES (%s, %s, %s, %s::vector, %s, %s, %s::jsonb)
+                VALUES (%s, %s, %s, %s, %s::vector, %s, %s, %s::jsonb)
                 """,
                 (
+                    operator,
                     doc_id,
                     idx,
                     sec["content"],
@@ -355,6 +363,7 @@ def upsert_document_and_chunks(
             )
 
     return {
+        "operator": operator,
         "document_id": doc_id,
         "source_key": source_key,
         "doc_type": doc_type,
@@ -369,6 +378,7 @@ def ingest_from_sources_csv(csv_path: Path, base_dir: Path | None = None) -> lis
     for source in validate_sources_csv(csv_path, base_dir):
         res = upsert_document_and_chunks(
             source_key=source.source_key,
+            operator=source.operator,
             title=source.title,
             source_url=source.source_url,
             raw_path=source.raw_path,
@@ -396,6 +406,7 @@ if __name__ == "__main__":
         sources = validate_sources_csv(csv_path=csv_path, base_dir=base_dir)
         summary = [
             {
+                "operator": source.operator,
                 "source_key": source.source_key,
                 "title": source.title,
                 "raw_path": source.raw_path.relative_to(project_root).as_posix(),
