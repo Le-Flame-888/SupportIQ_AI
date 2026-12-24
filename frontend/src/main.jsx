@@ -1,0 +1,649 @@
+import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { useReducedMotion } from 'framer-motion'
+import './index.css'
+import { EyeTracker } from './components/EyeTracker'
+import CursorRingField from './components/ui/cursor-ring-field'
+import GreetingPreloader from './components/ui/components-preloaders-greetings'
+import { ShiningText } from './components/ui/shining-text'
+
+const ReactMarkdown = lazy(() => import('react-markdown'))
+const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+const maxQuestionLength = 1000
+const supportGreetings = [
+  { text: 'Bonjour', language: 'French' },
+  { text: 'مرحبا', language: 'Darija / Arabic' },
+  { text: 'Salam', language: 'Arabizi' },
+  { text: 'Azul', language: 'Amazigh' },
+  { text: 'Hello', language: 'English' },
+]
+const starterQuestions = {
+  fr: [
+    'Quels sont les plafonds de compte ?',
+    'Comment réinitialiser mon code secret oublié ?',
+    'Où retirer de l’argent avec Orange Money ?',
+    'Comment envoyer de l’argent au Maroc ?',
+  ],
+  ar: [
+    'شنو هي سقوف الحساب؟',
+    'كيفاش نعاود نضبط الكود السري إلا نسيتو؟',
+    'فين نقدر نسحب الفلوس ديالي؟',
+    'كيفاش نصيفط الفلوس فالمغرب؟',
+  ],
+  arabizi: [
+    'ch7al howa plafond dyal compte?',
+    'nsit code secret, kifach n3awd nconfigurih?',
+    'fin n9der ns7eb flousi?',
+    'kifach nsift flous f lmaghrib?',
+  ],
+}
+const welcomeCopy = {
+  fr: {
+    title: 'Assistance Orange Money',
+    description:
+      'Posez votre question en français, darija ou arabizi. Réponses ancrées dans les documents officiels.',
+    starters: 'Questions fréquentes',
+  },
+  ar: {
+    title: 'مساعدة Orange Money',
+    description:
+      'سول على خدمات Orange Money بالدارجة أو العربية، والجواب غادي يعتمد على المعلومات المتوفرة.',
+    starters: 'أسئلة شائعة',
+  },
+  arabizi: {
+    title: 'Msa3da Orange Money',
+    description:
+      'Sowel b français, darija wla arabizi. L-ajwiba mabniya 3la l-ma3loumat l-motawifra.',
+    starters: 'As2ila kayt3awdou',
+  },
+}
+
+function Icon({ name, className = 'size-4' }) {
+  const props = {
+    'aria-hidden': true,
+    className,
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    strokeWidth: 1.8,
+    viewBox: '0 0 24 24',
+  }
+
+  if (name === 'send') {
+    return (
+      <svg {...props}>
+        <path d="M12 19V5" />
+        <path d="m5 12 7-7 7 7" />
+      </svg>
+    )
+  }
+
+  if (name === 'plus') {
+    return (
+      <svg {...props}>
+        <path d="M12 5v14" />
+        <path d="M5 12h14" />
+      </svg>
+    )
+  }
+
+  if (name === 'rotate') {
+    return (
+      <svg {...props}>
+        <path d="M20 7v5h-5" />
+        <path d="M4.93 9A8 8 0 0 1 19 7l1 5" />
+        <path d="M4 17v-5h5" />
+        <path d="M19.07 15A8 8 0 0 1 5 17l-1-5" />
+      </svg>
+    )
+  }
+
+  if (name === 'external') {
+    return (
+      <svg {...props}>
+        <path d="M14 4h6v6" />
+        <path d="m20 4-9 9" />
+        <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg {...props}>
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  )
+}
+
+function sourceLink(value) {
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null
+  } catch {
+    return null
+  }
+}
+
+function AnswerText({ text, language, isStreaming = false }) {
+  const isArabic = language === 'ar'
+  return (
+    <div
+      aria-busy={isStreaming}
+      className={`answer-body${isArabic ? ' answer-body--arabic' : ''}`}
+      dir={isArabic ? 'rtl' : 'auto'}
+      lang={isArabic ? 'ar' : undefined}
+    >
+      <Suspense fallback={<p aria-hidden="true" className="answer-body__loading" />}>
+        <ReactMarkdown
+          components={{
+            p: ({ node: _node, ...props }) => <p dir="auto" {...props} />,
+            li: ({ node: _node, ...props }) => <li dir="auto" {...props} />,
+            h1: ({ node: _node, ...props }) => <h1 dir="auto" {...props} />,
+            h2: ({ node: _node, ...props }) => <h2 dir="auto" {...props} />,
+            h3: ({ node: _node, ...props }) => <h3 dir="auto" {...props} />,
+          }}
+        >
+          {text}
+        </ReactMarkdown>
+      </Suspense>
+      {isStreaming && <span aria-hidden="true" className="streaming-cursor" />}
+    </div>
+  )
+}
+
+function CitationList({ citations }) {
+  if (!citations.length) return null
+
+  return (
+    <details className="citations">
+      <summary className="citations__summary">
+        <span>Sources ({citations.length})</span>
+        <Icon className="citations__chevron" name="chevron" />
+      </summary>
+      <ul className="citations__list">
+        {citations.map((citation, index) => {
+          const href = sourceLink(citation.source_url)
+          const title = citation.source_title || 'Documentation Orange Money'
+          const metadata = [
+            citation.doc_type,
+            citation.doc_version,
+            citation.captured_at,
+          ].filter(Boolean)
+
+          return (
+            <li className="citation-row" key={citation.chunk_id || `${title}-${index}`}>
+              <div className="citation-row__top">
+                {href ? (
+                  <a
+                    className="citation-row__title"
+                    href={href}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {title}
+                  </a>
+                ) : (
+                  <span className="citation-row__title citation-row__title--static">{title}</span>
+                )}
+                {href && <Icon className="size-3.5 shrink-0 text-ink-subtle" name="external" />}
+              </div>
+              {citation.heading && (
+                <p className="citation-row__heading" dir="auto">
+                  {citation.heading}
+                </p>
+              )}
+              {metadata.length > 0 && (
+                <p className="citation-row__meta">{metadata.join(' · ')}</p>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    </details>
+  )
+}
+
+function InspectionDetails({ result }) {
+  const hasScores = result.citations.some((citation) => typeof citation.similarity === 'number')
+  if (!result.model_used && !hasScores) return null
+
+  return (
+    <details className="inspection">
+      <summary className="inspection__summary">Détails techniques</summary>
+      <dl className="inspection__list">
+        {result.model_used && (
+          <div className="inspection__row">
+            <dt>Modèle</dt>
+            <dd>{result.model_used}</dd>
+          </div>
+        )}
+        {hasScores && (
+          <div className="inspection__row">
+            <dt>Scores de retrieval</dt>
+            <dd>
+              {result.citations
+                .filter((citation) => typeof citation.similarity === 'number')
+                .map((citation) => `${citation.chunk_id}: ${Math.round(citation.similarity * 100)} %`)
+                .join(' · ')}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </details>
+  )
+}
+
+function AssistantMessage({ result, isLatest, isStreaming, language, onStreamComplete }) {
+  const abstained = Boolean(result.abstained)
+  const [streamedAnswer, setStreamedAnswer] = useState('')
+
+  useEffect(() => {
+    if (!isStreaming) return
+
+    const characters = Array.from(result.answer)
+    const chunkSize = Math.max(1, Math.ceil(characters.length / 160))
+    let visibleLength = 0
+
+    const intervalId = window.setInterval(() => {
+      visibleLength = Math.min(visibleLength + chunkSize, characters.length)
+      setStreamedAnswer(characters.slice(0, visibleLength).join(''))
+
+      if (visibleLength >= characters.length) {
+        window.clearInterval(intervalId)
+        onStreamComplete()
+      }
+    }, 24)
+
+    return () => window.clearInterval(intervalId)
+  }, [isStreaming, onStreamComplete, result.answer])
+
+  return (
+    <article className="msg-assistant">
+      <div className="msg-assistant__header">
+        <div className="msg-assistant__title">
+          <span className="msg-assistant__avatar">
+            <EyeTracker
+              size={28}
+              shape="Hexagon"
+              eyeScale={1.35}
+              idle={!isLatest}
+              within=".workspace"
+            />
+          </span>
+          <span>SupportIQ</span>
+        </div>
+        <span
+          className={`status-text ${
+            abstained ? 'status-text--abstained' : 'status-text--grounded'
+          }`}
+        >
+          {abstained ? 'Hors documentation' : 'Sourcé'}
+        </span>
+      </div>
+      <AnswerText
+        isStreaming={isStreaming}
+        language={language}
+        text={isStreaming ? streamedAnswer : result.answer}
+      />
+      {!abstained && <CitationList citations={result.citations} />}
+      <InspectionDetails result={result} />
+    </article>
+  )
+}
+
+function App() {
+  const [messages, setMessages] = useState([])
+  const [question, setQuestion] = useState('')
+  const [language, setLanguage] = useState('fr')
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+  const [streamingMessageId, setStreamingMessageId] = useState(null)
+  const textareaRef = useRef(null)
+  const threadRef = useRef(null)
+  const followOutputRef = useRef(true)
+  const messageId = useRef(0)
+  const prefersReducedMotion = useReducedMotion()
+  const handleStreamComplete = useCallback(() => setStreamingMessageId(null), [])
+
+  useEffect(() => {
+    let previousScrollY = window.scrollY
+
+    function handleScroll() {
+      const currentScrollY = window.scrollY
+      const distanceFromBottom =
+        document.documentElement.scrollHeight -
+        currentScrollY -
+        document.documentElement.clientHeight
+
+      if (distanceFromBottom <= 120) {
+        followOutputRef.current = true
+      } else if (currentScrollY < previousScrollY) {
+        followOutputRef.current = false
+      }
+
+      previousScrollY = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    const thread = threadRef.current
+    if (!thread) return
+
+    function scrollToLatest() {
+      if (!followOutputRef.current) return
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'auto',
+      })
+    }
+
+    const observer = new ResizeObserver(scrollToLatest)
+    observer.observe(thread)
+    window.requestAnimationFrame(() => {
+      if (followOutputRef.current) {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth',
+        })
+      }
+    })
+
+    return () => observer.disconnect()
+  }, [loading, messages.length, streamingMessageId])
+
+  function nextId() {
+    messageId.current += 1
+    return messageId.current
+  }
+
+  async function sendQuestion(text, addUserMessage = true, responseLanguage = language) {
+    const trimmedQuestion = text.trim()
+    if (!trimmedQuestion || loading) return
+
+    setError(null)
+    followOutputRef.current = true
+    setStreamingMessageId(null)
+    if (addUserMessage) {
+      setMessages((current) => [...current, { id: nextId(), role: 'user', text: trimmedQuestion }])
+    }
+
+    setLoading(true)
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 30_000)
+
+    try {
+      const response = await fetch(`${apiBase}/api/v1/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: trimmedQuestion, top_k: 3 }),
+        signal: controller.signal,
+      })
+
+      if (!response.ok) {
+        throw new Error(
+          response.status === 503
+            ? 'Backend inaccessible sur le port 8000. Démarrez FastAPI puis réessayez.'
+            : `La requête a échoué (HTTP ${response.status}).`,
+        )
+      }
+
+      const result = await response.json()
+      if (typeof result.answer !== 'string' || !Array.isArray(result.citations)) {
+        throw new Error('Réponse serveur inattendue.')
+      }
+
+      const assistantId = nextId()
+      setMessages((current) => [
+        ...current,
+        { id: assistantId, role: 'assistant', result, language: responseLanguage },
+      ])
+      setStreamingMessageId(assistantId)
+    } catch (requestError) {
+      setError({
+        question: trimmedQuestion,
+        language: responseLanguage,
+        message:
+          requestError.name === 'AbortError'
+            ? 'Délai dépassé. Vérifiez la connexion ou réessayez.'
+            : requestError.message || 'Une erreur est survenue.',
+      })
+    } finally {
+      clearTimeout(timeout)
+      setLoading(false)
+    }
+  }
+
+  function submitQuestion(event) {
+    event.preventDefault()
+    const trimmedQuestion = question.trim()
+    if (!trimmedQuestion || loading) return
+
+    setQuestion('')
+    if (textareaRef.current) textareaRef.current.style.height = 'auto'
+    void sendQuestion(trimmedQuestion)
+  }
+
+  function handleQuestionChange(event) {
+    setQuestion(event.target.value)
+    event.target.style.height = 'auto'
+    event.target.style.height = `${Math.min(event.target.scrollHeight, 160)}px`
+  }
+
+  function startNewChat() {
+    if (loading) return
+    setMessages([])
+    setQuestion('')
+    setError(null)
+    followOutputRef.current = true
+    setStreamingMessageId(null)
+    if (textareaRef.current) textareaRef.current.style.height = 'auto'
+  }
+
+  const canSend = Boolean(question.trim()) && !loading
+  const intro = welcomeCopy[language]
+  const placeholder =
+    language === 'ar'
+      ? 'اكتب سؤالك حول Orange Money…'
+      : language === 'arabizi'
+        ? 'kteb sou2alek 3la Orange Money…'
+        : 'Posez votre question ici…'
+
+  return (
+    <>
+      <GreetingPreloader greetings={supportGreetings} intervalMs={460} />
+      <div className="app-shell" data-language={language}>
+        <div aria-hidden="true" className="app-background">
+          <CursorRingField
+            background="transparent"
+            density={220}
+            dotSize={400}
+            interactive={!prefersReducedMotion}
+            speed={prefersReducedMotion ? 12 : 26}
+            style={{ minWidth: 0, minHeight: 0, opacity: 0.48, pointerEvents: 'none' }}
+            key={prefersReducedMotion ? 'reduced-motion' : 'interactive'}
+          />
+        </div>
+        <header className="topbar" id="navbar">
+          <div className="topbar__inner">
+            <div className="brand">
+              <div className="min-w-0">
+                <p className="brand__title">SupportIQ</p>
+                <p className="brand__sub">Orange Money Maroc</p>
+              </div>
+            </div>
+            <div className="topbar__right">
+              <div aria-label="Choisir la langue" className="lang-selector" role="group">
+                {[
+                  { id: 'fr', label: 'FR' },
+                  { id: 'ar', label: 'العربية' },
+                  { id: 'arabizi', label: 'Arabizi' },
+                ].map((option) => (
+                  <button
+                    aria-pressed={language === option.id}
+                    className={`lang-selector__option${language === option.id ? ' is-active' : ''}`}
+                    dir={option.id === 'ar' ? 'rtl' : 'ltr'}
+                    lang={option.id === 'ar' ? 'ar' : undefined}
+                    key={option.id}
+                    onClick={() => setLanguage(option.id)}
+                    type="button"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+              {messages.length > 0 && (
+                <button
+                  className="reset-btn"
+                  disabled={loading}
+                  onClick={startNewChat}
+                  type="button"
+                >
+                  <Icon className="size-3.5" name="plus" />
+                  <span>Nouvelle discussion</span>
+                </button>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <main className="workspace" id="main-content">
+          {messages.length === 0 ? (
+            <section
+              className="intro"
+              dir={language === 'ar' ? 'rtl' : 'ltr'}
+              lang={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
+            >
+              <div className="intro__head">
+                <div className="intro__tracker">
+                  <EyeTracker size={56} shape="Hexagon" eyeScale={1.2} within=".workspace" />
+                </div>
+                <div className="min-w-0">
+                  <h1 className="intro__title">{intro.title}</h1>
+                  <p className="intro__lead">{intro.description}</p>
+                </div>
+              </div>
+              <div className="starter-prompts">
+                <p className="starter-prompts__label">{intro.starters}</p>
+                <div className="starter-prompts__list">
+                  {starterQuestions[language].map((starter) => (
+                    <button
+                      className="starter-chip"
+                      dir={language === 'ar' ? 'rtl' : 'auto'}
+                      disabled={loading}
+                      key={starter}
+                      onClick={() => void sendQuestion(starter)}
+                      type="button"
+                    >
+                      {starter}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section
+              aria-busy={loading}
+              aria-label="Échanges"
+              className="thread"
+              ref={threadRef}
+            >
+              {messages.map((message, index) =>
+                message.role === 'user' ? (
+                  <div className="msg-user" key={message.id}>
+                    <div className="msg-user__bubble" dir="auto">
+                      {message.text}
+                    </div>
+                  </div>
+                ) : (
+                  <AssistantMessage
+                    key={message.id}
+                    result={message.result}
+                    language={message.language}
+                    isLatest={index === messages.length - 1 && !loading}
+                    isStreaming={message.id === streamingMessageId && index === messages.length - 1}
+                    onStreamComplete={handleStreamComplete}
+                  />
+                ),
+              )}
+
+              {loading && (
+                <div aria-live="polite" className="loading-inline" role="status">
+                  <span className="msg-assistant__avatar">
+                    <EyeTracker size={28} shape="Hexagon" eyeScale={1.35} within=".workspace" />
+                  </span>
+                  <ShiningText text="Recherche dans les sources…" />
+                </div>
+              )}
+
+              {error && !loading && (
+                <div className="error-inline" role="alert">
+                  <span>{error.message}</span>
+                  <button
+                    className="error-inline__retry"
+                    onClick={() => void sendQuestion(error.question, false, error.language)}
+                    type="button"
+                  >
+                    <Icon className="size-3.5" name="rotate" />
+                    Réessayer
+                  </button>
+                </div>
+              )}
+            </section>
+          )}
+        </main>
+
+        <footer className="composer-bar">
+          <div className="composer-bar__inner">
+            <form className="composer-box" onSubmit={submitQuestion}>
+              <label className="sr-only" htmlFor="question">
+                Votre question sur Orange Money
+              </label>
+              <textarea
+                dir={language === 'ar' ? 'rtl' : 'auto'}
+                id="question"
+                lang={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
+                maxLength={maxQuestionLength}
+                onChange={handleQuestionChange}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                    event.preventDefault()
+                    event.currentTarget.form?.requestSubmit()
+                  }
+                }}
+                placeholder={placeholder}
+                ref={textareaRef}
+                rows={1}
+                value={question}
+              />
+              <div className="composer-box__footer">
+                <div className="composer-box__actions">
+                  <span className="composer-box__counter">
+                    {question.length}/{maxQuestionLength}
+                  </span>
+                  <button
+                    aria-label="Envoyer la question"
+                    className="send-btn"
+                    disabled={!canSend}
+                    type="submit"
+                  >
+                    <Icon className="size-3.5" name="send" />
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </footer>
+      </div>
+    </>
+  )
+}
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)

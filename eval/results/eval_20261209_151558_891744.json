@@ -1,0 +1,1076 @@
+{
+  "timestamp_utc": "2026-12-09T15:15:58.891744+00:00",
+  "prompt_sha256": "cbd906fed6d734526b520e37897ab86fe807c7219dbdc81b59f265ab0a237be7",
+  "planned_questions": 8,
+  "complete": false,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "hit@3": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 2,
+      "denominator": 2
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "citation_presence_rate": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "numeric_grounding_rate": {
+      "numerator": 5,
+      "denominator": 5
+    },
+    "hallucination_rate": {
+      "numerator": 0,
+      "denominator": 7
+    },
+    "reliability_pass_rate": {
+      "numerator": 6,
+      "denominator": 7
+    },
+    "avg_fact_coverage": {
+      "numerator": 4.4444,
+      "denominator": 5,
+      "eligible_questions": 5
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 7
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 7,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": 1.0,
+  "answerable_abstention_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 1.0,
+  "avg_fact_coverage": 0.8889,
+  "hallucination_rate": 0.0,
+  "reliability_pass_rate": 0.8571,
+  "breakdown": {
+    "by_language": {
+      "darija": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "fr": {
+        "total_questions": 6,
+        "answerable_count": 4,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hit@3": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "citation_presence_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 5,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 3.4444,
+            "denominator": 4,
+            "eligible_questions": 4
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.8333,
+        "avg_fact_coverage": 0.8611
+      }
+    },
+    "by_register": {
+      "arabic_script": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "standard": {
+        "total_questions": 6,
+        "answerable_count": 4,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hit@3": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "citation_presence_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 5,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 3.4444,
+            "denominator": 4,
+            "eligible_questions": 4
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.8333,
+        "avg_fact_coverage": 0.8611
+      }
+    },
+    "by_topic": {
+      "cashback_facture": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "cashback_recharge": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.4444,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": 0.4444
+      },
+      "code_secret": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "hors_scope": {
+        "total_questions": 2,
+        "answerable_count": 0,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "plafonds": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "transfert_etranger": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "language": "fr",
+      "register": "standard",
+      "topic": "plafonds",
+      "question": "Comment augmenter le plafond de mon compte Orange Money à 100 000 DH et quels documents sont demandés ?",
+      "expected_heading": "Comment augmenter mon plafond ?|ARTICLE 1 - PLAFONDS ET PIECES JUSTIFICATIVES",
+      "answerable": true,
+      "expected_facts": "Gratuitement via Orange Money > Paramètres > Augmenter mon plafond ou en agence Orange; justificatif de domicile (certificat de résidence, facture eau/électricité/ligne fixe, ou contrat de bail).",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour augmenter le plafond de votre compte Orange Money à 100 000 DH, vous pouvez effectuer la demande gratuitement directement depuis votre mobile dans l'application Orange Money (via Paramètres > Augmenter mon plafond) ou en vous rendant dans une agence Orange.\n\nConditions et documents demandés :\n- Pour le palier de 100 000 DH, un justificatif de domicile est demandé (certificat de résidence, facture d'eau, d'électricité ou de ligne fixe, ou contrat de bail).\n- L'augmentation est gratuite.\n- Pour information, les paliers intermédiaires sont de 4 000 DH et 20 000 DH (qui nécessitent une pièce d'identité : CNI recto verso pour les citoyens marocains, titre de séjour pour les étrangers résidents, ou passeport pour les étrangers non-résidents). Le plafond initial à la création du compte est de 1 000 DH.",
+      "citations": [
+        {
+          "chunk_id": 24,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Comment augmenter mon plafond ?",
+          "article_label": null,
+          "similarity": 0.8285
+        },
+        {
+          "chunk_id": 31,
+          "document_id": 3,
+          "source_key": "orange_money_cgu",
+          "source_title": "Conditions Générales d'Utilisation - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney",
+          "doc_type": "terms",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "ARTICLE 1 - PLAFONDS ET PIECES JUSTIFICATIVES",
+          "article_label": "1 - PLAFONDS ET PIECES JUSTIFICATIVES",
+          "similarity": 0.8253
+        },
+        {
+          "chunk_id": 34,
+          "document_id": 4,
+          "source_key": "orange_money_tarifs",
+          "source_title": "Grille Tarifaire - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Nos-tarifs",
+          "doc_type": "tarifs",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "Plafonds et frais d'augmentation",
+          "article_label": null,
+          "similarity": 0.7761
+        }
+      ],
+      "used_chunk_ids": [
+        24,
+        31,
+        34
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 24,
+          "content_sha256": "c3de6f1af71ad0954a2455ee47df45365cf67576fde986b8dc886248ef23a9df"
+        },
+        {
+          "chunk_id": 31,
+          "content_sha256": "9d05dfa39a0388d70cd5f1433b24caf674a779fccab2898329486e8c7b9e1984"
+        },
+        {
+          "chunk_id": 34,
+          "content_sha256": "022c49a085e5a09257849a213ebd232a5ce2d60621ffcfd193cbcc2264c62b2d"
+        }
+      ],
+      "top1_chunk_id": 24,
+      "top1_heading": "Comment augmenter mon plafond ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8285,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q02",
+      "language": "fr",
+      "register": "standard",
+      "topic": "code_secret",
+      "question": "J'ai oublié mon code secret à 6 chiffres d'Orange Money pour un compte plafonné à 20 000 DH, comment le réinitialiser ?",
+      "expected_heading": "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?|ARTICLE 2 - CODE SECRET ET AUTHENTIFICATION",
+      "answerable": true,
+      "expected_facts": "Cliquer sur Code secret oublié, télécharger ou photographier la pièce d'identité utilisée à la création pour vérification automatique en temps réel, saisir le code temporaire reçu par SMS, puis définir un nouveau code à 6 chiffres.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour réinitialiser votre code secret sur un compte plafonné à 20 000 DH, cliquez sur « Code secret oublié » depuis l'application, puis téléchargez ou prenez en photo la pièce d'identité utilisée lors de la création de votre compte. Une vérification automatique de votre identité sera effectuée en temps réel. Vous recevrez ensuite par SMS un code temporaire à saisir dans l'application, ce qui vous permettra de définir un nouveau code secret à 6 chiffres et de vous connecter.",
+      "citations": [
+        {
+          "chunk_id": 30,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+          "article_label": null,
+          "similarity": 0.8448
+        },
+        {
+          "chunk_id": 32,
+          "document_id": 3,
+          "source_key": "orange_money_cgu",
+          "source_title": "Conditions Générales d'Utilisation - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney",
+          "doc_type": "terms",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "ARTICLE 2 - CODE SECRET ET AUTHENTIFICATION",
+          "article_label": "2 - CODE SECRET ET AUTHENTIFICATION",
+          "similarity": 0.8312
+        }
+      ],
+      "used_chunk_ids": [
+        30,
+        32
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 30,
+          "content_sha256": "d18c573ba1aeecbc0d47896d795c90247a90f96952225da6a4a3217a98a27a6d"
+        },
+        {
+          "chunk_id": 32,
+          "content_sha256": "0f106455d8feb6c7c294cf019e1f68ccbd1742f4a02c4d933f165b0d25353a64"
+        },
+        {
+          "chunk_id": 29,
+          "content_sha256": "99e597ee5f5a41b4de6cc78cbe19afe6cb1f31c2ffc61f53e6c52ace3f814fa7"
+        }
+      ],
+      "top1_chunk_id": 30,
+      "top1_heading": "J'ai oublié mon code secret Orange Money, comment le réinitialiser ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8448,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q03",
+      "language": "fr",
+      "register": "standard",
+      "topic": "cashback_recharge",
+      "question": "Quel est le maximum de cashback que je peux gagner sur mes recharges Orange et sur combien de recharges ?",
+      "expected_heading": "Comment profiter de cashback sur mes recharges Orange ?|Cashback recharges et factures Orange",
+      "answerable": true,
+      "expected_facts": "10 % jusqu'à 20 DH par recharge sur 5 recharges tous les 30 jours glissants (plus 1 Go internet pendant 7 jours sur *3 20 DH, *5 30 DH, *6 50 DH et 30 DH).",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Vous pouvez gagner jusqu'à 20 DH de cashback par recharge sur un maximum de 5 recharges tous les 30 jours glissants. Conditions d'application : 10 % du montant est récupéré en cashback quel que soit le montant ou le type de recharge Orange.",
+      "citations": [
+        {
+          "chunk_id": 25,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Comment profiter de cashback sur mes recharges Orange ?",
+          "article_label": null,
+          "similarity": 0.7903
+        },
+        {
+          "chunk_id": 35,
+          "document_id": 4,
+          "source_key": "orange_money_tarifs",
+          "source_title": "Grille Tarifaire - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Nos-tarifs",
+          "doc_type": "tarifs",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "Cashback recharges et factures Orange",
+          "article_label": null,
+          "similarity": 0.789
+        }
+      ],
+      "used_chunk_ids": [
+        25,
+        35
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 25,
+          "content_sha256": "617151e3fa4628638baa19404f122a3832e399c6589ed8bcf2cda4f37e05a14f"
+        },
+        {
+          "chunk_id": 35,
+          "content_sha256": "c4b95568e4c3b206176404d0861a50df641bbd5a65ba7f40ff7d62fdd51ae003"
+        },
+        {
+          "chunk_id": 26,
+          "content_sha256": "c291f377f52cb8004e7d0001d20b8628c3d7d638b949c8ea976b95b20a0298f7"
+        }
+      ],
+      "top1_chunk_id": 25,
+      "top1_heading": "Comment profiter de cashback sur mes recharges Orange ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7903,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 0.4444,
+      "hallucination_suspected": false,
+      "reliable": false
+    },
+    {
+      "id": "Q04",
+      "language": "fr",
+      "register": "standard",
+      "topic": "cashback_facture",
+      "question": "Si je paie ma facture Orange avec Orange Money, quel est le plafond mensuel de cashback ?",
+      "expected_heading": "Comment profiter de cashback sur mes factures Orange ?|Cashback recharges et factures Orange",
+      "answerable": true,
+      "expected_facts": "10 % jusqu'à 30 DH par mois, valable sur une facture tous les 30 jours glissants.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Le plafond mensuel de cashback pour le paiement de votre facture Orange avec Orange Money est de 30 DH. Conditions et détails d'application : Taux de 10 % du montant en cashback, valable sur une facture tous les 30 jours glissants, et accordé automatiquement lors du paiement.",
+      "citations": [
+        {
+          "chunk_id": 26,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Comment profiter de cashback sur mes factures Orange ?",
+          "article_label": null,
+          "similarity": 0.7941
+        },
+        {
+          "chunk_id": 35,
+          "document_id": 4,
+          "source_key": "orange_money_tarifs",
+          "source_title": "Grille Tarifaire - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Nos-tarifs",
+          "doc_type": "tarifs",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "Cashback recharges et factures Orange",
+          "article_label": null,
+          "similarity": 0.7802
+        }
+      ],
+      "used_chunk_ids": [
+        26,
+        35
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 26,
+          "content_sha256": "c291f377f52cb8004e7d0001d20b8628c3d7d638b949c8ea976b95b20a0298f7"
+        },
+        {
+          "chunk_id": 35,
+          "content_sha256": "c4b95568e4c3b206176404d0861a50df641bbd5a65ba7f40ff7d62fdd51ae003"
+        },
+        {
+          "chunk_id": 25,
+          "content_sha256": "617151e3fa4628638baa19404f122a3832e399c6589ed8bcf2cda4f37e05a14f"
+        }
+      ],
+      "top1_chunk_id": 26,
+      "top1_heading": "Comment profiter de cashback sur mes factures Orange ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7941,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q05",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "transfert_etranger",
+      "question": "كيفاش نقدر نتوصل بلفلوس مرسولين ليا من الخارج مباشرة فحساب Orange Money ديالي؟",
+      "expected_heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+      "answerable": true,
+      "expected_facts": "يطلب من المرسل إدخال رقم الهاتف كمستفيد واختيار Orange Money كقناة للاستلام للتوصل الفوري دون التنقل للوكالة.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "باش توصل بلفلوس مرسولين ليك من الخارج مباشرة فحساب Orange Money ديالك، خاصك تطلب من الإيصالي (الشخص لي غادي صيفط ليك) باش يدخل رقم الهاتف ديالك كمستفيد ويختار Orange Money كقناة للتوصل. الفلوس كيوصلو للحساب ديالك فالحين (في زمن حقيقي) بلا ما تحتاجي تمشي لوكالة باش تقبضهم.",
+      "citations": [
+        {
+          "chunk_id": 28,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+          "article_label": null,
+          "similarity": 0.8126
+        },
+        {
+          "chunk_id": 36,
+          "document_id": 4,
+          "source_key": "orange_money_tarifs",
+          "source_title": "Grille Tarifaire - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Nos-tarifs",
+          "doc_type": "tarifs",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "Retraits et transferts",
+          "article_label": null,
+          "similarity": 0.7413
+        },
+        {
+          "chunk_id": 33,
+          "document_id": 3,
+          "source_key": "orange_money_cgu",
+          "source_title": "Conditions Générales d'Utilisation - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney",
+          "doc_type": "terms",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "ARTICLE 3 - OPERATIONS, RETRAITS ET REGLE DE PRIORITE",
+          "article_label": "3 - OPERATIONS, RETRAITS ET REGLE DE PRIORITE",
+          "similarity": 0.7042
+        }
+      ],
+      "used_chunk_ids": [
+        28,
+        36,
+        33
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        },
+        {
+          "chunk_id": 36,
+          "content_sha256": "83e300bd3f28bd13c4927ab8764ce6681af2fb1c389cc4fe81d47eb50c78d3ca"
+        },
+        {
+          "chunk_id": 33,
+          "content_sha256": "e8ea0386e7769eb848c8af8b509d95027646d273e73908590c019fcab9e6239c"
+        }
+      ],
+      "top1_chunk_id": 28,
+      "top1_heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8126,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q10",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Est-ce que je peux demander un crédit immobilier via Orange Money ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information non disponible dans la FAQ.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Les extraits fournis ne permettent pas de savoir s'il est possible de demander un crédit immobilier via Orange Money.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        },
+        {
+          "chunk_id": 36,
+          "content_sha256": "83e300bd3f28bd13c4927ab8764ce6681af2fb1c389cc4fe81d47eb50c78d3ca"
+        },
+        {
+          "chunk_id": 27,
+          "content_sha256": "01f4b8a13879e3852d0373235a1679fb504ca090ae5883dbd7536000d6045b21"
+        }
+      ],
+      "top1_chunk_id": 28,
+      "top1_heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.6964,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "Q43",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Comment envoyer de l'argent depuis mon compte Orange Money vers l'étranger ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / la FAQ fournie traite uniquement de la réception d'argent depuis l'étranger, pas de l'envoi vers l'étranger.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Les extraits disponibles ne permettent pas de savoir comment envoyer de l'argent depuis son compte Orange Money vers l'étranger (ils traitent uniquement de la réception d'argent depuis l'étranger).",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 28,
+          "content_sha256": "7b039eee364246399571807c380d12238c86ec9c2ba889081c6a4993ccad5cb2"
+        },
+        {
+          "chunk_id": 36,
+          "content_sha256": "83e300bd3f28bd13c4927ab8764ce6681af2fb1c389cc4fe81d47eb50c78d3ca"
+        },
+        {
+          "chunk_id": 33,
+          "content_sha256": "e8ea0386e7769eb848c8af8b509d95027646d273e73908590c019fcab9e6239c"
+        }
+      ],
+      "top1_chunk_id": 28,
+      "top1_heading": "Besoin de recevoir de l'argent depuis l'étranger ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7817,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}

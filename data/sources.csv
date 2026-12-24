@@ -1,0 +1,8 @@
+source_key,title,source_url,raw_path,doc_type,doc_version,captured_at,chunk_strategy
+orange_money_faq,Orange Maroc - Assistance Orange Money,https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide,curated/orange_money_faq.md,help_page,v1,2026-11-30,headings
+orange_money_cgu,Conditions Générales d'Utilisation - Orange Money Maroc,https://www.orange.ma/orangemoney,curated/orange_money_cgu.md,terms,v2.0,2026-12-01,articles
+orange_money_tarifs,Grille Tarifaire - Orange Money Maroc,https://www.orange.ma/orangemoney/Les-ressources-pratiques/Nos-tarifs,curated/orange_money_tarifs.md,tarifs,v2.0,2026-12-01,headings
+orange_money_deposit,Alimenter un compte Orange Money,https://www.orange.ma/orangemoney/Nos-services/Alimenter-mon-compte,curated/orange_money_deposit.md,operations,v1,2026-12-19,headings
+orange_money_withdrawal,Retirer de l'argent avec Orange Money,https://www.orange.ma/orangemoney/Nos-services/Retirer-de-l-argent,curated/orange_money_withdrawal.md,operations,v1,2026-12-19,headings
+orange_money_domestic_transfers,Envoyer de l'argent au Maroc avec Orange Money,https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc,curated/orange_money_domestic_transfers.md,operations,v1,2026-12-19,headings
+orange_money_bill_payments,Payer une facture avec Orange Money,https://www.orange.ma/orangemoney/Nos-services/Payer-une-facture,curated/orange_money_bill_payments.md,operations,v1,2026-12-19,headings

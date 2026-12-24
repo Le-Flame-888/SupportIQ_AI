@@ -1,0 +1,305 @@
+{
+  "timestamp_utc": "2026-12-17T12:01:35.066512+00:00",
+  "prompt_sha256": "e1918427d9727d3f4406a141dbd2b329df8f3c599e2aea8ff1b039c8e7f34e9f",
+  "planned_questions": 2,
+  "complete": false,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "hit@3": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "citation_presence_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "numeric_grounding_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "hallucination_rate": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "reliability_pass_rate": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "avg_fact_coverage": {
+      "numerator": 1.0,
+      "denominator": 1,
+      "eligible_questions": 1
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 1
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 1,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": null,
+  "answerable_abstention_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 1.0,
+  "avg_fact_coverage": 1.0,
+  "hallucination_rate": 0.0,
+  "reliability_pass_rate": 1.0,
+  "breakdown": {
+    "by_language": {
+      "fr": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_register": {
+      "standard": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_topic": {
+      "code_secret": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q35",
+      "language": "fr",
+      "register": "standard",
+      "topic": "code_secret",
+      "question": "Combien de chiffres doit comporter le nouveau code secret lors d'une modification ?",
+      "expected_heading": "Comment modifier mon code secret ?|ARTICLE 2 - CODE SECRET ET AUTHENTIFICATION",
+      "answerable": true,
+      "expected_facts": "6 chiffres, différent de l'ancien code secret, via Paramètres > Changer mon code secret.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Le nouveau code secret doit comporter 6 chiffres. Conditions d'application : lors d'une modification, le nouveau code doit être différent de l'ancien. Pour modifier le code secret, le chemin de menu exact est Paramètres > Changer mon code secret, avec les étapes et contraintes suivantes : \n- Saisissez votre code secret actuel.\n- Choisissez un nouveau code à 6 chiffres.\n- Saisissez-le à nouveau pour confirmer.",
+      "citations": [
+        {
+          "chunk_id": 29,
+          "document_id": 1,
+          "source_key": "orange_money_faq",
+          "source_title": "Orange Maroc - Assistance Orange Money",
+          "source_url": "https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-11-30",
+          "heading": "Comment modifier mon code secret ?",
+          "article_label": null,
+          "similarity": 0.7917
+        },
+        {
+          "chunk_id": 32,
+          "document_id": 3,
+          "source_key": "orange_money_cgu",
+          "source_title": "Conditions Générales d'Utilisation - Orange Money Maroc",
+          "source_url": "https://www.orange.ma/orangemoney",
+          "doc_type": "terms",
+          "doc_version": "v2.0",
+          "captured_at": "2026-12-01",
+          "heading": "ARTICLE 2 - CODE SECRET ET AUTHENTIFICATION",
+          "article_label": "2 - CODE SECRET ET AUTHENTIFICATION",
+          "similarity": 0.7777
+        }
+      ],
+      "used_chunk_ids": [
+        29,
+        32
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 29,
+          "content_sha256": "99e597ee5f5a41b4de6cc78cbe19afe6cb1f31c2ffc61f53e6c52ace3f814fa7"
+        },
+        {
+          "chunk_id": 32,
+          "content_sha256": "0f106455d8feb6c7c294cf019e1f68ccbd1742f4a02c4d933f165b0d25353a64"
+        },
+        {
+          "chunk_id": 30,
+          "content_sha256": "d18c573ba1aeecbc0d47896d795c90247a90f96952225da6a4a3217a98a27a6d"
+        }
+      ],
+      "top1_chunk_id": 29,
+      "top1_heading": "Comment modifier mon code secret ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7917,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}
