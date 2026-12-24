@@ -8,6 +8,7 @@ from google.genai import types
 
 from app.config import settings
 from app.db import get_connection
+from app.operators import OperatorFilter, validate_operator
 
 
 _CLIENT: genai.Client | None = None
@@ -59,11 +60,15 @@ def retrieve_chunks(
     question: str,
     *,
     top_k: int = 3,
+    operator: OperatorFilter = "orange",
     embedding_model: str | None = None,
     embedding_dim: int | None = None,
     doc_type: str | None = None,
     doc_version: str | None = None,
 ) -> list[dict[str, Any]]:
+    filtered = operator not in (None, "all")
+    if filtered:
+        validate_operator(operator)
     model_name = str(embedding_model or settings.embedding_model).strip()
     dim = int(embedding_dim if embedding_dim is not None else settings.embedding_dim)
     safe_top_k = max(1, int(top_k))
@@ -85,6 +90,10 @@ def retrieve_chunks(
         "embedding_dim": dim,
         "top_k": safe_top_k,
     }
+
+    if filtered:
+        clauses.append("c.operator = %(operator)s")
+        params["operator"] = operator
 
     if doc_type:
         clauses.append("d.doc_type = %(doc_type)s::text")
@@ -109,27 +118,23 @@ def retrieve_chunks(
     # 11: doc_version
     # 12: captured_at
     # 13: doc_metadata
-    # 14: similarity
+    # 14: similarity, 15: operator
+    # Materialize scoped candidates so HNSW cannot rank other operators first.
+    materialization = "MATERIALIZED" if filtered else ""
     sql = f"""
+        WITH candidates AS {materialization} (
+            SELECT c.*, d.source_key, d.source_title, d.source_url, d.doc_type,
+                   d.doc_version, d.captured_at, d.metadata AS doc_metadata
+            FROM chunks c
+            JOIN documents d ON d.id = c.document_id AND d.operator = c.operator
+            WHERE {" AND ".join(clauses)}
+        )
         SELECT
-            c.id AS chunk_id,
-            c.document_id,
-            c.chunk_index,
-            c.content,
-            c.embedding_model,
-            c.embedding_dim,
-            c.metadata AS chunk_metadata,
-            d.source_key,
-            d.source_title,
-            d.source_url,
-            d.doc_type,
-            d.doc_version,
-            d.captured_at,
-            d.metadata AS doc_metadata,
-            1 - (c.embedding <=> %(vec)s::vector) AS similarity
-        FROM chunks c
-        JOIN documents d ON d.id = c.document_id
-        WHERE {" AND ".join(clauses)}
+            id AS chunk_id, document_id, chunk_index, content, embedding_model,
+            embedding_dim, metadata, source_key, source_title, source_url, doc_type,
+            doc_version, captured_at, doc_metadata,
+            1 - (c.embedding <=> %(vec)s::vector) AS similarity, operator
+        FROM candidates c
         ORDER BY c.embedding <=> %(vec)s::vector ASC
         LIMIT %(top_k)s
     """
@@ -161,6 +166,7 @@ def retrieve_chunks(
             )
             merged_meta = {
                 **c_meta,
+                "operator": row[15],
                 "doc_type": row_doc_type,
                 "doc_version": row_doc_version,
                 "captured_at": captured_str,
@@ -170,6 +176,7 @@ def retrieve_chunks(
             }
             results.append(
                 {
+                    "operator": row[15],
                     "chunk_id": chunk_id,
                     "document_id": document_id,
                     "chunk_index": chunk_index,

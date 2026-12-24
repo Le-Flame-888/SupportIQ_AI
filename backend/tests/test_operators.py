@@ -1,0 +1,98 @@
+import csv
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from fastapi.testclient import TestClient
+
+from app.ingest import validate_sources_csv
+from app.main import app
+from app.retrieve import retrieve_chunks
+
+
+class OperatorTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.path = Path(folder.name) / "sources.csv"
+        self.path.with_name("faq.md").write_text("# FAQ\nSupport", encoding="utf-8")
+
+    def registry(self, *operators):
+        header = ["source_key", "title", "source_url", "raw_path", "doc_type",
+                  "doc_version", "captured_at", "chunk_strategy"]
+        row = ["faq", "FAQ", "https://example.org", "faq.md", "help_page",
+               "v1", "2026-12-01", "headings"]
+        with self.path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(header + (["operator"] if operators else []))
+            if not operators:
+                writer.writerow(row)
+            for operator in operators:
+                writer.writerow([*row, operator])
+        return validate_sources_csv(self.path)
+
+    def test_legacy_registry_defaults_to_orange(self):
+        self.assertEqual(self.registry()[0].operator, "orange")
+
+    def test_registry_scopes_source_keys_and_rejects_all(self):
+        sources = self.registry("", "inwi", "iam")
+        self.assertEqual([s.operator for s in sources], ["orange", "inwi", "iam"])
+        with self.assertRaisesRegex(ValueError, "Invalid operator"):
+            self.registry("all")
+        with self.assertRaisesRegex(ValueError, "Duplicate source_key"):
+            self.registry("inwi", "inwi")
+
+    @patch("app.retrieve.embed_query", return_value=[1.0])
+    @patch("app.retrieve.get_connection")
+    def test_scope_precedes_ranking(self, connect, embed):
+        execute = connect.return_value.__enter__.return_value.execute
+        execute.return_value.fetchall.return_value = []
+        for scope in ("orange", "inwi", "iam", None, "all"):
+            with self.subTest(scope=scope):
+                retrieve_chunks("test", **({} if scope == "orange" else {"operator": scope}))
+                sql, params = execute.call_args.args
+                self.assertIn("d.operator = c.operator", sql)
+                if scope in (None, "all"):
+                    self.assertNotIn("operator", params)
+                    self.assertNotIn("%(operator)s", sql)
+                else:
+                    self.assertEqual(params["operator"], scope)
+                    self.assertLess(sql.index("c.operator = %(operator)s"), sql.index("<=>"))
+                    self.assertIn("AS MATERIALIZED", sql)
+
+    @patch("app.retrieve.embed_query")
+    def test_unknown_operator_rejected_before_embedding(self, embed):
+        with self.assertRaises(ValueError):
+            retrieve_chunks("test", operator="other")
+        response = TestClient(app).post("/api/v1/ask", json={"question": "test", "operator": "other"})
+        self.assertEqual(response.status_code, 422)
+        embed.assert_not_called()
+
+    @patch("app.answer.retrieve_chunks", return_value=[])
+    def test_api_forwards_scope_through_generation(self, retrieve):
+        client = TestClient(app)
+        for payload in ({}, {"operator": "inwi"}, {"operator": "iam"},
+                        {"operator": None}, {"operator": "all"}):
+            response = client.post("/api/v1/ask", json={"question": "test", **payload})
+            self.assertEqual(response.status_code, 200)
+            self.assertTrue(response.json()["abstained"])
+            self.assertEqual(retrieve.call_args.kwargs["operator"], payload.get("operator", "orange"))
+
+    @patch("app.answer._get_client")
+    @patch("app.answer._generate_with_fallback")
+    @patch("app.retrieve.embed_query", return_value=[1.0])
+    @patch("app.retrieve.get_connection")
+    def test_operator_citations_and_invalid_id_abstention(self, connect, embed, generate, client):
+        execute = connect.return_value.__enter__.return_value.execute
+        execute.return_value.fetchall.return_value = [
+            (7, 2, 0, "text", "model", 1, {}, "faq", "FAQ", None,
+             "help_page", "v1", "2026-12-01", {}, 0.95, "inwi")
+        ]
+        api = TestClient(app)
+        for ids in ([7, 99], [99], []):
+            generate.return_value = ("Answer", False if ids else None, ids, "model")
+            result = api.post("/api/v1/ask", json={"question": "test", "operator": "inwi"}).json()
+            self.assertEqual(result["abstained"], 7 not in ids)
+            self.assertEqual([c["operator"] for c in result["citations"]],
+                             ["inwi"] if 7 in ids else [])

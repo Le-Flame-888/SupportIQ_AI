@@ -7,13 +7,27 @@ import re
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import urlparse
 
 from app.config import settings
+from app.operators import Operator, validate_operator
 from app.db import get_connection
 from google import genai
 from google.genai import types
+
+DRAFT_MARKER = "[A VERIFIER - SOURCE OFFICIELLE]"
+IngestionScope = Operator | Literal["all"]
+
+
+class DraftError(ValueError):
+    pass
+
+
+def _check_draft(path: Path, text: str) -> None:
+    if DRAFT_MARKER in text:
+        raise DraftError(f"Unresolved {DRAFT_MARKER} in {path}. Live ingestion blocked.")
+
 
 ARTICLE_PATTERN = re.compile(
     r"(?im)^(?:#+\s*)?ARTICLE\s+([0-9IVXLCDM]+(?:\s*[-–—:]\s*[^\n]+)?)\s*$"
@@ -45,17 +59,21 @@ class ValidatedSource:
     captured_at: str
     chunk_strategy: str
     chunk_count: int
+    operator: Operator = "orange"
 
 
 def validate_sources_csv(
-    csv_path: Path, base_dir: Path | None = None
+    csv_path: Path, base_dir: Path | None = None, *,
+    operator: IngestionScope = "all", allow_drafts: bool = True,
 ) -> list[ValidatedSource]:
+    if operator != "all":
+        validate_operator(operator)
     if not csv_path.is_file():
         raise FileNotFoundError(f"Source registry not found: {csv_path}")
 
     resolved_base = base_dir or csv_path.parent
     validated: list[ValidatedSource] = []
-    seen_keys: set[str] = set()
+    seen_keys: set[tuple[str, str]] = set()
 
     with csv_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -74,6 +92,10 @@ def validate_sources_csv(
             if None in row:
                 raise ValueError(f"Unexpected extra columns on registry line {line_number}")
 
+            source_operator = validate_operator((row.get("operator") or "").strip() or "orange")
+            if operator != "all" and source_operator != operator:
+                continue
+
             values = {
                 column: str(row.get(column) or "").strip()
                 for column in REQUIRED_SOURCE_COLUMNS
@@ -88,11 +110,11 @@ def validate_sources_csv(
                 )
 
             source_key = values["source_key"]
-            if source_key in seen_keys:
+            if (source_operator, source_key) in seen_keys:
                 raise ValueError(
                     f"Duplicate source_key '{source_key}' on registry line {line_number}"
                 )
-            seen_keys.add(source_key)
+            seen_keys.add((source_operator, source_key))
 
             parsed_url = urlparse(values["source_url"])
             if parsed_url.scheme != "https" or not parsed_url.netloc:
@@ -130,6 +152,8 @@ def validate_sources_csv(
                 )
 
             content = raw_path.read_text(encoding="utf-8").strip()
+            if not allow_drafts:
+                _check_draft(raw_path, content)
             if not content:
                 raise ValueError(f"Raw source file is empty: {raw_path}")
             sections = split_document(content, strategy=chunk_strategy)
@@ -139,6 +163,7 @@ def validate_sources_csv(
             validated.append(
                 ValidatedSource(
                     source_key=source_key,
+                    operator=source_operator,
                     title=values["title"],
                     source_url=values["source_url"],
                     raw_path=raw_path,
@@ -151,7 +176,7 @@ def validate_sources_csv(
             )
 
     if not validated:
-        raise ValueError(f"Source registry contains no source rows: {csv_path}")
+        raise ValueError(f"Source registry contains no source rows for {operator}: {csv_path}")
     return validated
 
 
@@ -247,6 +272,7 @@ def embed_texts(client: genai.Client, texts: list[str], model: str, dim: int) ->
 def upsert_document_and_chunks(
     *,
     source_key: str,
+    operator: Operator = "orange",
     title: str,
     source_url: str | None,
     raw_path: Path,
@@ -257,11 +283,13 @@ def upsert_document_and_chunks(
     embedding_model: str | None = None,
     embedding_dim: int | None = None,
 ) -> dict[str, Any]:
+    validate_operator(operator)
     model_name = embedding_model or settings.embedding_model
     dim = embedding_dim or settings.embedding_dim
     capture_date = date.fromisoformat(captured_at) if captured_at else date.today()
 
     raw_text = raw_path.read_text(encoding="utf-8")
+    _check_draft(raw_path, raw_text)
     sections = split_document(raw_text, strategy=chunk_strategy)
     if not sections:
         raise ValueError(f"Aucun chunk généré pour {raw_path}")
@@ -284,11 +312,11 @@ def upsert_document_and_chunks(
         doc_row = conn.execute(
             """
             INSERT INTO documents (
-                source_key, source_title, source_url, language,
+                operator, source_key, source_title, source_url, language,
                 doc_type, doc_version, captured_at, metadata
             )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s::jsonb)
-            ON CONFLICT (source_key) DO UPDATE SET
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::jsonb)
+            ON CONFLICT (operator, source_key) DO UPDATE SET
                 source_title = EXCLUDED.source_title,
                 source_url = EXCLUDED.source_url,
                 language = COALESCE(EXCLUDED.language, documents.language),
@@ -299,6 +327,7 @@ def upsert_document_and_chunks(
             RETURNING id
             """,
             (
+                operator,
                 source_key,
                 title,
                 source_url,
@@ -318,11 +347,11 @@ def upsert_document_and_chunks(
         conn.execute(
             """
             DELETE FROM chunks
-            WHERE document_id = %s
+            WHERE document_id = %s AND operator = %s
               AND embedding_model = %s
               AND embedding_dim = %s
             """,
-            (doc_id, model_name, dim),
+            (doc_id, operator, model_name, dim),
         )
 
         for idx, (sec, vec) in enumerate(zip(sections, embeddings)):
@@ -338,12 +367,13 @@ def upsert_document_and_chunks(
             conn.execute(
                 """
                 INSERT INTO chunks (
-                    document_id, chunk_index, content, embedding,
+                    operator, document_id, chunk_index, content, embedding,
                     embedding_model, embedding_dim, metadata
                 )
-                VALUES (%s, %s, %s, %s::vector, %s, %s, %s::jsonb)
+                VALUES (%s, %s, %s, %s, %s::vector, %s, %s, %s::jsonb)
                 """,
                 (
+                    operator,
                     doc_id,
                     idx,
                     sec["content"],
@@ -355,6 +385,7 @@ def upsert_document_and_chunks(
             )
 
     return {
+        "operator": operator,
         "document_id": doc_id,
         "source_key": source_key,
         "doc_type": doc_type,
@@ -364,11 +395,16 @@ def upsert_document_and_chunks(
     }
 
 
-def ingest_from_sources_csv(csv_path: Path, base_dir: Path | None = None) -> list[dict[str, Any]]:
+def ingest_from_sources_csv(
+    csv_path: Path, base_dir: Path | None = None, *, operator: IngestionScope = "all",
+) -> list[dict[str, Any]]:
+    # Finish preflight for the entire scope before embedding or replacing any chunks.
+    sources = validate_sources_csv(csv_path, base_dir, operator=operator, allow_drafts=False)
     results: list[dict[str, Any]] = []
-    for source in validate_sources_csv(csv_path, base_dir):
+    for source in sources:
         res = upsert_document_and_chunks(
             source_key=source.source_key,
+            operator=source.operator,
             title=source.title,
             source_url=source.source_url,
             raw_path=source.raw_path,
@@ -381,28 +417,44 @@ def ingest_from_sources_csv(csv_path: Path, base_dir: Path | None = None) -> lis
     return results
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Ingest registered Orange Money sources.")
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Ingest registered mobile money sources.")
+    parser.add_argument("--operator", choices=("orange", "inwi", "iam", "all"), default="all",
+                        help="Target only this operator (default: all).")
+    parser.add_argument("--allow-drafts", action="store_true",
+                        help="Allow unresolved placeholders only with --validate-only.")
     parser.add_argument(
         "--validate-only",
         action="store_true",
         help="Validate source metadata and chunking without calling external APIs.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.allow_drafts and not args.validate_only:
+        parser.error("--allow-drafts requires --validate-only")
     project_root = Path(__file__).resolve().parents[2]
     csv_path = project_root / "data" / "sources.csv"
     base_dir = project_root / "data"
-    if args.validate_only:
-        sources = validate_sources_csv(csv_path=csv_path, base_dir=base_dir)
-        summary = [
-            {
-                "source_key": source.source_key,
-                "title": source.title,
-                "raw_path": source.raw_path.relative_to(project_root).as_posix(),
-                "chunks": source.chunk_count,
-            }
-            for source in sources
-        ]
-    else:
-        summary = ingest_from_sources_csv(csv_path=csv_path, base_dir=base_dir)
+    try:
+        if not args.validate_only:
+            summary = ingest_from_sources_csv(csv_path, base_dir, operator=args.operator)
+        else:
+            sources = validate_sources_csv(
+                csv_path, base_dir, operator=args.operator, allow_drafts=args.allow_drafts,
+            )
+            summary = [
+                {
+                    "operator": source.operator,
+                    "source_key": source.source_key,
+                    "title": source.title,
+                    "raw_path": source.raw_path.relative_to(project_root).as_posix(),
+                    "chunks": source.chunk_count,
+                }
+                for source in sources
+            ]
+    except DraftError as exc:
+        parser.error(str(exc))
     print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

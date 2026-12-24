@@ -5,3 +5,6 @@ psycopg[binary]
 pgvector
 google-genai
 httpx
+python-multipart
+pypdf
+Pillow
