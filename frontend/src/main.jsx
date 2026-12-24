@@ -2,6 +2,7 @@ import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } 
 import { createRoot } from 'react-dom/client'
 import { useReducedMotion } from 'framer-motion'
 import './index.css'
+import { useVoice } from './useVoice'
 import { EyeTracker } from './components/EyeTracker'
 import CursorRingField from './components/ui/cursor-ring-field'
 import GreetingPreloader from './components/ui/components-preloaders-greetings'
@@ -237,7 +238,8 @@ function InspectionDetails({ result }) {
   )
 }
 
-function AssistantMessage({ result, isLatest, isStreaming, language, onStreamComplete }) {
+function AssistantMessage({ result, isLatest, isStreaming, language, onStreamComplete, voice, id }) {
+  const playback = voice.state.id === id ? voice.state : {}
   const abstained = Boolean(result.abstained)
   const [streamedAnswer, setStreamedAnswer] = useState('')
 
@@ -290,6 +292,20 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
         text={isStreaming ? streamedAnswer : result.answer}
       />
       {!abstained && <CitationList citations={result.citations} />}
+      {!isStreaming && (
+        <div className="listen-tools">
+          <button type="button" className="voice-btn" disabled={voice.micActive}
+            aria-pressed={Boolean(playback.phase)}
+            onClick={() => voice.listen(id, result.answer, language)}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              {playback.phase ? <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
+                : <path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14" />}
+            </svg>
+            {playback.phase === 'loading' ? 'Préparation… Annuler' : playback.phase ? 'Arrêter' : 'Écouter'}
+          </button>
+          {playback.error && <span className="upload-error" role="alert">{playback.error}</span>}
+        </div>
+      )}
       <InspectionDetails result={result} />
     </article>
   )
@@ -301,7 +317,7 @@ function App() {
   const [operator, setOperator] = useState('orange')
   const [session, setSession] = useState(null)
   const [uploadError, setUploadError] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [fileBusy, setBusy] = useState(false)
   const picker = useRef(null)
   const wallet = operators[operator]
 
@@ -345,6 +361,20 @@ function App() {
   const [error, setError] = useState(null)
   const [streamingMessageId, setStreamingMessageId] = useState(null)
   const textareaRef = useRef(null)
+  const voice = useVoice(apiBase, text => {
+    const draft = [question.trim(), text].filter(Boolean).join(' ')
+    if (draft.length > maxQuestionLength) throw new Error('Question trop longue. Raccourcissez votre dictée.')
+    setQuestion(draft)
+    requestAnimationFrame(() => {
+      const input = textareaRef.current
+      if (!input) return
+      input.focus()
+      input.style.height = 'auto'
+      input.style.height = `${Math.min(input.scrollHeight, 160)}px`
+    })
+  })
+  const busy = fileBusy || voice.micActive
+  const mic = voice.state.id === 'mic' ? voice.state : {}
   const threadRef = useRef(null)
   const followOutputRef = useRef(true)
   const messageId = useRef(0)
@@ -409,6 +439,7 @@ function App() {
     const trimmedQuestion = text.trim()
     if (!trimmedQuestion || loading || busy) return
 
+    voice.stop()
     setError(null)
     followOutputRef.current = true
     setStreamingMessageId(null)
@@ -489,6 +520,7 @@ function App() {
 
   async function startNewChat() {
     if (loading || busy) return
+    voice.stop()
     if (session && !(await updateFiles(null))) return
     setUploadError('')
     setMessages([])
@@ -540,6 +572,7 @@ function App() {
                 ].map((option) => (
                   <button
                     aria-pressed={language === option.id}
+                    disabled={voice.micActive}
                     className={`lang-selector__option${language === option.id ? ' is-active' : ''}`}
                     dir={option.id === 'ar' ? 'rtl' : 'ltr'}
                     lang={option.id === 'ar' ? 'ar' : undefined}
@@ -617,6 +650,8 @@ function App() {
                 ) : (
                   <AssistantMessage
                     key={message.id}
+                    id={message.id}
+                    voice={voice}
                     result={message.result}
                     language={message.language}
                     isLatest={index === messages.length - 1 && !loading}
@@ -667,7 +702,7 @@ function App() {
                 }} />
               <button type="button" disabled={loading || busy || session?.files.length >= 5}
                 onClick={() => picker.current.click()}>
-                {busy ? 'Traitement…' : '+ Joindre'}
+                {fileBusy ? 'Traitement…' : '+ Joindre'}
               </button>
               <small>PDF ou image · 5 Mo · 30 min · Lecture par Gemini</small>
             </div>
@@ -679,6 +714,14 @@ function App() {
               </div>
             )}
             {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
+            {mic.error && <p className="upload-error" role="alert">{mic.error}</p>}
+            {voice.micActive && (
+              <div className="voice-status" role="status">
+                {mic.phase === 'recording' ? 'Enregistrement · 60 s max. Arrêtez pour relire avant envoi.'
+                  : mic.phase === 'permission' ? 'Autorisez le microphone…' : 'Transcription en cours…'}
+                <button type="button" onClick={voice.stop}>Annuler</button>
+              </div>
+            )}
             <form className="composer-box" onSubmit={submitQuestion}>
               <label className="sr-only" htmlFor="question">
                 Votre question sur {wallet}
@@ -686,6 +729,7 @@ function App() {
               <textarea
                 dir={language === 'ar' ? 'rtl' : 'auto'}
                 id="question"
+                readOnly={voice.micActive}
                 lang={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
                 maxLength={maxQuestionLength}
                 onChange={handleQuestionChange}
@@ -705,6 +749,19 @@ function App() {
                   <span className="composer-box__counter">
                     {question.length}/{maxQuestionLength}
                   </span>
+                  <button type="button" className="voice-btn mic-btn"
+                    aria-label={mic.phase === 'recording' ? 'Arrêter la dictée' : 'Dicter une question'}
+                    aria-pressed={mic.phase === 'recording'}
+                    title="Dicter avec Gemini · 60 secondes maximum"
+                    disabled={loading || fileBusy || (voice.micActive && mic.phase !== 'recording')}
+                    onClick={() => voice.dictate(language)}>
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                      {mic.phase === 'recording'
+                        ? <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
+                        : <><rect x="9" y="2" width="6" height="13" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" /></>}
+                    </svg>
+                  </button>
                   <button
                     aria-label="Envoyer la question"
                     className="send-btn"

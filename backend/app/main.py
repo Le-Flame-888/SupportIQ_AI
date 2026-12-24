@@ -4,7 +4,7 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from app import uploads
+from app import uploads, voice
 from app.answer import ResponseLanguage, generate_answer
 from app.config import settings
 from app.db import get_connection
@@ -20,6 +20,7 @@ app = FastAPI(
 )
 
 app.include_router(uploads.router)
+app.include_router(voice.router)
 
 app.add_middleware(
     CORSMiddleware,

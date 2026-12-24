@@ -831,6 +831,37 @@
   gap: 10px;
 }
 
+.listen-tools, .voice-status, .voice-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.listen-tools { margin-top: 10px; flex-wrap: wrap; }
+.voice-status { justify-content: space-between; color: #ffba85; padding: 4px 6px 10px; }
+.voice-status button { cursor: pointer; text-decoration: underline; }
+.voice-btn {
+  justify-content: center;
+  border: 1px solid #ffffff26;
+  border-radius: 20px;
+  background: #ffffff08;
+  color: #dedbd8;
+  padding: 7px 13px;
+  cursor: pointer;
+}
+.mic-btn { width: 38px; height: 38px; padding: 0; }
+.voice-btn:hover:not(:disabled), .voice-btn[aria-pressed="true"] {
+  border-color: #ffa259;
+  background: #ff852026;
+  color: #ffb575;
+}
+.voice-btn:focus-visible { outline: 2px solid #ffa259; outline-offset: 3px; }
+.voice-btn:disabled { opacity: .5; cursor: default; }
+@media (max-width: 480px) {
+  .composer-box__counter { display: none; }
+  .composer-box__actions { gap: 6px; }
+}
+
 .send-btn {
   display: inline-flex;
   width: 36px;

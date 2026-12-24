@@ -202,15 +202,8 @@ class MemoryParser(MultiPartParser):
     max_file_size = MAX_BODY
 
 
-@router.post("", status_code=201, openapi_extra={
-    "requestBody": {"required": True, "content": {"multipart/form-data": {"schema": {
-        "type": "object", "required": ["file"], "properties": {
-            "file": {"type": "string", "format": "binary"},
-            "session_id": {"type": "string", "description": "Omit for a new session."},
-        },
-    }}}},
-})
-async def upload(request: Request):
+async def parse_multipart(request: Request):
+    """Bound the entire request, including clients without Content-Length."""
     if request.headers.get("content-type", "").split(";")[0].lower() != "multipart/form-data":
         raise HTTPException(415, "Envoyez le fichier en multipart/form-data.")
 
@@ -223,9 +216,21 @@ async def upload(request: Request):
             yield block
 
     try:
-        form = await MemoryParser(request.headers, limited(), max_files=1, max_fields=1).parse()
+        return await MemoryParser(request.headers, limited(), max_files=1, max_fields=1).parse()
     except (MultiPartException, ValueError, KeyError):
         raise HTTPException(400, "Formulaire invalide. Envoyez un seul fichier.") from None
+
+
+@router.post("", status_code=201, openapi_extra={
+    "requestBody": {"required": True, "content": {"multipart/form-data": {"schema": {
+        "type": "object", "required": ["file"], "properties": {
+            "file": {"type": "string", "format": "binary"},
+            "session_id": {"type": "string", "description": "Omit for a new session."},
+        },
+    }}}},
+})
+async def upload(request: Request):
+    form = await parse_multipart(request)
     try:
         file = form.get("file")
         if not isinstance(file, UploadFile) or not file.filename:
