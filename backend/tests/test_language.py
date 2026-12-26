@@ -13,8 +13,8 @@ class LanguageTests(unittest.TestCase):
         self.api = TestClient(app)
         self.retrieve = self.enterContext(patch("app.answer.retrieve_chunks"))
         self.retrieve.return_value = [dict(
-            chunk_id=42, document_id=2, operator="inwi", source_key="faq",
-            source_title="FAQ inwi", source_url=None, doc_type="help_page",
+            chunk_id=42, document_id=2, operator="inwi", source_key="inwi_money_faq",
+            source_title="FAQ inwi", source_url="https://inwi.ma/fr/faq", doc_type="help_page",
             doc_version="v1", captured_at=None, similarity=.9, content="4 000 DH",
         )]
         client = self.enterContext(patch("app.answer._get_client"))

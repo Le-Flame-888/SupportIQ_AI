@@ -11,7 +11,7 @@ from typing import Any, Literal
 from urllib.parse import urlparse
 
 from app.config import settings
-from app.operators import Operator, validate_operator
+from app.operators import INWI_FAQ_KEY, INWI_FAQ_URL, Operator, validate_operator
 from app.db import get_connection
 from google import genai
 from google.genai import types
@@ -27,6 +27,13 @@ class DraftError(ValueError):
 def _check_draft(path: Path, text: str) -> None:
     if DRAFT_MARKER in text:
         raise DraftError(f"Unresolved {DRAFT_MARKER} in {path}. Live ingestion blocked.")
+
+
+def _check_inwi_faq(operator, key, url, text):
+    if operator == "inwi" and key == INWI_FAQ_KEY:
+        preamble = text.partition("\n## ")[0].splitlines()
+        if url != INWI_FAQ_URL or f"Source: {INWI_FAQ_URL}" not in preamble:
+            raise ValueError(f"Inwi FAQ registry and Markdown must reference {INWI_FAQ_URL}")
 
 
 ARTICLE_PATTERN = re.compile(
@@ -152,6 +159,7 @@ def validate_sources_csv(
                 )
 
             content = raw_path.read_text(encoding="utf-8").strip()
+            _check_inwi_faq(source_operator, source_key, values["source_url"], content)
             if not allow_drafts:
                 _check_draft(raw_path, content)
             if not content:
@@ -289,6 +297,7 @@ def upsert_document_and_chunks(
     capture_date = date.fromisoformat(captured_at) if captured_at else date.today()
 
     raw_text = raw_path.read_text(encoding="utf-8")
+    _check_inwi_faq(operator, source_key, source_url, raw_text)
     _check_draft(raw_path, raw_text)
     sections = split_document(raw_text, strategy=chunk_strategy)
     if not sections:

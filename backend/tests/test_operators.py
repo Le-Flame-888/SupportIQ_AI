@@ -122,6 +122,9 @@ class OperatorTests(unittest.TestCase):
             response = client.post("/api/v1/ask", json={"question": "test", **payload})
             self.assertEqual(response.status_code, 200)
             self.assertTrue(response.json()["abstained"])
+<<<<<<< HEAD
+            self.assertEqual(retrieve.call_args.kwargs["operator"], payload.get("operator", "auto"))
+=======
             expected = payload.get("operator", "all")
             self.assertEqual(retrieve.call_args.kwargs["operator"], expected)
 
@@ -138,6 +141,7 @@ class OperatorTests(unittest.TestCase):
                 response = client.post("/api/v1/ask", json={"question": question})
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(retrieve.call_args.kwargs["operator"], expected)
+>>>>>>> origin/main
 
     @patch("app.answer._get_client")
     @patch("app.answer._generate_with_fallback")
@@ -146,7 +150,7 @@ class OperatorTests(unittest.TestCase):
     def test_operator_citations_and_invalid_id_abstention(self, connect, embed, generate, client):
         execute = connect.return_value.__enter__.return_value.execute
         execute.return_value.fetchall.return_value = [
-            (7, 2, 0, "text", "model", 1, {}, "faq", "FAQ", None,
+            (7, 2, 0, "text", "model", 1, {}, "inwi_money_faq", "FAQ", "https://inwi.ma/fr/faq",
              "help_page", "v1", "2026-12-01", {}, 0.95, "inwi")
         ]
         api = TestClient(app)
@@ -156,3 +160,113 @@ class OperatorTests(unittest.TestCase):
             self.assertEqual(result["abstained"], 7 not in ids)
             self.assertEqual([c["operator"] for c in result["citations"]],
                              ["inwi"] if 7 in ids else [])
+
+    @patch("app.retrieve.embed_query", return_value=[1.0])
+    @patch("app.retrieve.get_connection")
+    def test_inwi_rejects_stale_and_foreign_rows_without_retry(self, connect, embed):
+        execute = connect.return_value.__enter__.return_value.execute
+        def row(op, url):
+            return (7, 2, 0, "text", "model", 1, {}, "inwi_money_faq", "FAQ",
+                    url, "help_page", "v2", "2026-12-26", {}, .9, op)
+        execute.return_value.fetchall.return_value = [
+            row("orange", "https://inwi.ma/fr/faq"),
+            row("inwi", "https://inwimoney.ma/fr/faq"),
+        ]
+        self.assertEqual(retrieve_chunks("test", operator="inwi"), [])
+        execute.assert_called_once()
+        sql, params = execute.call_args.args
+        self.assertLess(sql.index("d.source_url) IN"), sql.index("<=>"))
+        self.assertEqual(params["urls"], ["https://inwi.ma/fr/faq"])
+        self.assertEqual(params["operator"], "inwi")
+
+    @patch("app.answer._get_client")
+    @patch("app.answer.retrieve_chunks")
+    def test_no_verified_inwi_evidence_abstains_before_generation(self, retrieve, client):
+        retrieve.return_value = [
+            dict(operator="orange", source_key="orange_money_faq", similarity=.99),
+            dict(operator="inwi", source_key="inwi_money_faq", similarity=.99,
+                 source_url="https://inwimoney.ma/fr/faq"),
+        ]
+        result = TestClient(app).post("/api/v1/ask", json={"question": "test", "operator": "inwi"})
+        self.assertTrue(result.json()["abstained"])
+        self.assertEqual(result.json()["citations"], [])
+        client.assert_not_called()
+
+
+class AutoRoutingTests(unittest.TestCase):
+    def setUp(self):
+        self.api = TestClient(app)
+        self.execute = self.enterContext(patch("app.retrieve.get_connection")).return_value.__enter__.return_value.execute
+        self.enterContext(patch("app.retrieve.embed_query", return_value=[1.0]))
+        self.enterContext(patch("app.answer._get_client"))
+        self.generate = self.enterContext(patch("app.answer._generate_with_fallback"))
+        self.orange = self.row(1, "orange", "orange_money_cgu", "https://www.orange.ma/orangemoney")
+        self.inwi = self.row(2, "inwi", "inwi_money_faq", "https://inwi.ma/fr/faq")
+        self.iam = self.row(3, "iam", "iam_mt_cash_faq", "https://www.mtcash.ma/contact/")
+
+    @staticmethod
+    def row(idx, op, key, url):
+        return (idx, idx, 0, op, "model", 1, {}, key, "FAQ", url,
+                "help_page", "v2", "2026-12-26", {}, .9, op)
+
+    def ask(self, question, rows, **options):
+        self.execute.return_value.fetchall.return_value = rows
+        response = self.api.post("/api/v1/ask", json=dict(question=question, **options))
+        self.assertEqual(response.status_code, 200)
+        return response.json()
+
+    def test_single_lock_and_manual_override(self):
+        self.generate.return_value = ("OK", False, [1, 2], "test")
+        for q in ("Flexi ?", "Inwi Money", "إنوي"):
+            out = self.ask(q, [self.orange, self.inwi])
+            self.assertEqual(out["detected_operator"], "inwi")
+            self.assertEqual(self.execute.call_args.args[1]["operator"], "inwi")
+            self.assertEqual([c["operator"] for c in out["citations"]], ["inwi"])
+        out = self.ask("Inwi", [self.orange, self.inwi], operator="orange")
+        self.assertEqual(out["operator_mode"], "manual")
+        self.assertEqual(out["citations"][0]["operator"], "orange")
+
+    def test_no_orange_fallback(self):
+        stale = self.row(4, "inwi", "inwi_money_faq", "https://inwimoney.ma/fr/faq")
+        out = self.ask("Inwi ?", [self.orange, stale], operator="all")
+        self.assertTrue(out["abstained"])
+        self.assertEqual(out["citations"], [])
+        self.generate.assert_not_called()
+
+    def test_iam_draft_blocks_single_and_comparison(self):
+        for q in ("Maroc Télécom", "IAM", "Inwi et MT Cash", "إنوي و إم تي كاش"):
+            out = self.ask(q, [self.inwi, self.iam], operator="auto")
+            self.assertIn("iam", out["detected_operators"])
+            self.assertNotIn("iam", self.execute.call_args.args[1]["ops"])
+            self.assertTrue(out["abstained"])
+        self.generate.assert_not_called()
+
+    def test_comparison_requires_both_citations(self):
+        for ids in ([1, 2], [1]):
+            self.generate.return_value = ("OK", False, ids, "test")
+            out = self.ask("Orange Money vs Inwi", [self.orange, self.inwi, self.iam], top_k=1)
+            sql, params = self.execute.call_args.args
+            self.assertEqual(set(params["ops"]), {"orange", "inwi"})
+            self.assertIn("PARTITION BY operator", sql)
+            self.assertEqual(out["detected_operators"], ["orange", "inwi"])
+            self.assertEqual(out["abstained"], len(ids) == 1)
+            self.assertEqual([c["operator"] for c in out["citations"]],
+                             ["orange", "inwi"] if len(ids) == 2 else [])
+
+    def test_unbranded_only_verified_sources(self):
+        self.generate.return_value = ("OK", False, [1, 2, 3], "test")
+        out = self.ask("Comment payer ?", [self.orange, self.inwi, self.iam])
+        self.assertEqual(out["detected_operators"], [])
+        self.assertEqual([c["operator"] for c in out["citations"]], ["orange", "inwi"])
+
+    def test_frontend_auto_payload_accepts_both_aliases(self):
+        for mode in ("auto", "all"):
+            with self.subTest(mode=mode):
+                out = self.ask("Comment payer mon forfait Flexi ?", [self.orange],
+                               language="fr", top_k=3, operator=mode)
+                self.assertEqual(out["operator_mode"], "auto")
+                self.assertEqual(out["detected_operator"], "inwi")
+                self.assertEqual(self.execute.call_args.args[1]["operator"], "inwi")
+                self.assertTrue(out["abstained"])
+                self.assertEqual(out["citations"], [])
+        self.generate.assert_not_called()
