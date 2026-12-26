@@ -5,7 +5,7 @@ import { ArrowUp, FileText, Folder, Mic, Paperclip, Square, X } from "lucide-rea
 import { cn } from "@/lib/utils";
 
 interface PromptInputBoxProps {
-  attachments: Array<{ id: string; name: string; size?: number; previewUrl?: string }>;
+  attachments?: Array<{ id?: string; name: string; size?: number; previewUrl?: string }> | null;
   value: string;
   onChange: React.ChangeEventHandler<HTMLTextAreaElement>;
   onKeyDown: React.KeyboardEventHandler<HTMLTextAreaElement>;
@@ -45,7 +45,7 @@ function ActionTooltip({ label, children }: { label: string; children: React.Rea
 export const PromptInputBox = React.forwardRef<HTMLDivElement, PromptInputBoxProps>(
   function PromptInputBox(
     {
-      attachments,
+      attachments: items,
       value,
       onChange,
       onKeyDown,
@@ -69,6 +69,7 @@ export const PromptInputBox = React.forwardRef<HTMLDivElement, PromptInputBoxPro
     },
     ref,
   ) {
+    const attachments = Array.isArray(items) ? items : [];
     const [menuOpen, setMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const triggerRef = useRef<HTMLButtonElement>(null);
@@ -130,9 +131,9 @@ export const PromptInputBox = React.forwardRef<HTMLDivElement, PromptInputBoxPro
                 </div>
                 <div className="composer-box__attachments-list">
                   <AnimatePresence initial={false}>
-                    {attachments.map((attachment) => (
+                    {attachments.map((attachment, index) => (
                       <motion.div
-                        key={attachment.id}
+                        key={attachment.id ?? index}
                         animate={{ opacity: 1, scale: 1 }}
                         className="composer-attachment"
                         exit={{ opacity: 0, scale: 0.92 }}
@@ -162,15 +163,15 @@ export const PromptInputBox = React.forwardRef<HTMLDivElement, PromptInputBoxPro
                               : ""}
                           </span>
                         </span>
-                        <button
+                        {attachment.id && <button
                           aria-label={`Retirer ${attachment.name}`}
                           className="composer-attachment__remove"
                           disabled={loading || uploading || voiceActive}
-                          onClick={() => onRemoveAttachment(attachment.id)}
+                          onClick={() => onRemoveAttachment(attachment.id!)}
                           type="button"
                         >
                           <X aria-hidden="true" size={13} />
-                        </button>
+                        </button>}
                       </motion.div>
                     ))}
                   </AnimatePresence>

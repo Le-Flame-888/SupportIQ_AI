@@ -168,7 +168,42 @@ function AnswerText({ text, language, isStreaming = false }) {
   )
 }
 
-function CitationList({ citations }) {
+function asArray(value) {
+  return Array.isArray(value) ? value : []
+}
+
+function normalizeUpload(data) {
+  // Older servers return only filenames. Never use a filename as a DELETE id.
+  const attachments = asArray(data?.attachments).filter(item =>
+    typeof item?.name === 'string' && item.name.trim())
+  const files = asArray(data?.files).filter(name => typeof name === 'string' && name.trim())
+  const items = attachments.length ? attachments : files.map(name => ({ name }))
+  if (!data?.session_id || !items.length) {
+    throw new Error('Envoi non confirmé. Vérifiez le fichier puis réessayez.')
+  }
+  return {
+    ...data,
+    expires_in: data.expires_in ?? 1800,
+    attachments: items,
+    files: items.map(item => item.name),
+  }
+}
+
+function normalizeAnswer(data) {
+  if (typeof data?.answer !== 'string') throw new Error('Réponse serveur inattendue.')
+  const citations = asArray(data.citations).filter(item => item && typeof item === 'object')
+  if (!data.abstained && !citations.length) {
+    throw new Error('Réponse sans source vérifiable. Veuillez réessayer.')
+  }
+  return {
+    ...data,
+    citations,
+    detected_operators: asArray(data.detected_operators).filter(id => typeof id === 'string'),
+  }
+}
+
+function CitationList({ citations: items }) {
+  const citations = asArray(items)
   if (!citations.length) return null
 
   return (
@@ -223,7 +258,8 @@ function CitationList({ citations }) {
 }
 
 function InspectionDetails({ result }) {
-  const hasScores = result.citations.some((citation) => typeof citation.similarity === 'number')
+  const citations = asArray(result.citations)
+  const hasScores = citations.some((citation) => typeof citation.similarity === 'number')
   if (!result.model_used && !hasScores) return null
 
   return (
@@ -240,7 +276,7 @@ function InspectionDetails({ result }) {
           <div className="inspection__row">
             <dt>Scores de retrieval</dt>
             <dd>
-              {result.citations
+              {citations
                 .filter((citation) => typeof citation.similarity === 'number')
                 .map((citation) => `${citation.chunk_id}: ${Math.round(citation.similarity * 100)} %`)
                 .join(' · ')}
@@ -256,7 +292,7 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
   const playback = voice.state.id === id ? voice.state : {}
   const abstained = Boolean(result.abstained)
   const [streamedAnswer, setStreamedAnswer] = useState('')
-  const citedOperators = [...new Set(result.citations.map((citation) => citation.operator).filter(Boolean))]
+  const citedOperators = [...new Set(asArray(result.citations).map((citation) => citation.operator).filter(Boolean))]
 
   useEffect(() => {
     if (!isStreaming) return
@@ -294,7 +330,7 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
           <span>SupportIQ</span>
         </div>
         {result.detected_operators?.length > 0 && (
-          <span className="detected">Détecté : {result.detected_operators.map(id => operators[id]).join(' · ')}</span>
+          <span className="detected">Détecté : {asArray(result.detected_operators).map(id => operators[id]).join(' · ')}</span>
         )}
         <span
           className={`status-text ${
@@ -355,7 +391,7 @@ function App() {
   const attachmentPreviewUrls = useRef(new Set())
   const [dragActive, setDragActive] = useState(false)
   function releaseAttachmentPreviews(attachments) {
-    for (const attachment of attachments) {
+    for (const attachment of asArray(attachments)) {
       if (!attachment.previewUrl) continue
       URL.revokeObjectURL(attachment.previewUrl)
       attachmentPreviewUrls.current.delete(attachment.previewUrl)
@@ -379,7 +415,7 @@ function App() {
 
   async function updateFiles(files, removeId = null) {
     const selectedFiles = files ? Array.from(files) : []
-    if (selectedFiles.length + (session?.files.length || 0) > 5) {
+    if (selectedFiles.length + asArray(session?.files).length > 5) {
       setUploadError('Maximum 5 fichiers par session.')
       return false
     }
@@ -398,21 +434,23 @@ function App() {
         ? { method: 'POST', body, signal: controller.signal }
         : { method: 'DELETE', headers: { 'X-Session-Id': session.session_id }, signal: controller.signal })
       if (response.status === 404) {
-        releaseAttachmentPreviews(session?.attachments ?? [])
+        releaseAttachmentPreviews(asArray(session?.attachments))
         setSession(null)
       }
       if (!response.ok) {
         const data = await response.json().catch(() => ({}))
-        throw new Error(typeof data.detail === 'string' ? data.detail : 'Opération impossible.')
+        const detail = typeof data?.detail === 'string' && response.status < 500
+          ? data.detail : 'Vérifiez le format du fichier et réessayez.'
+        throw new Error(selectedFiles.length ? 'Échec du téléversement. ' + detail : detail)
       }
       if (selectedFiles.length) {
-        const uploadedSession = await response.json()
-        const existingAttachments = new Map((session?.attachments ?? []).map(attachment => [
-          attachment.id, attachment,
-        ]))
+        const uploadedSession = normalizeUpload(await response.json().catch(() => null))
+        const previous = asArray(session?.attachments)
         let nextFileIndex = 0
-        const attachments = uploadedSession.attachments.map(attachment => {
-          const existing = existingAttachments.get(attachment.id)
+        const attachments = uploadedSession.attachments.map((attachment, index) => {
+          const existing = attachment.id
+            ? previous.find(item => item.id === attachment.id)
+            : previous[index]
           if (existing) return existing
           const file = selectedFiles[nextFileIndex++]
           if (!file) return attachment
@@ -425,20 +463,22 @@ function App() {
         setSession({ ...uploadedSession, attachments })
       } else if (removeId) {
         releaseAttachmentPreviews(
-          (session?.attachments ?? []).filter(attachment => attachment.id === removeId),
+          asArray(session?.attachments).filter(attachment => attachment.id === removeId),
         )
         setSession(current => {
           if (!current) return current
-          const attachments = current.attachments.filter(attachment => attachment.id !== removeId)
+          const attachments = asArray(current.attachments).filter(attachment => attachment.id !== removeId)
           return { ...current, attachments, files: attachments.map(attachment => attachment.name) }
         })
       } else {
-        releaseAttachmentPreviews(session?.attachments ?? [])
+        releaseAttachmentPreviews(asArray(session?.attachments))
         setSession(null)
       }
       return true
     } catch (err) {
-      setUploadError(err.name === 'AbortError' ? 'Délai de téléversement dépassé. Réessayez.' : err.message)
+      setUploadError(err.name === 'AbortError'
+        ? 'Délai de téléversement dépassé. Réessayez.'
+        : err instanceof TypeError ? 'Envoi impossible. Vérifiez la connexion au serveur.' : err.message)
       return false
     } finally {
       clearTimeout(timeout)
@@ -563,10 +603,7 @@ function App() {
         )
       }
 
-      const result = await response.json()
-      if (typeof result.answer !== 'string' || !Array.isArray(result.citations)) {
-        throw new Error('Réponse serveur inattendue.')
-      }
+      const result = normalizeAnswer(await response.json().catch(() => null))
 
       const assistantId = nextId()
       setMessages((current) => [
@@ -618,7 +655,7 @@ function App() {
   }
 
   const canSend = Boolean(question.trim()) && !loading && !busy
-  const suggestions = starterQuestions[language]
+  const suggestions = asArray(starterQuestions[language])
 
   const intro = welcomeCopy[language]
   const placeholder =
@@ -684,7 +721,7 @@ function App() {
               className="thread"
               ref={threadRef}
             >
-              {messages.map((message, index) =>
+              {asArray(messages).map((message, index) =>
                 message.role === 'user' ? (
                   <div className="msg-user" key={message.id}>
                     <div className="msg-user__bubble" dir="auto">
@@ -799,19 +836,19 @@ function App() {
               <input hidden ref={picker} type="file"
                 accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,.docx" multiple
                 onChange={event => {
-                  const files = Array.from(event.target.files)
+                  const files = Array.from(event.target.files ?? [])
                   event.target.value = ''
                   if (files.length) void updateFiles(files)
                 }} />
               <input hidden ref={folderPicker} type="file"
                 accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,.docx" multiple webkitdirectory=""
                 onChange={event => {
-                  const files = Array.from(event.target.files)
+                  const files = Array.from(event.target.files ?? [])
                   event.target.value = ''
                   if (files.length) void updateFiles(files)
                 }} />
               <PromptInputBox
-                attachments={session?.attachments ?? []}
+                attachments={asArray(session?.attachments)}
                 value={question}
                 onChange={handleQuestionChange}
                 onKeyDown={event => {
@@ -833,7 +870,7 @@ function App() {
                 maxLength={maxQuestionLength}
                 canSend={canSend}
                 loading={loading}
-                busy={loading || busy || (session?.files.length || 0) >= 5}
+                busy={loading || busy || asArray(session?.files).length >= 5}
                 uploading={fileBusy}
                 voiceActive={voice.micActive}
                 recording={mic.phase === 'recording'}
