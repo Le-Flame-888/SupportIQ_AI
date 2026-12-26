@@ -314,12 +314,11 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
 const operators = { auto: 'Auto (Tous)', orange: 'Orange Money', inwi: 'Inwi Money', iam: 'MT Cash' }
 
 function App() {
-  const [operator, setOperator] = useState('auto')
   const [session, setSession] = useState(null)
   const [uploadError, setUploadError] = useState('')
   const [fileBusy, setBusy] = useState(false)
   const picker = useRef(null)
-  const wallet = operator === 'auto' ? 'Mobile Money' : operators[operator]
+  const wallet = 'Mobile Money'
   useEffect(() => {
     if (!session) return
     const timer = setTimeout(() => {
@@ -458,7 +457,7 @@ function App() {
           question: trimmedQuestion,
           language,
           top_k: 3,
-          operator,
+          operator: 'auto',
           session_id: session?.session_id,
         }),
         signal: controller.signal,
@@ -531,8 +530,7 @@ function App() {
   }
 
   const canSend = Boolean(question.trim()) && !loading && !busy
-  const suggestions = starterQuestions[language].filter((_, i) =>
-    operator === 'auto' || operator === ['orange', 'inwi'][i])
+  const suggestions = starterQuestions[language]
 
   const intro = welcomeCopy[language]
   const placeholder =
@@ -692,14 +690,7 @@ function App() {
         <footer className="composer-bar">
           <div className="composer-bar__inner">
             <div className="source-tools">
-              <div className="operator-pills" role="group" aria-label="Opérateur">
-                {Object.entries(operators).map(([id, label]) => (
-                  <button key={id} type="button" aria-pressed={operator === id}
-                    disabled={loading || busy} onClick={() => setOperator(id)}>
-                    {label}
-                  </button>
-                ))}
-              </div>
+              <div className="operator-status">{operators.auto}</div>
               <input hidden ref={picker} type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"
                 onChange={event => {
                   const file = event.target.files[0]

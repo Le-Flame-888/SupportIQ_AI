@@ -1054,11 +1054,11 @@
   50% { opacity: 0; }
 }
 
-.operator-pills { display: flex; flex-wrap: wrap; gap: 5px; }
-.operator-pills button { border-radius: 999px; color: inherit; }
-.operator-pills button[aria-pressed="true"] {
+.operator-status {
+  padding: 6px 10px;
+  border: 1px solid #f89745;
+  border-radius: 999px;
   color: #ffbd86;
-  border-color: #f89745;
   background: #f897451a;
 }
 .detected, .citation-operator { font-size: 12px; color: #ffbd86; }
