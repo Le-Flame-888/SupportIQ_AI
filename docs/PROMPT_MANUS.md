@@ -207,7 +207,7 @@ Intègre ces quatre fichiers après contrôle visuel. Donne à chacun un titre, 
 | `docs/screenshots/03-abstention.png` | Météo à Casablanca et badge « Hors documentation » |
 | `docs/screenshots/04-metriques.png` | Synthèse produite pour le rapport à partir des deux JSON, distincte de l’interface de discussion |
 
-Complète au besoin avec `docs/supportIQ_intro.png`, `docs/supportIQ_app.png`, `docs/supportIQ_thinking.png` et `docs/supportIQ_answer.png`. Conserve les proportions et la lisibilité. Si un fichier manque ou si un extrait est tronqué, indique la limite et fournis la liste des captures à refaire. Ne reconstitue pas une interface fictive.
+Complète au besoin avec `docs/screenshots/supportIQ_intro.png`, `docs/screenshots/supportIQ_app.png`, `docs/screenshots/supportIQ_thinking.png` et `docs/screenshots/supportIQ_answer.png`. Conserve les proportions et la lisibilité. Si un fichier manque ou si un extrait est tronqué, indique la limite et fournis la liste des captures à refaire. Ne reconstitue pas une interface fictive.
 
 ## 6. Sources et bibliographie
 

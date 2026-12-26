@@ -96,7 +96,6 @@ def retrieve_chunks(
         "top_k": safe_top_k,
     }
 
-<<<<<<< HEAD
     if filtered:
         clauses.append("c.operator = %(operator)s")
         params["operator"] = operator
@@ -111,8 +110,6 @@ def retrieve_chunks(
     params.update(ops=[s[0] for s in sources], keys=[s[1] for s in sources],
                   urls=[s[2] for s in sources])
 
-=======
->>>>>>> origin/main
     if doc_type:
         clauses.append("d.doc_type = %(doc_type)s::text")
         params["doc_type"] = str(doc_type).strip()
@@ -137,12 +134,11 @@ def retrieve_chunks(
     # 12: captured_at
     # 13: doc_metadata
     # 14: similarity, 15: operator
-<<<<<<< HEAD
     # Materialize scoped candidates so HNSW cannot rank other operators first.
     ranking = "ORDER BY c.embedding <=> %(vec)s::vector ASC LIMIT %(top_k)s"
     ranked = ""
-    if len(detected) > 1:
-        # Give each named operator its own top-k with a single query embedding.
+    if not filtered:
+        # Give each eligible operator its own top-k with a single query embedding.
         ranked = """, ranked AS (
             SELECT *, row_number() OVER (
                 PARTITION BY operator ORDER BY embedding <=> %(vec)s::vector
@@ -171,62 +167,15 @@ def retrieve_chunks(
     results: list[dict[str, Any]] = []
     with get_connection() as conn:
         rows = conn.execute(sql, params).fetchall()
-        for row in rows:
-            if detected and row[15] not in detected:
-                continue
-            if not matches_official_source(operator, row[15], row[7], row[9]):
-                continue
-            chunk_id = row[0]
-            document_id = row[1]
-            chunk_index = row[2]
-            content = row[3]
-            row_emb_model = row[4]
-            row_emb_dim = row[5]
-            c_meta = _normalize_metadata(row[6])
-            source_key = row[7]
-            source_title = row[8]
-            source_url = row[9]
-            row_doc_type = row[10]
-            row_doc_version = row[11]
-            captured_raw = row[12]
-            d_meta = _normalize_metadata(row[13])
-            similarity = float(row[14])
-=======
-    # Materialize operator-scoped candidates so HNSW cannot rank other operators first.
-    scopes = [operator] if filtered else (
-        ["orange", "inwi", "iam"] if operator == "all" else [None]
-    )
-    results: list[dict[str, Any]] = []
-    with get_connection() as conn:
-        rows = []
-        for scope in scopes:
-            scope_clauses = list(clauses)
-            scope_params = dict(params)
-            if scope:
-                scope_clauses.append("c.operator = %(operator)s")
-                scope_params["operator"] = scope
-            materialization = "MATERIALIZED" if scope else ""
-            sql = f"""
-                WITH candidates AS {materialization} (
-                    SELECT c.*, d.source_key, d.source_title, d.source_url, d.doc_type,
-                           d.doc_version, d.captured_at, d.metadata AS doc_metadata
-                    FROM chunks c
-                    JOIN documents d ON d.id = c.document_id AND d.operator = c.operator
-                    WHERE {" AND ".join(scope_clauses)}
-                )
-                SELECT
-                    id AS chunk_id, document_id, chunk_index, content, embedding_model,
-                    embedding_dim, metadata, source_key, source_title, source_url, doc_type,
-                    doc_version, captured_at, doc_metadata,
-                    1 - (c.embedding <=> %(vec)s::vector) AS similarity, operator
-                FROM candidates c
-                ORDER BY c.embedding <=> %(vec)s::vector ASC
-                LIMIT %(top_k)s
-            """
-            rows.extend(conn.execute(sql, scope_params).fetchall())
->>>>>>> origin/main
 
-    if operator == "all":
+    rows = [
+        row for row in rows
+        if (not detected or row[15] in detected)
+        and matches_official_source(operator, row[15], row[7], row[9])
+    ]
+    # Balance an unbranded search within one total budget. Comparisons keep
+    # the full per-operator budget so even top_k=1 can cover both sides.
+    if not filtered and not detected:
         ranked_rows = sorted(rows, key=lambda row: float(row[14]), reverse=True)
         best_by_operator = {}
         for row in ranked_rows:

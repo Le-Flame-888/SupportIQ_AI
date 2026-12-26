@@ -1,28 +1,44 @@
 # SupportIQ AI — Customer Support RAG Assistant
 
-Assistant de support pour **Orange Money, inwi money et MT Cash**, en français, en darija (alphabet arabe) et en arabizi. Le backend FastAPI récupère les extraits pertinents dans Neon PostgreSQL avec `pgvector`, puis génère une réponse avec Gemini. Le frontend React, Vite et Tailwind permet de choisir un opérateur, poser une question et consulter les sources.
+Assistant de support pour **Orange Money, inwi money et MT Cash**, en français, en darija (alphabet arabe) et en arabizi. Le backend FastAPI récupère les extraits pertinents dans Neon PostgreSQL avec `pgvector`, puis génère une réponse avec Gemini. Dans l’interface React, Vite et Tailwind, posez directement votre question puis ouvrez **Sources (N)** pour consulter les extraits cités.
 
-## Architecture & choix techniques
+## Mode Auto (Tous)
+
+La pastille **Auto (Tous)** indique le mode actif. Elle ne se clique pas. Les boutons de sélection manuelle Orange Money, Inwi Money et MT Cash ont été retirés. Le client envoie `"operator": "auto"` à `POST /api/v1/ask`. Le badge `Détecté : <Opérateur>` indique le résultat de la détection.
+
+| Question | Recherche dans les sources officielles |
+| --- | --- |
+| « Comment payer mon forfait Flexi ? » | L’alias Flexi désigne Inwi. Le filtre s’applique avant le classement vectoriel, sans repli sur Orange. |
+| « Orange Money et Inwi Money proposent-ils ce service ? » | Chaque opérateur cité est classé séparément. Une comparaison exige des citations pour chacun. |
+| « Comment payer une facture ? » | Sans opérateur identifié, la recherche couvre les sources vérifiées du registre. |
+| « Quels sont les frais de MT Cash ? » | Le garde-fou IAM bloque les brouillons. Sans preuve officielle admissible, l’assistant s’abstient. |
+
+**Compatibilité HTTP 422.** L’ancienne instance de FastAPI rejetait `auto`. Le schéma corrigé accepte `auto` et `all` pour le routage automatique. Si une requête échoue avec un statut 422 sur le champ `operator`, vérifiez le modèle `AskRequest` dans `/docs` puis redémarrez Uvicorn avec la version corrigée.
+
+## Architecture et fonctionnalités
 
 - **Backend** — FastAPI, avec `GET /health` et `POST /api/v1/ask`.
 - **Recherche vectorielle** — Neon PostgreSQL, extension `pgvector` et index HNSW en distance cosinus. Les embeddings utilisent `gemini-embedding-001` sur 768 dimensions.
 - **Génération** — `gemini-3.5-flash-lite` avec la configuration locale ci-dessous. L'évaluation utilise le modèle configuré sans repli. L'API de démonstration conserve le repli de modèles.
-- **Frontend** — React, Vite et Tailwind. Le sélecteur couvre Orange Money, inwi money, MT Cash et tous les opérateurs. Le panneau de citations affiche le titre, l'opérateur, la section et les métadonnées de source disponibles.
-- **Pièces jointes et voix** — Les clients peuvent joindre jusqu'à cinq PDF, images, fichiers TXT/Markdown/CSV ou documents DOCX, y compris par sélection de dossier ou glisser-déposer. Les fichiers sont isolés dans une session temporaire; les questions vocales sont transcrites avant envoi et les réponses peuvent être lues à voix haute.
-- **Abstention** — Le frontend affiche un badge **Abstained** ou **Grounded** selon le champ `abstained` renvoyé par `/api/v1/ask`, et reconnaît aussi les formulations d'insuffisance prévues en secours lorsqu'aucune citation n'est présente.
+- **Traçabilité** — Le badge **Sourcé** permet de consulter l’opérateur, le titre, la section et les métadonnées disponibles. Sans citation valide, l’interface affiche **Hors documentation**.
+- **Pièces jointes** — Sélection de fichiers ou de dossiers et glisser-déposer. Jusqu’à cinq fichiers par session, 5 Mio par fichier, en PDF, image, TXT, Markdown, CSV ou DOCX. Les extraits et le texte reconnu par OCR restent dans une session temporaire de 30 minutes, séparée des tables officielles `documents` et `chunks`.
+- **Voix** — Le microphone transcrit la question avant l’envoi (STT). **Écouter** lance la synthèse vocale de la réponse (TTS).
 
 ## Screenshots
 
-![SupportIQ introduction](docs/supportIQ_intro.png)
-![SupportIQ application](docs/supportIQ_app.png)
-![SupportIQ thinking](docs/supportIQ_thinking.png)
-![SupportIQ answer](docs/supportIQ_answer.png)
+| Accueil en mode Auto (Tous) | Détection Inwi et source officielle |
+| --- | --- |
+| ![Accueil avec les suggestions et la pastille Auto (Tous)](docs/screenshots/auto-mode-home.png) | ![Réponse sur le forfait Flexi avec la FAQ Inwi v2 ouverte](docs/screenshots/inwi-detected-response.png) |
+
+Les [captures historiques](docs/screenshots/) regroupent aussi l’[introduction](docs/screenshots/supportIQ_intro.png), l’[accueil](docs/screenshots/supportIQ_app.png), la [recherche en cours](docs/screenshots/supportIQ_thinking.png) et la [réponse](docs/screenshots/supportIQ_answer.png). Les captures numérotées illustrent le [rapport d’évaluation](docs/EVALUATION_REPORT.md).
 
 ## Référence d'évaluation
 
 La référence verrouillée au commit `75043e8` est de **61/62 réponses fiables (98,39 %)** avec `gemini-3.5-flash-lite` et le prompt `e1918427…`. Le jeu de questions et les règles de score de cette référence sont conservés. Ce résultat porte sur le jeu d'évaluation utilisé pendant la mise au point. [Résultat de référence](eval/results/eval_20261217_121152_202737.json) · [Jeu de questions](eval/test_questions.csv)
 
-### Structure du dépôt
+Ce score historique concerne Orange Money. Il ne mesure pas le routage Auto, Inwi ou IAM.
+
+## Structure du dépôt
 
 ~~~text
 SupportIQ_AI/
@@ -31,12 +47,19 @@ SupportIQ_AI/
 │   ├── sources.csv               # Liste et métadonnées des sources
 │   ├── curated/                  # Résumés paraphrasés et versionnés de sources officielles
 │   └── raw/                      # Textes sources locaux, ignorés par Git
+├── docs/
+│   ├── screenshots/              # Interface actuelle et captures historiques
+│   ├── INWI_SOURCE.md            # Vérification de la FAQ v2
+│   └── EVALUATION_REPORT.md      # Rapport de référence
 ├── eval/
 │   ├── test_questions.csv        # 62 questions
+│   ├── test_questions_inwi.csv   # Jeu complémentaire Inwi
+│   ├── test_questions_iam.csv    # Jeu complémentaire IAM
 │   └── results/                  # Résultats JSON et tableau de bord généré
 ├── backend/
 │   ├── app/                      # API, ingestion, recherche et génération
 │   ├── scripts/                  # Initialisation, tests rapides et évaluation
+│   ├── tests/                    # Tests unitaires
 │   └── requirements.txt
 └── frontend/                     # Application React et configuration Vite
 ~~~
@@ -47,7 +70,7 @@ Prérequis : Python 3.11 ou compatible, Node.js 22.12+ avec npm, une base Neon e
 
 ### 1. Démarrer le backend
 
-Ce projet utilise **FastAPI + Uvicorn** (il n'y a donc pas de fichier `manage.py` ; le point d'entrée ASGI est `app.main:app` dans `backend/app/main.py`).
+Le point d’entrée ASGI est `app.main:app`. Pour une base vide, suivez la section « Initialiser une nouvelle base » après la configuration de `.env` et avant le lancement d’Uvicorn.
 
 Depuis la racine du dépôt, créez un environnement virtuel avec un interpréteur Python installé. Sous PowerShell, les commandes suivantes utilisent directement son exécutable :
 
@@ -98,17 +121,25 @@ python scripts/init_db.py
 python scripts/check_db.py
 ~~~
 
-Les entrées actuelles de `data/sources.csv` pointent vers des résumés paraphrasés dans `data/curated/`; versionnez ces fichiers pour qu'un clone propre puisse prévalider et ingérer le corpus. Réservez `data/raw/` aux captures locales ignorées par Git. Pour ajouter une source, placez son résumé vérifié dans `data/curated/` ou son texte nettoyé local dans `data/raw/`, puis renseignez son chemin et ses métadonnées dans le registre. Vérifiez le registre et le découpage sans appeler les API :
+Le [registre](data/sources.csv) associe chaque opérateur à ses [documents](data/curated/). Validez le découpage hors ligne avant d’écrire dans Neon.
 
 ~~~bash
-python -m app.ingest --validate-only
+python -m app.ingest --operator orange --validate-only
+python -m app.ingest --operator inwi --validate-only
 ~~~
 
-Lancez ensuite l'ingestion, puis un test rapide :
+**Inwi v2.** La [fiche Inwi](data/curated/inwi_money_faq.md) issue de la [FAQ officielle](https://inwi.ma/fr/faq) produit **5 extraits (chunks)** sur les paiements, les recharges et les forfaits. L’ancienne URL de la FAQ est exclue. La [note de vérification](docs/INWI_SOURCE.md) détaille les limites de couverture.
+
+**IAM Draft Guard.** Les documents MT Cash restent en brouillon. Une version `draft-v1` ou le marqueur `[A VERIFIER - SOURCE OFFICIELLE]` bloque l’ingestion réelle. Évitez une ingestion globale tant que ces éléments restent à vérifier.
+
+Sur une base neuve, les commandes suivantes appellent Gemini et écrivent dans Neon. Pour actualiser uniquement Inwi sur une base Orange existante, exécutez seulement la deuxième commande.
 
 ~~~bash
-python -m app.ingest
+python -m app.ingest --operator orange
+python -m app.ingest --operator inwi
 python scripts/test_rag.py
 ~~~
 
-L'ingestion appelle l'API d'embeddings Gemini. Pour un contrôle ciblé de l'évaluation depuis `backend/`, utilisez `python -m scripts.evaluate --limit 5`. Pour évaluer le jeu complémentaire sans modifier la référence verrouillée, utilisez `python -m scripts.evaluate --questions ..\eval\additional_test_questions.csv --top-k 3`. Les résultats JSON et le tableau de bord `eval/results/metrics_comparison.html` sont générés à la fin du run. Les extraits complets restent dans des fichiers locaux `*.evidence.local.json` ignorés par Git.
+### Tests et évaluation
+
+Depuis `backend/`, lancez les tests unitaires avec `python -m unittest discover -s tests`. Pour un contrôle ciblé Orange, utilisez `python -m scripts.evaluate --operator orange --limit 5`. Pour le jeu complémentaire, utilisez `python -m scripts.evaluate --questions ../eval/additional_test_questions.csv --top-k 3`. Les nouvelles exécutions produisent leurs propres résultats dans `eval/results/`. Conservez la référence verrouillée.

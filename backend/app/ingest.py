@@ -24,9 +24,11 @@ class DraftError(ValueError):
     pass
 
 
-def _check_draft(path: Path, text: str) -> None:
+def _check_draft(path: Path, text: str, doc_version: str) -> None:
     if DRAFT_MARKER in text:
         raise DraftError(f"Unresolved {DRAFT_MARKER} in {path}. Live ingestion blocked.")
+    if "draft" in doc_version.lower():
+        raise DraftError(f"Draft version {doc_version} in {path}. Live ingestion blocked.")
 
 
 def _check_inwi_faq(operator, key, url, text):
@@ -161,7 +163,7 @@ def validate_sources_csv(
             content = raw_path.read_text(encoding="utf-8").strip()
             _check_inwi_faq(source_operator, source_key, values["source_url"], content)
             if not allow_drafts:
-                _check_draft(raw_path, content)
+                _check_draft(raw_path, content, values["doc_version"])
             if not content:
                 raise ValueError(f"Raw source file is empty: {raw_path}")
             sections = split_document(content, strategy=chunk_strategy)
@@ -298,7 +300,7 @@ def upsert_document_and_chunks(
 
     raw_text = raw_path.read_text(encoding="utf-8")
     _check_inwi_faq(operator, source_key, source_url, raw_text)
-    _check_draft(raw_path, raw_text)
+    _check_draft(raw_path, raw_text, doc_version)
     sections = split_document(raw_text, strategy=chunk_strategy)
     if not sections:
         raise ValueError(f"Aucun chunk généré pour {raw_path}")
