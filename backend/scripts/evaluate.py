@@ -15,8 +15,16 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
+from app.operators import Operator, validate_operator
 from app.reliability import evaluate_record_reliability
 from scripts.plot_results import generate_dashboard
+
+
+QUESTION_FILES = {
+    "orange": "test_questions.csv",
+    "inwi": "test_questions_inwi.csv",
+    "iam": "test_questions_iam.csv",
+}
 
 
 def _parse_bool(val: str | None) -> bool:
@@ -123,7 +131,8 @@ def _chunk_ref(chunk: dict[str, Any]) -> dict[str, Any]:
 
 
 def _write_json(path: Path, payload: dict[str, Any]) -> None:
-    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
 
 def snapshot_legacy_results(path: Path) -> None:
@@ -137,13 +146,15 @@ def snapshot_legacy_results(path: Path) -> None:
 
     saved_bytes = path.read_bytes()
     saved = json.loads(saved_bytes)
+    if saved.get("operator", "orange") != "orange":
+        raise ValueError("Legacy snapshots are only supported for Orange.")
     if saved.get("evidence_origin"):
         raise ValueError("Legacy snapshot capture requires an original legacy results file.")
     ids = sorted({c["chunk_id"] for r in saved["results"] for c in r["citations"]})
     try:
         with psycopg.connect(database_url, connect_timeout=10) as conn:
             rows = conn.execute(
-                "SELECT id, content, metadata FROM public.chunks WHERE id = ANY(%s)",
+                "SELECT id, content, metadata FROM public.chunks WHERE id = ANY(%s) AND operator = 'orange'",
                 (ids,),
             ).fetchall()
     except psycopg.Error:
@@ -179,6 +190,7 @@ def _finalize_and_save(
     records: list[dict[str, Any]],
     results_dir: Path,
     *,
+    operator: Operator,
     top_k: int,
     configured_llm: str,
     configured_emb: str,
@@ -192,11 +204,13 @@ def _finalize_and_save(
     by_topic = _group_by(records, "topic")
 
     now_utc = datetime.now(timezone.utc)
+    results_dir = results_dir / validate_operator(operator)
     results_dir.mkdir(parents=True, exist_ok=True)
     out_file = results_dir / f"eval_{now_utc.strftime('%Y%m%d_%H%M%S_%f')}.json"
     models_used = dict(Counter(r.get("model_used") or "none" for r in records))
 
     payload = {
+        "operator": operator,
         "timestamp_utc": now_utc.isoformat(),
         **provenance,
         "evidence_origin": evidence["origin"],
@@ -226,9 +240,10 @@ def _finalize_and_save(
 
     serialized = json.dumps(payload, ensure_ascii=False, indent=2).encode("utf-8")
     _write_json(_evidence_path(out_file), {
-        **evidence, "results_sha256": sha256(serialized).hexdigest()
+        **evidence, "operator": operator, "results_sha256": sha256(serialized).hexdigest()
     })
-    out_file.write_bytes(serialized)
+    with out_file.open("xb") as f:
+        f.write(serialized)
 
     print("Evaluation Summary:")
     print(f"  timestamp_utc: {payload['timestamp_utc']}")
@@ -256,13 +271,19 @@ def _finalize_and_save(
     return out_file
 
 
-def rescore_saved_results(results_path: Path, results_dir: Path) -> Path:
+def rescore_saved_results(
+    results_path: Path, results_dir: Path, *, operator: Operator = "orange",
+) -> Path:
     saved_bytes = results_path.read_bytes()
     saved = json.loads(saved_bytes)
+    if saved.get("operator", "orange") != operator:
+        raise ValueError("Saved results do not match the requested operator.")
     snapshot = _evidence_path(results_path)
     if not snapshot.is_file():
         raise SystemExit(f"Missing local evidence snapshot: {snapshot}")
     evidence = json.loads(snapshot.read_text(encoding="utf-8"))
+    if evidence.get("operator", "orange") != operator:
+        raise ValueError("Evidence does not match the requested operator.")
     if evidence["results_sha256"] != sha256(saved_bytes).hexdigest():
         raise ValueError("Evidence snapshot does not match the results file.")
     chunk_map = evidence["chunks"]
@@ -292,6 +313,7 @@ def rescore_saved_results(results_path: Path, results_dir: Path) -> Path:
     return _finalize_and_save(
         records,
         results_dir,
+        operator=operator,
         top_k=int(saved.get("top_k") or 3),
         configured_llm=saved["llm_model"],
         configured_emb=saved["embedding_model"],
@@ -312,12 +334,16 @@ def run_evaluation(
     csv_path: Path,
     results_dir: Path,
     *,
+    operator: Operator = "orange",
     top_k: int = 3,
     limit: int | None = None,
 ) -> Path:
     from app.answer import SYSTEM_PROMPT, generate_answer
     from app.config import settings
 
+    validate_operator(operator)
+    if csv_path.name in QUESTION_FILES.values() and csv_path.name != QUESTION_FILES[operator]:
+        raise ValueError("Question set does not match the requested operator.")
     records: list[dict[str, Any]] = []
     evidence_chunks: dict[str, Any] = {}
 
@@ -342,12 +368,17 @@ def run_evaluation(
             expected_facts = (row.get("expected_facts") or "").strip()
 
             try:
-                out = generate_answer(question=question, top_k=top_k, allow_fallback=False)
+                out = generate_answer(
+                    question=question, top_k=top_k, operator=operator, allow_fallback=False,
+                )
             except RuntimeError as exc:
                 print(f"{q_id}: generation failed ({exc}); saving partial results")
                 break
 
             retrieved_chunks = out.get("retrieved_chunks") or []
+            citations = out.get("citations") or []
+            if any(item.get("operator") != operator for item in [*retrieved_chunks, *citations]):
+                raise ValueError(f"{q_id}: evidence outside operator {operator}")
             for chunk in retrieved_chunks:
                 key = str(chunk["chunk_id"])
                 snapshot_chunk = {
@@ -356,7 +387,6 @@ def run_evaluation(
                 if evidence_chunks.setdefault(key, snapshot_chunk) != snapshot_chunk:
                     raise ValueError(f"Chunk {key} changed during the run.")
             abstained = bool(out.get("abstained"))
-            citations = out.get("citations") or []
             answer_text = out.get("answer") or ""
 
             hit1 = (
@@ -415,6 +445,7 @@ def run_evaluation(
     return _finalize_and_save(
         records,
         results_dir,
+        operator=operator,
         top_k=top_k,
         configured_llm=settings.llm_model,
         configured_emb=settings.embedding_model,
@@ -429,11 +460,12 @@ def run_evaluation(
     )
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> None:
     project_root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(
         description="Evaluate SupportIQ RAG retrieval & reliability."
     )
+    parser.add_argument("--operator", choices=QUESTION_FILES, default="orange")
     parser.add_argument(
         "--from-results",
         type=Path,
@@ -455,7 +487,7 @@ if __name__ == "__main__":
         "--questions",
         type=Path,
         default=None,
-        help="Optional CSV question set; defaults to eval/test_questions.csv.",
+        help="Custom CSV override. Defaults to the selected operator fixture.",
     )
     parser.add_argument(
         "--top-k",
@@ -463,22 +495,29 @@ if __name__ == "__main__":
         default=3,
         help="Number of top chunks to retrieve per question.",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     results_dir = project_root / "eval" / "results"
     if args.from_results and args.snapshot_legacy:
         parser.error("Choose either --from-results or --snapshot-legacy.")
     if args.questions and (args.from_results or args.snapshot_legacy):
         parser.error("--questions applies only to a new evaluation run.")
     if args.snapshot_legacy:
+        if args.operator != "orange":
+            parser.error("--snapshot-legacy only supports Orange.")
         snapshot_legacy_results(args.snapshot_legacy)
     elif args.from_results:
-        rescore_saved_results(args.from_results, results_dir)
+        rescore_saved_results(args.from_results, results_dir, operator=args.operator)
     else:
         if args.limit is not None and args.limit <= 0:
             parser.error("--limit must be positive.")
         run_evaluation(
-            csv_path=args.questions or project_root / "eval" / "test_questions.csv",
+            csv_path=args.questions or project_root / "eval" / QUESTION_FILES[args.operator],
+            operator=args.operator,
             results_dir=results_dir,
             top_k=args.top_k,
             limit=args.limit,
         )
+
+
+if __name__ == "__main__":
+    main()

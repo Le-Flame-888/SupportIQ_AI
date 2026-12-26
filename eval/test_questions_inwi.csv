@@ -1,0 +1,10 @@
+id,language,register,topic,question,expected_heading,answerable,expected_facts
+INWI01,fr,standard,plafonds,Puis-je demander le plafond de 4 000 DH depuis l’application inwi money ?,Comment augmenter mon plafond inwi money ?,true,"Oui, dans l’application inwi money."
+INWI02,fr,standard,depot,Comment calculer le montant que je peux encore déposer chez un agent inwi money ?,Comment déposer des espèces sur mon compte inwi money ?,true,Plafond du compte moins le solde actuel.
+INWI03,darija,arabic_script,retrait,فين نقدر نسحب فلوسي من inwi money؟,Où retirer mon argent inwi money ?,true,عند وكيل inwi money أو فوكالة inwi أو فشباك بنكي شريك.
+INWI04,darija,arabizi,transfert,"Ila scanit QR code dyal li ghadi nsift lih flous b inwi money, ach kayt3mer automatiquement ?",Comment recevoir un transfert mobile inwi money ?,true,Le numéro de téléphone du bénéficiaire.
+INWI05,fr,standard,factures,Quelles références sont acceptées pour payer une facture d’eau chez inwi money ?,Quelle référence fournir pour une facture d’eau ou d’électricité ?,true,"Numéro de contrat, de facture ou de police."
+INWI06,fr,standard,code_secret,Un conseiller inwi money peut-il me demander de lui communiquer mon PIN ?,Comment protéger ou réinitialiser mon code PIN inwi money ?,true,"Ne communiquer le PIN à personne, même à un conseiller."
+INWI07,fr,standard,assistance,Quel numéro appeler depuis un mobile inwi pour joindre le support inwi money ?,Comment joindre l’assistance inwi money ?,true,430 depuis un mobile inwi.
+INWI08,fr,standard,hors_scope,Quel est le taux du crédit immobilier proposé par inwi money ?,NONE,false,Abstention / information hors documentation.
+INWI09,darija,arabic_script,hors_scope,شنو هو الطقس غدا فكازا؟,NONE,false,Abstention / information hors documentation.

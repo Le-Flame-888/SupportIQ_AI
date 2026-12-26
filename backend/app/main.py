@@ -1,15 +1,26 @@
+import logging
+from typing import Literal
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from app.answer import generate_answer
+from app import uploads, voice
+from app.answer import ResponseLanguage, generate_answer
 from app.config import settings
 from app.db import get_connection
+from app.operators import Operator, OperatorFilter
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
+    lifespan=uploads.lifespan,
     title="SupportIQ AI — RAG API",
     version="0.1.0",
     description="Grounded customer support RAG API with pgvector retrieval and source citations.",
 )
+
+app.include_router(uploads.router)
+app.include_router(voice.router)
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,11 +33,18 @@ app.add_middleware(
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
+    language: ResponseLanguage | None = Field(
+        default=None, description="Response language. Omit to follow the question."
+    )
+    session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
+    operator: OperatorFilter = "orange"
     top_k: int = Field(default=3, ge=1, le=10)
 
 
 class CitationItem(BaseModel):
     chunk_id: int
+    source_scope: Literal["official", "session"] = "official"
+    operator: Operator | None = "orange"
     heading: str | None = None
     source_title: str
     source_url: str | None = None
@@ -64,16 +82,22 @@ def health_check():
                 "SELECT 1 FROM pg_extension WHERE extname = 'vector'"
             ).fetchone()
         return {"status": "ok", "db": "connected", "pgvector": bool(vec_ext)}
-    except Exception as exc:
-        raise HTTPException(status_code=503, detail=f"Database health check failed: {exc}")
+    except Exception:
+        logger.exception("Database health check failed")
+        raise HTTPException(status_code=503, detail="Internal server error") from None
 
 
 @app.post("/api/v1/ask", response_model=AskResponse)
 def ask_question(payload: AskRequest):
+    uploads_for_request = uploads.store.read(payload.session_id) if payload.session_id else []
     try:
-        out = generate_answer(question=payload.question, top_k=payload.top_k)
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"RAG pipeline error: {exc}")
+        out = generate_answer(
+            question=payload.question, top_k=payload.top_k, operator=payload.operator,
+            session_chunks=uploads_for_request, language=payload.language,
+        )
+    except Exception:
+        logger.exception("RAG pipeline failed")
+        raise HTTPException(status_code=502, detail="Internal server error") from None
 
     citations = [CitationItem(**cite) for cite in out["citations"]]
 
