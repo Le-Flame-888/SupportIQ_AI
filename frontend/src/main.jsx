@@ -336,21 +336,41 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
   )
 }
 
-const operators = { orange: 'Orange Money', inwi: 'inwi money', iam: 'MT Cash', all: 'Tous les opérateurs' }
+const operators = { orange: 'Orange Money', inwi: 'inwi money', iam: 'MT Cash' }
+
+function detectMessageLanguage(question, preferredLanguage) {
+  if (/[\u0621-\u064a]/.test(question)) return 'ar'
+  if (/\b(?:wach|kifach|ch[7h]al|bghit|dyal\w*|nsit|n9dr|3lach)\b|[a-z][23789][a-z]/i.test(question)) {
+    return 'arabizi'
+  }
+  return preferredLanguage
+}
 
 function App() {
-  const [operator, setOperator] = useState('all')
   const [session, setSession] = useState(null)
   const [uploadError, setUploadError] = useState('')
   const [fileBusy, setBusy] = useState(false)
   const picker = useRef(null)
   const folderPicker = useRef(null)
+  const attachmentPreviewUrls = useRef(new Set())
   const [dragActive, setDragActive] = useState(false)
-  const wallet = operators[operator]
+  function releaseAttachmentPreviews(attachments) {
+    for (const attachment of attachments) {
+      if (!attachment.previewUrl) continue
+      URL.revokeObjectURL(attachment.previewUrl)
+      attachmentPreviewUrls.current.delete(attachment.previewUrl)
+    }
+  }
+
+  useEffect(() => () => {
+    for (const url of attachmentPreviewUrls.current) URL.revokeObjectURL(url)
+    attachmentPreviewUrls.current.clear()
+  }, [])
 
   useEffect(() => {
     if (!session) return
     const timer = setTimeout(() => {
+      releaseAttachmentPreviews(session.attachments)
       setSession(null)
       setUploadError('Session expirée. Ajoutez à nouveau vos documents.')
     }, session.expires_in * 1000)
@@ -377,20 +397,43 @@ function App() {
       const response = await fetch(url, selectedFiles.length
         ? { method: 'POST', body, signal: controller.signal }
         : { method: 'DELETE', headers: { 'X-Session-Id': session.session_id }, signal: controller.signal })
-      if (response.status === 404) setSession(null)
+      if (response.status === 404) {
+        releaseAttachmentPreviews(session?.attachments ?? [])
+        setSession(null)
+      }
       if (!response.ok) {
         const data = await response.json().catch(() => ({}))
         throw new Error(typeof data.detail === 'string' ? data.detail : 'Opération impossible.')
       }
       if (selectedFiles.length) {
-        setSession(await response.json())
+        const uploadedSession = await response.json()
+        const existingAttachments = new Map((session?.attachments ?? []).map(attachment => [
+          attachment.id, attachment,
+        ]))
+        let nextFileIndex = 0
+        const attachments = uploadedSession.attachments.map(attachment => {
+          const existing = existingAttachments.get(attachment.id)
+          if (existing) return existing
+          const file = selectedFiles[nextFileIndex++]
+          if (!file) return attachment
+          const previewUrl = file.type.startsWith('image/')
+            ? URL.createObjectURL(file)
+            : undefined
+          if (previewUrl) attachmentPreviewUrls.current.add(previewUrl)
+          return { ...attachment, size: file.size, previewUrl }
+        })
+        setSession({ ...uploadedSession, attachments })
       } else if (removeId) {
+        releaseAttachmentPreviews(
+          (session?.attachments ?? []).filter(attachment => attachment.id === removeId),
+        )
         setSession(current => {
           if (!current) return current
           const attachments = current.attachments.filter(attachment => attachment.id !== removeId)
           return { ...current, attachments, files: attachments.map(attachment => attachment.name) }
         })
       } else {
+        releaseAttachmentPreviews(session?.attachments ?? [])
         setSession(null)
       }
       return true
@@ -481,6 +524,7 @@ function App() {
   async function sendQuestion(text, addUserMessage = true) {
     const trimmedQuestion = text.trim()
     if (!trimmedQuestion || loading || busy) return
+    const responseLanguage = detectMessageLanguage(trimmedQuestion, language)
 
     voice.stop()
     setError(null)
@@ -500,9 +544,8 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           question: trimmedQuestion,
-          language,
           top_k: 3,
-          operator,
+          operator: 'all',
           session_id: session?.session_id,
         }),
         signal: controller.signal,
@@ -528,7 +571,7 @@ function App() {
       const assistantId = nextId()
       setMessages((current) => [
         ...current,
-        { id: assistantId, role: 'assistant', result, language },
+        { id: assistantId, role: 'assistant', result, language: responseLanguage },
       ])
       setStreamingMessageId(assistantId)
     } catch (requestError) {
@@ -598,55 +641,6 @@ function App() {
             key={prefersReducedMotion ? 'reduced-motion' : 'interactive'}
           />
         </div>
-        <header className="topbar" id="navbar">
-          <div className="topbar__inner">
-            <div className="brand">
-              <div className="min-w-0">
-                <p className="brand__title">SupportIQ</p>
-                <p className="brand__sub">{wallet}</p>
-              </div>
-            </div>
-            <div className="topbar__right">
-              <label className="sr-only" htmlFor="operator">Opérateur</label>
-              <select id="operator" className="operator-selector" value={operator} disabled={loading || busy}
-                onChange={event => setOperator(event.target.value)}>
-                {Object.entries(operators).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-              </select>
-              <div aria-label="Choisir la langue" className="lang-selector" role="group">
-                {[
-                  { id: 'fr', label: 'FR' },
-                  { id: 'ar', label: 'العربية' },
-                  { id: 'arabizi', label: 'Arabizi' },
-                ].map((option) => (
-                  <button
-                    aria-pressed={language === option.id}
-                    disabled={voice.micActive}
-                    className={`lang-selector__option${language === option.id ? ' is-active' : ''}`}
-                    dir={option.id === 'ar' ? 'rtl' : 'ltr'}
-                    lang={option.id === 'ar' ? 'ar' : undefined}
-                    key={option.id}
-                    onClick={() => setLanguage(option.id)}
-                    type="button"
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-              {messages.length > 0 && (
-                <button
-                  className="reset-btn"
-                  disabled={loading || busy}
-                  onClick={startNewChat}
-                  type="button"
-                >
-                  <Icon className="size-3.5" name="plus" />
-                  <span>Nouvelle discussion</span>
-                </button>
-              )}
-            </div>
-          </div>
-        </header>
-
         <main className="workspace" id="main-content">
           {messages.length === 0 ? (
             <section
@@ -755,21 +749,40 @@ function App() {
             void updateFiles(event.dataTransfer.files)
           }}>
           <div className="composer-bar__inner">
-            {session && (
-              <div className="source-tools source-tools--attachments" role="status">
-                <strong>Source utilisateur — session</strong>
-                <div className="attachment-list">
-                  {session.attachments.map(attachment => (
-                    <span className="attachment-chip" key={attachment.id}>
-                      {attachment.name}
-                      <button type="button" aria-label={`Retirer ${attachment.name}`}
-                        disabled={loading || busy} onClick={() => updateFiles(null, attachment.id)}>×</button>
-                    </span>
-                  ))}
-                </div>
-                <button type="button" disabled={loading || busy} onClick={() => updateFiles(null)}>Tout retirer</button>
+            <div className="composer-controls">
+              <div aria-label="Choisir la langue de l’interface et du microphone" className="lang-selector" role="group">
+                {[
+                  { id: 'fr', label: 'FR' },
+                  { id: 'ar', label: 'Darija' },
+                  { id: 'arabizi', label: 'Arabizi' },
+                ].map((option) => (
+                  <button
+                    aria-pressed={language === option.id}
+                    disabled={voice.micActive}
+                    className={`lang-selector__option${language === option.id ? ' is-active' : ''}`}
+                    dir={option.id === 'ar' ? 'rtl' : 'ltr'}
+                    lang={option.id === 'ar' ? 'ar' : undefined}
+                    key={option.id}
+                    onClick={() => setLanguage(option.id)}
+                    type="button"
+                  >
+                    {option.label}
+                  </button>
+                ))}
               </div>
-            )}
+              <span className="composer-controls__hint">Réponse dans la langue de votre question</span>
+              {messages.length > 0 && (
+                <button
+                  className="reset-btn"
+                  disabled={loading || busy}
+                  onClick={startNewChat}
+                  type="button"
+                >
+                  <Icon className="size-3.5" name="plus" />
+                  <span>Nouvelle discussion</span>
+                </button>
+              )}
+            </div>
             {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
             {mic.error && <p className="upload-error" role="alert">{mic.error}</p>}
             {voice.micActive && (
@@ -795,6 +808,7 @@ function App() {
                   if (files.length) void updateFiles(files)
                 }} />
               <PromptInputBox
+                attachments={session?.attachments ?? []}
                 value={question}
                 onChange={handleQuestionChange}
                 onKeyDown={event => {
@@ -805,10 +819,12 @@ function App() {
                 }}
                 onAttachFiles={() => picker.current?.click()}
                 onAttachFolder={() => folderPicker.current?.click()}
+                onRemoveAttachment={attachmentId => void updateFiles(null, attachmentId)}
+                onRemoveAllAttachments={() => void updateFiles(null)}
                 onVoiceToggle={() => voice.dictate(language)}
                 textareaRef={textareaRef}
                 placeholder={placeholder}
-                label={`Votre question sur ${wallet}`}
+                label="Votre question au SupportIQ"
                 language={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
                 direction={language === 'ar' ? 'rtl' : 'auto'}
                 maxLength={maxQuestionLength}

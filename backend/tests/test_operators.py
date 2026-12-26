@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from app.ingest import validate_sources_csv
 from app.main import app
+from app.operators import resolve_operator
 from app.retrieve import retrieve_chunks
 
 
@@ -42,6 +43,19 @@ class OperatorTests(unittest.TestCase):
             self.registry("all")
         with self.assertRaisesRegex(ValueError, "Duplicate source_key"):
             self.registry("inwi", "inwi")
+
+    def test_question_operator_detection(self):
+        for question, expected in [
+            ("Comment utiliser Orange Money ?", "orange"),
+            ("Kifach nsift flous b inwi money?", "inwi"),
+            ("How do I use MT Cash?", "iam"),
+            ("خدمات اتصالات المغرب", "iam"),
+            ("Comparer Orange Money et inwi", "all"),
+            ("Comment retirer de l'argent ?", "all"),
+        ]:
+            with self.subTest(question=question):
+                self.assertEqual(resolve_operator(question), expected)
+        self.assertEqual(resolve_operator("Orange Money?", "inwi"), "inwi")
 
     @patch("app.retrieve.embed_query", return_value=[1.0])
     @patch("app.retrieve.get_connection")
@@ -108,7 +122,22 @@ class OperatorTests(unittest.TestCase):
             response = client.post("/api/v1/ask", json={"question": "test", **payload})
             self.assertEqual(response.status_code, 200)
             self.assertTrue(response.json()["abstained"])
-            self.assertEqual(retrieve.call_args.kwargs["operator"], payload.get("operator", "orange"))
+            expected = payload.get("operator", "all")
+            self.assertEqual(retrieve.call_args.kwargs["operator"], expected)
+
+    @patch("app.answer.retrieve_chunks", return_value=[])
+    def test_api_detects_operator_from_question(self, retrieve):
+        client = TestClient(app)
+        for question, expected in [
+            ("Orange Money withdrawal", "orange"),
+            ("inwi money fees", "inwi"),
+            ("MT Cash fees", "iam"),
+            ("Compare Orange Money and MT Cash", "all"),
+        ]:
+            with self.subTest(question=question):
+                response = client.post("/api/v1/ask", json={"question": question})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(retrieve.call_args.kwargs["operator"], expected)
 
     @patch("app.answer._get_client")
     @patch("app.answer._generate_with_fallback")
