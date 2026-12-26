@@ -194,3 +194,15 @@ class AutoRoutingTests(unittest.TestCase):
         out = self.ask("Comment payer ?", [self.orange, self.inwi, self.iam])
         self.assertEqual(out["detected_operators"], [])
         self.assertEqual([c["operator"] for c in out["citations"]], ["orange", "inwi"])
+
+    def test_frontend_auto_payload_accepts_both_aliases(self):
+        for mode in ("auto", "all"):
+            with self.subTest(mode=mode):
+                out = self.ask("Comment payer mon forfait Flexi ?", [self.orange],
+                               language="fr", top_k=3, operator=mode)
+                self.assertEqual(out["operator_mode"], "auto")
+                self.assertEqual(out["detected_operator"], "inwi")
+                self.assertEqual(self.execute.call_args.args[1]["operator"], "inwi")
+                self.assertTrue(out["abstained"])
+                self.assertEqual(out["citations"], [])
+        self.generate.assert_not_called()
