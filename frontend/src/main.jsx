@@ -7,6 +7,7 @@ import { EyeTracker } from './components/EyeTracker'
 import CursorRingField from './components/ui/cursor-ring-field'
 import GreetingPreloader from './components/ui/components-preloaders-greetings'
 import { ShiningText } from './components/ui/shining-text'
+import { PromptInputBox } from './components/ai-prompt-box'
 
 const ReactMarkdown = lazy(() => import('react-markdown'))
 const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
@@ -37,21 +38,21 @@ const starterQuestions = {
 }
 const welcomeCopy = {
   fr: {
-    title: 'Assistance Orange Money',
+    title: 'Assistance mobile money au Maroc',
     description:
-      'Posez votre question en français, darija ou arabizi. Joignez un document pour le comparer aux sources officielles.',
+      'Posez votre question en français, darija ou arabizi sur Orange Money, inwi money ou MT Cash. Joignez des documents pour obtenir une réponse sourcée.',
     starters: 'Questions fréquentes',
   },
   ar: {
-    title: 'مساعدة Orange Money',
+    title: 'مساعدة خدمات الأداء عبر الهاتف',
     description:
-      'سول على خدمات Orange Money بالدارجة أو العربية، والجواب غادي يعتمد على المعلومات المتوفرة.',
+      'سول على Orange Money أو inwi money أو MT Cash، والجواب غادي يعتمد على المعلومات المتوفرة.',
     starters: 'أسئلة شائعة',
   },
   arabizi: {
-    title: 'Msa3da Orange Money',
+    title: 'Msa3da mobile money f lmaghrib',
     description:
-      'Sowel b français, darija wla arabizi. L-ajwiba mabniya 3la l-ma3loumat l-motawifra.',
+      'Sowel 3la Orange Money, inwi money wla MT Cash. L-ajwiba mabniya 3la l-ma3loumat l-motawifra.',
     starters: 'As2ila kayt3awdou',
   },
 }
@@ -82,6 +83,22 @@ function Icon({ name, className = 'size-4' }) {
       <svg {...props}>
         <path d="M12 5v14" />
         <path d="M5 12h14" />
+      </svg>
+    )
+  }
+
+  if (name === 'paperclip') {
+    return (
+      <svg {...props}>
+        <path d="m21.4 11.1-8.9 8.9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+      </svg>
+    )
+  }
+
+  if (name === 'folder') {
+    return (
+      <svg {...props}>
+        <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
       </svg>
     )
   }
@@ -239,6 +256,7 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
   const playback = voice.state.id === id ? voice.state : {}
   const abstained = Boolean(result.abstained)
   const [streamedAnswer, setStreamedAnswer] = useState('')
+  const citedOperators = [...new Set(result.citations.map((citation) => citation.operator).filter(Boolean))]
 
   useEffect(() => {
     if (!isStreaming) return
@@ -286,6 +304,13 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
           {abstained ? 'Hors documentation' : 'Sourcé'}
         </span>
       </div>
+      {citedOperators.length > 0 && (
+        <div className="operator-badges" aria-label="Opérateurs des sources">
+          {citedOperators.map((operator) => (
+            <span className="operator-badge" key={operator}>{operators[operator]}</span>
+          ))}
+        </div>
+      )}
       <AnswerText
         isStreaming={isStreaming}
         language={language}
@@ -311,44 +336,120 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
   )
 }
 
+<<<<<<< HEAD
 const operators = { auto: 'Auto (Tous)', orange: 'Orange Money', inwi: 'Inwi Money', iam: 'MT Cash' }
+=======
+const operators = { orange: 'Orange Money', inwi: 'inwi money', iam: 'MT Cash' }
+
+function detectMessageLanguage(question, preferredLanguage) {
+  if (/[\u0621-\u064a]/.test(question)) return 'ar'
+  if (/\b(?:wach|kifach|ch[7h]al|bghit|dyal\w*|nsit|n9dr|3lach)\b|[a-z][23789][a-z]/i.test(question)) {
+    return 'arabizi'
+  }
+  return preferredLanguage
+}
+>>>>>>> origin/main
 
 function App() {
   const [session, setSession] = useState(null)
   const [uploadError, setUploadError] = useState('')
   const [fileBusy, setBusy] = useState(false)
   const picker = useRef(null)
+<<<<<<< HEAD
   const wallet = 'Mobile Money'
+=======
+  const folderPicker = useRef(null)
+  const attachmentPreviewUrls = useRef(new Set())
+  const [dragActive, setDragActive] = useState(false)
+  function releaseAttachmentPreviews(attachments) {
+    for (const attachment of attachments) {
+      if (!attachment.previewUrl) continue
+      URL.revokeObjectURL(attachment.previewUrl)
+      attachmentPreviewUrls.current.delete(attachment.previewUrl)
+    }
+  }
+
+  useEffect(() => () => {
+    for (const url of attachmentPreviewUrls.current) URL.revokeObjectURL(url)
+    attachmentPreviewUrls.current.clear()
+  }, [])
+
+>>>>>>> origin/main
   useEffect(() => {
     if (!session) return
     const timer = setTimeout(() => {
+      releaseAttachmentPreviews(session.attachments)
       setSession(null)
       setUploadError('Session expirée. Ajoutez à nouveau vos documents.')
     }, session.expires_in * 1000)
     return () => clearTimeout(timer)
   }, [session])
 
-  async function updateFiles(file) {
+  async function updateFiles(files, removeId = null) {
+    const selectedFiles = files ? Array.from(files) : []
+    if (selectedFiles.length + (session?.files.length || 0) > 5) {
+      setUploadError('Maximum 5 fichiers par session.')
+      return false
+    }
     setBusy(true)
     setUploadError('')
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 120_000)
     try {
       const body = new FormData()
-      if (file) body.append('file', file)
+      selectedFiles.forEach(file => body.append('file', file, file.name))
       if (session) body.append('session_id', session.session_id)
-      const response = await fetch(`${apiBase}/api/v1/uploads`, file
-        ? { method: 'POST', body }
-        : { method: 'DELETE', headers: { 'X-Session-Id': session.session_id } })
-      if (response.status === 404) setSession(null)
+      const url = removeId
+        ? `${apiBase}/api/v1/uploads?file_id=${encodeURIComponent(removeId)}`
+        : `${apiBase}/api/v1/uploads`
+      const response = await fetch(url, selectedFiles.length
+        ? { method: 'POST', body, signal: controller.signal }
+        : { method: 'DELETE', headers: { 'X-Session-Id': session.session_id }, signal: controller.signal })
+      if (response.status === 404) {
+        releaseAttachmentPreviews(session?.attachments ?? [])
+        setSession(null)
+      }
       if (!response.ok) {
         const data = await response.json().catch(() => ({}))
         throw new Error(typeof data.detail === 'string' ? data.detail : 'Opération impossible.')
       }
-      setSession(file ? await response.json() : null)
+      if (selectedFiles.length) {
+        const uploadedSession = await response.json()
+        const existingAttachments = new Map((session?.attachments ?? []).map(attachment => [
+          attachment.id, attachment,
+        ]))
+        let nextFileIndex = 0
+        const attachments = uploadedSession.attachments.map(attachment => {
+          const existing = existingAttachments.get(attachment.id)
+          if (existing) return existing
+          const file = selectedFiles[nextFileIndex++]
+          if (!file) return attachment
+          const previewUrl = file.type.startsWith('image/')
+            ? URL.createObjectURL(file)
+            : undefined
+          if (previewUrl) attachmentPreviewUrls.current.add(previewUrl)
+          return { ...attachment, size: file.size, previewUrl }
+        })
+        setSession({ ...uploadedSession, attachments })
+      } else if (removeId) {
+        releaseAttachmentPreviews(
+          (session?.attachments ?? []).filter(attachment => attachment.id === removeId),
+        )
+        setSession(current => {
+          if (!current) return current
+          const attachments = current.attachments.filter(attachment => attachment.id !== removeId)
+          return { ...current, attachments, files: attachments.map(attachment => attachment.name) }
+        })
+      } else {
+        releaseAttachmentPreviews(session?.attachments ?? [])
+        setSession(null)
+      }
       return true
     } catch (err) {
-      setUploadError(err.message)
+      setUploadError(err.name === 'AbortError' ? 'Délai de téléversement dépassé. Réessayez.' : err.message)
       return false
     } finally {
+      clearTimeout(timeout)
       setBusy(false)
     }
   }
@@ -362,14 +463,9 @@ function App() {
   const voice = useVoice(apiBase, text => {
     const draft = [question.trim(), text].filter(Boolean).join(' ')
     if (draft.length > maxQuestionLength) throw new Error('Question trop longue. Raccourcissez votre dictée.')
-    setQuestion(draft)
-    requestAnimationFrame(() => {
-      const input = textareaRef.current
-      if (!input) return
-      input.focus()
-      input.style.height = 'auto'
-      input.style.height = `${Math.min(input.scrollHeight, 160)}px`
-    })
+    setQuestion('')
+    if (textareaRef.current) textareaRef.current.style.height = 'auto'
+    void sendQuestion(draft)
   })
   const busy = fileBusy || voice.micActive
   const mic = voice.state.id === 'mic' ? voice.state : {}
@@ -436,6 +532,7 @@ function App() {
   async function sendQuestion(text, addUserMessage = true) {
     const trimmedQuestion = text.trim()
     if (!trimmedQuestion || loading || busy) return
+    const responseLanguage = detectMessageLanguage(trimmedQuestion, language)
 
     voice.stop()
     setError(null)
@@ -455,9 +552,12 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           question: trimmedQuestion,
-          language,
           top_k: 3,
+<<<<<<< HEAD
           operator: 'auto',
+=======
+          operator: 'all',
+>>>>>>> origin/main
           session_id: session?.session_id,
         }),
         signal: controller.signal,
@@ -483,7 +583,7 @@ function App() {
       const assistantId = nextId()
       setMessages((current) => [
         ...current,
-        { id: assistantId, role: 'assistant', result, language },
+        { id: assistantId, role: 'assistant', result, language: responseLanguage },
       ])
       setStreamingMessageId(assistantId)
     } catch (requestError) {
@@ -555,50 +655,6 @@ function App() {
             key={prefersReducedMotion ? 'reduced-motion' : 'interactive'}
           />
         </div>
-        <header className="topbar" id="navbar">
-          <div className="topbar__inner">
-            <div className="brand">
-              <div className="min-w-0">
-                <p className="brand__title">SupportIQ</p>
-                <p className="brand__sub">{wallet}</p>
-              </div>
-            </div>
-            <div className="topbar__right">
-              <div aria-label="Choisir la langue" className="lang-selector" role="group">
-                {[
-                  { id: 'fr', label: 'FR' },
-                  { id: 'ar', label: 'العربية' },
-                  { id: 'arabizi', label: 'Arabizi' },
-                ].map((option) => (
-                  <button
-                    aria-pressed={language === option.id}
-                    disabled={voice.micActive}
-                    className={`lang-selector__option${language === option.id ? ' is-active' : ''}`}
-                    dir={option.id === 'ar' ? 'rtl' : 'ltr'}
-                    lang={option.id === 'ar' ? 'ar' : undefined}
-                    key={option.id}
-                    onClick={() => setLanguage(option.id)}
-                    type="button"
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-              {messages.length > 0 && (
-                <button
-                  className="reset-btn"
-                  disabled={loading || busy}
-                  onClick={startNewChat}
-                  type="button"
-                >
-                  <Icon className="size-3.5" name="plus" />
-                  <span>Nouvelle discussion</span>
-                </button>
-              )}
-            </div>
-          </div>
-        </header>
-
         <main className="workspace" id="main-content">
           {messages.length === 0 ? (
             <section
@@ -611,8 +667,8 @@ function App() {
                   <EyeTracker size={56} shape="Hexagon" eyeScale={1.2} within=".workspace" />
                 </div>
                 <div className="min-w-0">
-                  <h1 className="intro__title">{intro.title.replace('Orange Money', wallet)}</h1>
-                  <p className="intro__lead">{intro.description.replace('Orange Money', wallet)}</p>
+                  <h1 className="intro__title">{intro.title}</h1>
+                  <p className="intro__lead">{intro.description}</p>
                 </div>
               </div>
               {suggestions.length > 0 && <div className="starter-prompts">
@@ -687,8 +743,27 @@ function App() {
           )}
         </main>
 
-        <footer className="composer-bar">
+        <footer className={`composer-bar${dragActive ? ' composer-bar--dragging' : ''}`}
+          onDragEnter={event => {
+            if (event.dataTransfer.types.includes('Files')) {
+              event.preventDefault()
+              setDragActive(true)
+            }
+          }}
+          onDragOver={event => {
+            if (event.dataTransfer.types.includes('Files')) event.preventDefault()
+          }}
+          onDragLeave={event => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setDragActive(false)
+          }}
+          onDrop={event => {
+            if (!event.dataTransfer.files.length) return
+            event.preventDefault()
+            setDragActive(false)
+            void updateFiles(event.dataTransfer.files)
+          }}>
           <div className="composer-bar__inner">
+<<<<<<< HEAD
             <div className="source-tools">
               <div className="operator-status">{operators.auto}</div>
               <input hidden ref={picker} type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"
@@ -708,68 +783,99 @@ function App() {
                 <strong>Source utilisateur — session</strong>
                 <span>{session.files.join(' · ')}</span>
                 <button type="button" disabled={loading || busy} onClick={() => updateFiles(null)}>Tout retirer</button>
+=======
+            <div className="composer-controls">
+              <div aria-label="Choisir la langue de l’interface et du microphone" className="lang-selector" role="group">
+                {[
+                  { id: 'fr', label: 'FR' },
+                  { id: 'ar', label: 'Darija' },
+                  { id: 'arabizi', label: 'Arabizi' },
+                ].map((option) => (
+                  <button
+                    aria-pressed={language === option.id}
+                    disabled={voice.micActive}
+                    className={`lang-selector__option${language === option.id ? ' is-active' : ''}`}
+                    dir={option.id === 'ar' ? 'rtl' : 'ltr'}
+                    lang={option.id === 'ar' ? 'ar' : undefined}
+                    key={option.id}
+                    onClick={() => setLanguage(option.id)}
+                    type="button"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+>>>>>>> origin/main
               </div>
-            )}
+              <span className="composer-controls__hint">Réponse dans la langue de votre question</span>
+              {messages.length > 0 && (
+                <button
+                  className="reset-btn"
+                  disabled={loading || busy}
+                  onClick={startNewChat}
+                  type="button"
+                >
+                  <Icon className="size-3.5" name="plus" />
+                  <span>Nouvelle discussion</span>
+                </button>
+              )}
+            </div>
             {uploadError && <p className="upload-error" role="alert">{uploadError}</p>}
             {mic.error && <p className="upload-error" role="alert">{mic.error}</p>}
             {voice.micActive && (
               <div className="voice-status" role="status">
-                {mic.phase === 'recording' ? 'Enregistrement · 60 s max. Arrêtez pour relire avant envoi.'
+                {mic.phase === 'recording' ? 'Enregistrement · 60 s max. Arrêtez pour envoyer.'
                   : mic.phase === 'permission' ? 'Autorisez le microphone…' : 'Transcription en cours…'}
                 <button type="button" onClick={voice.stop}>Annuler</button>
               </div>
             )}
-            <form className="composer-box" onSubmit={submitQuestion}>
-              <label className="sr-only" htmlFor="question">
-                Votre question sur {wallet}
-              </label>
-              <textarea
-                dir={language === 'ar' ? 'rtl' : 'auto'}
-                id="question"
-                readOnly={voice.micActive}
-                lang={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
-                maxLength={maxQuestionLength}
+            <form onSubmit={submitQuestion}>
+              <input hidden ref={picker} type="file"
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,.docx" multiple
+                onChange={event => {
+                  const files = Array.from(event.target.files)
+                  event.target.value = ''
+                  if (files.length) void updateFiles(files)
+                }} />
+              <input hidden ref={folderPicker} type="file"
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.md,.csv,.docx" multiple webkitdirectory=""
+                onChange={event => {
+                  const files = Array.from(event.target.files)
+                  event.target.value = ''
+                  if (files.length) void updateFiles(files)
+                }} />
+              <PromptInputBox
+                attachments={session?.attachments ?? []}
+                value={question}
                 onChange={handleQuestionChange}
-                onKeyDown={(event) => {
+                onKeyDown={event => {
                   if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                     event.preventDefault()
                     event.currentTarget.form?.requestSubmit()
                   }
                 }}
+                onAttachFiles={() => picker.current?.click()}
+                onAttachFolder={() => folderPicker.current?.click()}
+                onRemoveAttachment={attachmentId => void updateFiles(null, attachmentId)}
+                onRemoveAllAttachments={() => void updateFiles(null)}
+                onVoiceToggle={() => voice.dictate(language)}
+                textareaRef={textareaRef}
                 placeholder={placeholder}
-                ref={textareaRef}
-                rows={1}
-                value={question}
+                label="Votre question au SupportIQ"
+                language={language === 'ar' ? 'ar' : language === 'arabizi' ? 'ary' : 'fr'}
+                direction={language === 'ar' ? 'rtl' : 'auto'}
+                maxLength={maxQuestionLength}
+                canSend={canSend}
+                loading={loading}
+                busy={loading || busy || (session?.files.length || 0) >= 5}
+                uploading={fileBusy}
+                voiceActive={voice.micActive}
+                recording={mic.phase === 'recording'}
               />
-              <div className="composer-box__footer">
-                <div className="composer-box__actions">
-                  <span className="composer-box__counter">
-                    {question.length}/{maxQuestionLength}
-                  </span>
-                  <button type="button" className="voice-btn mic-btn"
-                    aria-label={mic.phase === 'recording' ? 'Arrêter la dictée' : 'Dicter une question'}
-                    aria-pressed={mic.phase === 'recording'}
-                    title="Dicter avec Gemini · 60 secondes maximum"
-                    disabled={loading || fileBusy || (voice.micActive && mic.phase !== 'recording')}
-                    onClick={() => voice.dictate(language)}>
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-                      {mic.phase === 'recording'
-                        ? <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
-                        : <><rect x="9" y="2" width="6" height="13" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6" /></>}
-                    </svg>
-                  </button>
-                  <button
-                    aria-label="Envoyer la question"
-                    className="send-btn"
-                    disabled={!canSend}
-                    type="submit"
-                  >
-                    <Icon className="size-3.5" name="send" />
-                  </button>
-                </div>
-              </div>
             </form>
+            <p className="composer-hint">
+              PDF, images, TXT, Markdown, CSV ou DOCX · 5 fichiers · 5 Mo chacun
+              {dragActive && <span> · Déposez pour joindre</span>}
+            </p>
           </div>
         </footer>
       </div>

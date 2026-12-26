@@ -8,7 +8,11 @@ from app import uploads, voice
 from app.answer import ResponseLanguage, generate_answer
 from app.config import settings
 from app.db import get_connection
+<<<<<<< HEAD
 from app.operators import AUTO_MODES, Operator, OperatorFilter, detect_operators
+=======
+from app.operators import Operator, OperatorFilter, resolve_operator
+>>>>>>> origin/main
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +41,14 @@ class AskRequest(BaseModel):
         default=None, description="Response language. Omit to follow the question."
     )
     session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
+<<<<<<< HEAD
     operator: OperatorFilter = "auto"
+=======
+    operator: OperatorFilter = Field(
+        default="all",
+        description="When all, infer a single named operator from the question; use all for comparisons or unspecified operators.",
+    )
+>>>>>>> origin/main
     top_k: int = Field(default=3, ge=1, le=10)
 
 
@@ -95,7 +106,8 @@ def ask_question(payload: AskRequest):
     uploads_for_request = uploads.store.read(payload.session_id) if payload.session_id else []
     try:
         out = generate_answer(
-            question=payload.question, top_k=payload.top_k, operator=payload.operator,
+            question=payload.question, top_k=payload.top_k,
+            operator=resolve_operator(payload.question, payload.operator),
             session_chunks=uploads_for_request, language=payload.language,
         )
     except Exception:

@@ -1,8 +1,14 @@
 # FAQ inwi - Paiements et recharges
 
+<<<<<<< HEAD
 Source: https://inwi.ma/fr/faq
 Date de capture: 2026-12-26
 Version: v2
+=======
+Source: https://inwimoney.ma/fr/faq
+Date de capture: 2026-12-24
+Version: v1
+>>>>>>> origin/main
 
 ## Comment payer mes factures ?
 

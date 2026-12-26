@@ -1,13 +1,14 @@
 # SupportIQ AI — Customer Support RAG Assistant
 
-Assistant de support pour l'aide **Orange Money**, en français, en darija (alphabet arabe) et en arabizi. Le backend FastAPI récupère les extraits pertinents dans Neon PostgreSQL avec `pgvector`, puis génère une réponse avec Gemini. Le frontend React, Vite et Tailwind permet de poser une question et de consulter les sources.
+Assistant de support pour **Orange Money, inwi money et MT Cash**, en français, en darija (alphabet arabe) et en arabizi. Le backend FastAPI récupère les extraits pertinents dans Neon PostgreSQL avec `pgvector`, puis génère une réponse avec Gemini. Le frontend React, Vite et Tailwind permet de choisir un opérateur, poser une question et consulter les sources.
 
 ## Architecture & choix techniques
 
 - **Backend** — FastAPI, avec `GET /health` et `POST /api/v1/ask`.
 - **Recherche vectorielle** — Neon PostgreSQL, extension `pgvector` et index HNSW en distance cosinus. Les embeddings utilisent `gemini-embedding-001` sur 768 dimensions.
 - **Génération** — `gemini-3.5-flash-lite` avec la configuration locale ci-dessous. L'évaluation utilise le modèle configuré sans repli. L'API de démonstration conserve le repli de modèles.
-- **Frontend** — React, Vite et Tailwind. Le panneau de citations affiche le titre, la section, l'identifiant validé de l'extrait et les métadonnées de source disponibles. Les étapes séparées par `•` s'affichent sous forme de liste.
+- **Frontend** — React, Vite et Tailwind. Le sélecteur couvre Orange Money, inwi money, MT Cash et tous les opérateurs. Le panneau de citations affiche le titre, l'opérateur, la section et les métadonnées de source disponibles.
+- **Pièces jointes et voix** — Les clients peuvent joindre jusqu'à cinq PDF, images, fichiers TXT/Markdown/CSV ou documents DOCX, y compris par sélection de dossier ou glisser-déposer. Les fichiers sont isolés dans une session temporaire; les questions vocales sont transcrites avant envoi et les réponses peuvent être lues à voix haute.
 - **Abstention** — Le frontend affiche un badge **Abstained** ou **Grounded** selon le champ `abstained` renvoyé par `/api/v1/ask`, et reconnaît aussi les formulations d'insuffisance prévues en secours lorsqu'aucune citation n'est présente.
 
 ## Screenshots
@@ -97,7 +98,7 @@ python scripts/init_db.py
 python scripts/check_db.py
 ~~~
 
-Les sept entrées actuelles de `data/sources.csv` pointent vers des résumés paraphrasés dans `data/curated/`; versionnez ces fichiers pour qu'un clone propre puisse prévalider et ingérer le corpus. Réservez `data/raw/` aux captures locales ignorées par Git. Pour ajouter une source, placez son résumé vérifié dans `data/curated/` ou son texte nettoyé local dans `data/raw/`, puis renseignez son chemin et ses métadonnées dans le registre. Vérifiez le registre et le découpage sans appeler les API :
+Les entrées actuelles de `data/sources.csv` pointent vers des résumés paraphrasés dans `data/curated/`; versionnez ces fichiers pour qu'un clone propre puisse prévalider et ingérer le corpus. Réservez `data/raw/` aux captures locales ignorées par Git. Pour ajouter une source, placez son résumé vérifié dans `data/curated/` ou son texte nettoyé local dans `data/raw/`, puis renseignez son chemin et ses métadonnées dans le registre. Vérifiez le registre et le découpage sans appeler les API :
 
 ~~~bash
 python -m app.ingest --validate-only

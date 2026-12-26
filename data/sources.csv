@@ -6,8 +6,16 @@ orange_money_deposit,Alimenter un compte Orange Money,https://www.orange.ma/oran
 orange_money_withdrawal,Retirer de l'argent avec Orange Money,https://www.orange.ma/orangemoney/Nos-services/Retirer-de-l-argent,curated/orange_money_withdrawal.md,operations,v1,2026-12-19,headings,orange
 orange_money_domestic_transfers,Envoyer de l'argent au Maroc avec Orange Money,https://www.orange.ma/orangemoney/Nos-services/Envoyer-de-l-argent-partout-au-Maroc,curated/orange_money_domestic_transfers.md,operations,v1,2026-12-19,headings,orange
 orange_money_bill_payments,Payer une facture avec Orange Money,https://www.orange.ma/orangemoney/Nos-services/Payer-une-facture,curated/orange_money_bill_payments.md,operations,v1,2026-12-19,headings,orange
+<<<<<<< HEAD
 inwi_money_faq,FAQ inwi - Paiements et recharges,https://inwi.ma/fr/faq,curated/inwi_money_faq.md,help_page,v2,2026-12-26,headings,inwi
 iam_mt_cash_cgu_ouverture,Convention de compte MT Cash - Ouverture,https://www.mtcash.ma/cgu/2/,curated/iam_mt_cash_cgu_ouverture.md,terms,draft-v1,2026-12-24,articles,iam
 iam_mt_cash_cgu_operations,Convention de compte MT Cash - Opérations et sécurité,https://www.mtcash.ma/cgu/3/,curated/iam_mt_cash_cgu_operations.md,terms,draft-v1,2026-12-24,articles,iam
 iam_mt_cash_operations,"Dépôt, retrait et paiement de factures avec MT Cash",https://www.mtcash.ma/services-mtcash/,curated/iam_mt_cash_operations.md,operations,draft-v1,2026-12-24,headings,iam
 iam_mt_cash_faq,Assistance aux clients MT Cash,https://www.mtcash.ma/contact/,curated/iam_mt_cash_faq.md,help_page,draft-v1,2026-12-24,headings,iam
+=======
+inwi_money_faq,Assistance inwi money,https://inwimoney.ma/fr/faq,curated/inwi_money_faq.md,help_page,v1,2026-12-24,headings,inwi
+iam_mt_cash_cgu_ouverture,Convention de compte MT Cash - Ouverture,https://www.mtcash.ma/cgu/2/,curated/iam_mt_cash_cgu_ouverture.md,terms,v1,2026-12-24,articles,iam
+iam_mt_cash_cgu_operations,Convention de compte MT Cash - Opérations et sécurité,https://www.mtcash.ma/cgu/3/,curated/iam_mt_cash_cgu_operations.md,terms,v1,2026-12-24,articles,iam
+iam_mt_cash_operations,"Dépôt, retrait et paiement de factures avec MT Cash",https://www.mtcash.ma/services-mtcash/,curated/iam_mt_cash_operations.md,operations,v1,2026-12-24,headings,iam
+iam_mt_cash_faq,Assistance aux clients MT Cash,https://www.mtcash.ma/contact/,curated/iam_mt_cash_faq.md,help_page,v1,2026-12-24,headings,iam
+>>>>>>> origin/main

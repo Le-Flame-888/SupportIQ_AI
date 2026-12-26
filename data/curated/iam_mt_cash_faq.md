@@ -2,7 +2,7 @@
 
 Source: https://www.mtcash.ma/contact/
 Date de capture: 2026-12-24
-Version: draft-v1
+Version: v1
 
 ## Comment contacter le service client MT Cash ?
 

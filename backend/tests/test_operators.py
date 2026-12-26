@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from app.ingest import validate_sources_csv
 from app.main import app
+from app.operators import resolve_operator
 from app.retrieve import retrieve_chunks
 
 
@@ -43,6 +44,19 @@ class OperatorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate source_key"):
             self.registry("inwi", "inwi")
 
+    def test_question_operator_detection(self):
+        for question, expected in [
+            ("Comment utiliser Orange Money ?", "orange"),
+            ("Kifach nsift flous b inwi money?", "inwi"),
+            ("How do I use MT Cash?", "iam"),
+            ("خدمات اتصالات المغرب", "iam"),
+            ("Comparer Orange Money et inwi", "all"),
+            ("Comment retirer de l'argent ?", "all"),
+        ]:
+            with self.subTest(question=question):
+                self.assertEqual(resolve_operator(question), expected)
+        self.assertEqual(resolve_operator("Orange Money?", "inwi"), "inwi")
+
     @patch("app.retrieve.embed_query", return_value=[1.0])
     @patch("app.retrieve.get_connection")
     def test_scope_precedes_ranking(self, connect, embed):
@@ -51,15 +65,46 @@ class OperatorTests(unittest.TestCase):
         for scope in ("orange", "inwi", "iam", None, "all"):
             with self.subTest(scope=scope):
                 retrieve_chunks("test", **({} if scope == "orange" else {"operator": scope}))
-                sql, params = execute.call_args.args
-                self.assertIn("d.operator = c.operator", sql)
-                if scope in (None, "all"):
-                    self.assertNotIn("operator", params)
-                    self.assertNotIn("%(operator)s", sql)
+                if scope == "all":
+                    calls = execute.call_args_list[-3:]
+                    self.assertEqual([call.args[1]["operator"] for call in calls],
+                                     ["orange", "inwi", "iam"])
+                    for call in calls:
+                        sql, params = call.args
+                        self.assertIn("d.operator = c.operator", sql)
+                        self.assertIn("c.operator = %(operator)s", sql)
+                        self.assertLess(sql.index("c.operator = %(operator)s"), sql.index("<=>"))
+                        self.assertIn("AS MATERIALIZED", sql)
                 else:
-                    self.assertEqual(params["operator"], scope)
-                    self.assertLess(sql.index("c.operator = %(operator)s"), sql.index("<=>"))
-                    self.assertIn("AS MATERIALIZED", sql)
+                    sql, params = execute.call_args.args
+                    self.assertIn("d.operator = c.operator", sql)
+                    if scope is None:
+                        self.assertNotIn("operator", params)
+                        self.assertNotIn("%(operator)s", sql)
+                    else:
+                        self.assertEqual(params["operator"], scope)
+                        self.assertLess(sql.index("c.operator = %(operator)s"), sql.index("<=>"))
+                        self.assertIn("AS MATERIALIZED", sql)
+
+    @patch("app.retrieve.embed_query", return_value=[1.0])
+    @patch("app.retrieve.get_connection")
+    def test_all_operators_balances_top_k(self, connect, embed):
+        execute = connect.return_value.__enter__.return_value.execute
+
+        def row(chunk_id, operator, similarity):
+            return (
+                chunk_id, 1, 0, "content", "model", 768, {}, "source", operator,
+                None, "faq", "v1", None, {}, similarity, operator,
+            )
+
+        execute.return_value.fetchall.side_effect = [
+            [row(1, "orange", .99), row(2, "orange", .98)],
+            [row(3, "inwi", .80)],
+            [row(4, "iam", .72)],
+        ]
+        results = retrieve_chunks("compare", operator="all", top_k=3)
+        self.assertEqual([result["operator"] for result in results], ["orange", "inwi", "iam"])
+        self.assertEqual(len(results), 3)
 
     @patch("app.retrieve.embed_query")
     def test_unknown_operator_rejected_before_embedding(self, embed):
@@ -77,7 +122,26 @@ class OperatorTests(unittest.TestCase):
             response = client.post("/api/v1/ask", json={"question": "test", **payload})
             self.assertEqual(response.status_code, 200)
             self.assertTrue(response.json()["abstained"])
+<<<<<<< HEAD
             self.assertEqual(retrieve.call_args.kwargs["operator"], payload.get("operator", "auto"))
+=======
+            expected = payload.get("operator", "all")
+            self.assertEqual(retrieve.call_args.kwargs["operator"], expected)
+
+    @patch("app.answer.retrieve_chunks", return_value=[])
+    def test_api_detects_operator_from_question(self, retrieve):
+        client = TestClient(app)
+        for question, expected in [
+            ("Orange Money withdrawal", "orange"),
+            ("inwi money fees", "inwi"),
+            ("MT Cash fees", "iam"),
+            ("Compare Orange Money and MT Cash", "all"),
+        ]:
+            with self.subTest(question=question):
+                response = client.post("/api/v1/ask", json={"question": question})
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(retrieve.call_args.kwargs["operator"], expected)
+>>>>>>> origin/main
 
     @patch("app.answer._get_client")
     @patch("app.answer._generate_with_fallback")
