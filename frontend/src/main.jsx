@@ -20,22 +20,19 @@ const supportGreetings = [
 ]
 const starterQuestions = {
   fr: [
-    'Quels sont les plafonds de compte ?',
-    'Comment réinitialiser mon code secret oublié ?',
-    'Où retirer de l’argent ?',
-    'Comment envoyer de l’argent au Maroc ?',
+    'Comment envoyer de l’argent au Maroc avec Orange Money ?',
+    'Comment payer mon forfait Flexi avec Inwi Money ?',
+    'Quels sont les frais de transfert entre Inwi Money et MT Cash ?',
   ],
   ar: [
-    'شنو هي سقوف الحساب؟',
-    'كيفاش نعاود نضبط الكود السري إلا نسيتو؟',
-    'فين نقدر نسحب الفلوس ديالي؟',
-    'كيفاش نصيفط الفلوس فالمغرب؟',
+    'كيفاش نصيفط الفلوس فالمغرب مع أورنج موني؟',
+    'كيفاش نخلص فورفي فليكسي مع إنوي موني؟',
+    'شحال مصاريف التحويل بين إنوي موني و إم تي كاش؟',
   ],
   arabizi: [
-    'ch7al howa plafond dyal compte?',
-    'nsit code secret, kifach n3awd nconfigurih?',
-    'fin n9der ns7eb flousi?',
-    'kifach nsift flous f lmaghrib?',
+    'Kifach nsift flous f lmaghrib b Orange Money?',
+    'Kifach nkhlles forfait Flexi b Inwi Money?',
+    'Ch7al frais dyal transfert bin Inwi Money w MT Cash?',
   ],
 }
 const welcomeCopy = {
@@ -169,7 +166,6 @@ function CitationList({ citations }) {
           const title = citation.source_title || 'Documentation'
           const metadata = [
             citation.source_scope === 'session' ? 'Source utilisateur — session' : 'Source officielle',
-            operators[citation.operator],
             citation.doc_type,
             citation.doc_version,
             citation.captured_at,
@@ -177,6 +173,7 @@ function CitationList({ citations }) {
 
           return (
             <li className="citation-row" key={citation.chunk_id || `${title}-${index}`}>
+              {citation.operator && <strong className="citation-operator">{operators[citation.operator]}</strong>}
               <div className="citation-row__top">
                 {href ? (
                   <a
@@ -278,6 +275,9 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
           </span>
           <span>SupportIQ</span>
         </div>
+        {result.detected_operators?.length > 0 && (
+          <span className="detected">Détecté : {result.detected_operators.map(id => operators[id]).join(' · ')}</span>
+        )}
         <span
           className={`status-text ${
             abstained ? 'status-text--abstained' : 'status-text--grounded'
@@ -311,16 +311,15 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
   )
 }
 
-const operators = { orange: 'Orange Money', inwi: 'inwi money', iam: 'MT Cash', all: 'Tous les opérateurs' }
+const operators = { auto: 'Auto (Tous)', orange: 'Orange Money', inwi: 'Inwi Money', iam: 'MT Cash' }
 
 function App() {
-  const [operator, setOperator] = useState('orange')
+  const [operator, setOperator] = useState('auto')
   const [session, setSession] = useState(null)
   const [uploadError, setUploadError] = useState('')
   const [fileBusy, setBusy] = useState(false)
   const picker = useRef(null)
-  const wallet = operators[operator]
-
+  const wallet = operator === 'auto' ? 'Mobile Money' : operators[operator]
   useEffect(() => {
     if (!session) return
     const timer = setTimeout(() => {
@@ -532,6 +531,9 @@ function App() {
   }
 
   const canSend = Boolean(question.trim()) && !loading && !busy
+  const suggestions = starterQuestions[language].filter((_, i) =>
+    operator === 'auto' || operator === ['orange', 'inwi'][i])
+
   const intro = welcomeCopy[language]
   const placeholder =
     language === 'ar'
@@ -615,10 +617,10 @@ function App() {
                   <p className="intro__lead">{intro.description.replace('Orange Money', wallet)}</p>
                 </div>
               </div>
-              <div className="starter-prompts">
+              {suggestions.length > 0 && <div className="starter-prompts">
                 <p className="starter-prompts__label">{intro.starters}</p>
                 <div className="starter-prompts__list">
-                  {starterQuestions[language].map((starter) => (
+                  {suggestions.map((starter) => (
                     <button
                       className="starter-chip"
                       dir={language === 'ar' ? 'rtl' : 'auto'}
@@ -631,7 +633,7 @@ function App() {
                     </button>
                   ))}
                 </div>
-              </div>
+              </div>}
             </section>
           ) : (
             <section
@@ -690,10 +692,14 @@ function App() {
         <footer className="composer-bar">
           <div className="composer-bar__inner">
             <div className="source-tools">
-              <select aria-label="Opérateur" value={operator} disabled={loading || busy}
-                onChange={event => setOperator(event.target.value)}>
-                {Object.entries(operators).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-              </select>
+              <div className="operator-pills" role="group" aria-label="Opérateur">
+                {Object.entries(operators).map(([id, label]) => (
+                  <button key={id} type="button" aria-pressed={operator === id}
+                    disabled={loading || busy} onClick={() => setOperator(id)}>
+                    {label}
+                  </button>
+                ))}
+              </div>
               <input hidden ref={picker} type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"
                 onChange={event => {
                   const file = event.target.files[0]

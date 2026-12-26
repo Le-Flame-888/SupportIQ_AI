@@ -1,16 +1,52 @@
+import csv
+import re
+import unicodedata
+from pathlib import Path
 from typing import Literal, get_args
 
 Operator = Literal["orange", "inwi", "iam"]
-OperatorFilter = Operator | Literal["all"] | None
+OperatorFilter = Operator | Literal["auto", "all"] | None
 INWI_FAQ_KEY = "inwi_money_faq"
 INWI_FAQ_URL = "https://inwi.ma/fr/faq"
 
 
+AUTO_MODES = (None, "all", "auto")
+_ALIASES = {
+    "orange": r"orange(?:[\s-]*money)?|اورنج|اورانج",
+    "inwi": r"(?:my)?inwi(?:[\s-]*money)?|flexi|انوي|اينوي|فليكسي",
+    "iam": r"iam|mt[\s-]*cash|maroc[\s-]*telecom|اتصالات\s+المغرب|ام\s*تي\s*كاش",
+}
+
+
+def detect_operators(question: str) -> tuple[Operator, ...]:
+    normalized = unicodedata.normalize("NFKD", question.casefold())
+    text = "".join(c for c in normalized if not unicodedata.combining(c))
+    return tuple(op for op, aliases in _ALIASES.items()
+                 if re.search(rf"\b(?:{aliases})\b", text))
+
+
+def _verified_sources():
+    registry = Path(__file__).resolve().parents[2] / "data" / "sources.csv"
+    with registry.open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            op = row.get("operator") or "orange"
+            key, url = row["source_key"], row["source_url"]
+            if not url.startswith("https://") or "draft" in row["doc_version"].lower():
+                continue
+            if op == "inwi" and (key, url) != (INWI_FAQ_KEY, INWI_FAQ_URL):
+                continue
+            if op in get_args(Operator):
+                yield op, key, url
+
+
+VERIFIED_SOURCES = tuple(_verified_sources())
+
+
 def matches_official_source(scope: OperatorFilter, operator: str | None,
                             source_key: str | None, url: str | None) -> bool:
-    if operator not in get_args(Operator) or scope not in (None, "all", operator):
-        return False
-    return operator != "inwi" or (source_key == INWI_FAQ_KEY and url == INWI_FAQ_URL)
+    return (scope in AUTO_MODES or scope == operator) and (
+        operator, source_key, url
+    ) in VERIFIED_SOURCES
 
 
 def validate_operator(value: str) -> Operator:

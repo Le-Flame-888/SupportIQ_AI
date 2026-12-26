@@ -8,7 +8,7 @@ from app import uploads, voice
 from app.answer import ResponseLanguage, generate_answer
 from app.config import settings
 from app.db import get_connection
-from app.operators import Operator, OperatorFilter
+from app.operators import AUTO_MODES, Operator, OperatorFilter, detect_operators
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +37,7 @@ class AskRequest(BaseModel):
         default=None, description="Response language. Omit to follow the question."
     )
     session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
-    operator: OperatorFilter = "orange"
+    operator: OperatorFilter = "auto"
     top_k: int = Field(default=3, ge=1, le=10)
 
 
@@ -55,6 +55,9 @@ class CitationItem(BaseModel):
 
 
 class AskResponse(BaseModel):
+    operator_mode: Literal["auto", "manual"]
+    detected_operators: list[Operator]
+    detected_operator: Operator | None
     question: str
     answer: str
     abstained: bool = False
@@ -101,7 +104,12 @@ def ask_question(payload: AskRequest):
 
     citations = [CitationItem(**cite) for cite in out["citations"]]
 
+    auto = payload.operator in AUTO_MODES
+    detected = detect_operators(payload.question) if auto else ()
     return AskResponse(
+        operator_mode="auto" if auto else "manual",
+        detected_operators=list(detected),
+        detected_operator=detected[0] if len(detected) == 1 else None,
         question=out["question"],
         answer=out["answer"],
         abstained=bool(out.get("abstained", False)),

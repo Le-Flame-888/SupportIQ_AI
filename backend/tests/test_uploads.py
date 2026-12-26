@@ -105,12 +105,13 @@ class UploadTests(unittest.TestCase):
     def test_merged_citations_and_operator_scope(self):
         key = self.pdf("alpha")
         self.retrieve.return_value = [dict(
-            chunk_id=7, document_id=2, source_key="faq", source_title="FAQ",
-            source_url=None, doc_type="help_page", doc_version="v1", captured_at=None,
-            similarity=.8, content="Official", operator="iam",
+            chunk_id=7, document_id=2, source_key="orange_money_faq", source_title="FAQ",
+            source_url="https://www.orange.ma/orangemoney/Les-ressources-pratiques/Besoin-d-aide",
+            doc_type="help_page", doc_version="v1", captured_at=None,
+            similarity=.8, content="Official", operator="orange",
         )]
         self.generate.return_value = ("OK", False, [7, -1, 999], "test")
-        for op in ("iam", "all"):
+        for op in ("orange", "all"):
             result = self.ask(key, op).json()
             prompt = self.generate.call_args.args[1]
             self.assertNotIn("[Extrait #", prompt)
@@ -118,7 +119,7 @@ class UploadTests(unittest.TestCase):
             self.assertIn("chunk_id=-1]", prompt)
             self.assertEqual(self.retrieve.call_args.kwargs["operator"], op)
             self.assertEqual([(c["source_scope"], c["operator"]) for c in result["citations"]],
-                             [("official", "iam"), ("session", None)])
+                             [("official", "orange"), ("session", None)])
             self.assertEqual(result["citations"][1]["heading"], "Page 1")
         self.generate.return_value = ("Bad", False, [-99], "test")
         self.assertTrue(self.ask(key).json()["abstained"])

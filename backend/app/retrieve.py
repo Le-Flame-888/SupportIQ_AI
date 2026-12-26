@@ -9,7 +9,7 @@ from google.genai import types
 from app.config import settings
 from app.db import get_connection
 from app.operators import (
-    INWI_FAQ_KEY, INWI_FAQ_URL, OperatorFilter, matches_official_source, validate_operator,
+    AUTO_MODES, VERIFIED_SOURCES, detect_operators, OperatorFilter, matches_official_source, validate_operator,
 )
 
 
@@ -68,7 +68,10 @@ def retrieve_chunks(
     doc_type: str | None = None,
     doc_version: str | None = None,
 ) -> list[dict[str, Any]]:
-    filtered = operator not in (None, "all")
+    detected = detect_operators(question) if operator in AUTO_MODES else ()
+    if len(detected) == 1:
+        operator = detected[0]
+    filtered = operator not in AUTO_MODES
     if filtered:
         validate_operator(operator)
     model_name = str(embedding_model or settings.embedding_model).strip()
@@ -97,13 +100,15 @@ def retrieve_chunks(
         clauses.append("c.operator = %(operator)s")
         params["operator"] = operator
 
-    # Never rank the retired wallet FAQ, even when searching all operators.
-    if operator in ("inwi", "all", None):
-        clauses.append(
-            "(d.operator <> 'inwi' OR (d.source_key = %(inwi_key)s "
-            "AND d.source_url = %(inwi_url)s))"
-        )
-        params.update(inwi_key=INWI_FAQ_KEY, inwi_url=INWI_FAQ_URL)
+    # Filter exact registry triples before ranking, including in unscoped Auto.
+    sources = [(op, key, url) for op, key, url in VERIFIED_SOURCES
+               if (not filtered or op == operator) and (not detected or op in detected)]
+    clauses.append(
+        "(d.operator, d.source_key, d.source_url) IN "
+        "(SELECT * FROM unnest(%(ops)s::text[], %(keys)s::text[], %(urls)s::text[]))"
+    )
+    params.update(ops=[s[0] for s in sources], keys=[s[1] for s in sources],
+                  urls=[s[2] for s in sources])
 
     if doc_type:
         clauses.append("d.doc_type = %(doc_type)s::text")
@@ -130,29 +135,41 @@ def retrieve_chunks(
     # 13: doc_metadata
     # 14: similarity, 15: operator
     # Materialize scoped candidates so HNSW cannot rank other operators first.
-    materialization = "MATERIALIZED" if filtered else ""
+    ranking = "ORDER BY c.embedding <=> %(vec)s::vector ASC LIMIT %(top_k)s"
+    ranked = ""
+    if len(detected) > 1:
+        # Give each named operator its own top-k with a single query embedding.
+        ranked = """, ranked AS (
+            SELECT *, row_number() OVER (
+                PARTITION BY operator ORDER BY embedding <=> %(vec)s::vector
+            ) AS position
+            FROM candidates
+        )"""
+        ranking = "WHERE position <= %(top_k)s ORDER BY operator, position"
+    table = "ranked" if ranked else "candidates"
     sql = f"""
-        WITH candidates AS {materialization} (
+        WITH candidates AS MATERIALIZED (
             SELECT c.*, d.source_key, d.source_title, d.source_url, d.doc_type,
                    d.doc_version, d.captured_at, d.metadata AS doc_metadata
             FROM chunks c
             JOIN documents d ON d.id = c.document_id AND d.operator = c.operator
             WHERE {" AND ".join(clauses)}
-        )
+        ){ranked}
         SELECT
             id AS chunk_id, document_id, chunk_index, content, embedding_model,
             embedding_dim, metadata, source_key, source_title, source_url, doc_type,
             doc_version, captured_at, doc_metadata,
             1 - (c.embedding <=> %(vec)s::vector) AS similarity, operator
-        FROM candidates c
-        ORDER BY c.embedding <=> %(vec)s::vector ASC
-        LIMIT %(top_k)s
+        FROM {table} c
+        {ranking}
     """
 
     results: list[dict[str, Any]] = []
     with get_connection() as conn:
         rows = conn.execute(sql, params).fetchall()
         for row in rows:
+            if detected and row[15] not in detected:
+                continue
             if not matches_official_source(operator, row[15], row[7], row[9]):
                 continue
             chunk_id = row[0]

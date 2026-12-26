@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from app.config import settings
 from app.retrieve import retrieve_chunks
-from app.operators import OperatorFilter, matches_official_source
+from app.operators import AUTO_MODES, OperatorFilter, detect_operators, matches_official_source
 from google import genai
 from google.genai import types
 from google.genai.errors import APIError
@@ -356,6 +356,10 @@ def generate_answer(
     doc_version: str | None = None,
     allow_fallback: bool = True,
 ) -> dict[str, Any]:
+    auto = operator in AUTO_MODES
+    detected = detect_operators(question) if auto else ()
+    if len(detected) == 1:
+        operator = detected[0]
     chunks = retrieve_chunks(
         question,
         top_k=top_k,
@@ -368,9 +372,12 @@ def generate_answer(
     filtered_chunks = [
         ch for ch in chunks
         if matches_official_source(operator, ch.get("operator"), ch.get("source_key"), ch.get("source_url"))
+        and (not detected or ch["operator"] in detected)
         and float(ch.get("similarity", 0.0)) >= min_similarity
     ]
-    if session_chunks and (filtered_chunks or operator in (None, "all")):
+    if set(detected) - {ch["operator"] for ch in filtered_chunks}:
+        filtered_chunks = []
+    if session_chunks and (filtered_chunks or (auto and not detected)):
         from app.uploads import rank_chunks
 
         uploads = [ch for ch in session_chunks if ch.get("source_scope") == "session"
@@ -391,6 +398,15 @@ def generate_answer(
         }
 
     context_str = _format_context(filtered_chunks)
+    if auto:
+        labels = ", ".join(f"{ch['chunk_id']} = {ch['operator']}" for ch in filtered_chunks
+                           if ch.get("operator"))
+        context_str = (
+            "Sépare les réponses par opérateur et cite chaque opérateur demandé. "
+            "Ne transpose jamais les informations entre opérateurs. "
+            "Si une partie de la comparaison manque, abstiens-toi.\n"
+            f"Opérateurs par chunk_id : {labels}\n{context_str}"
+        )
     if session_chunks:
         context_str = (
             "Les extraits de type session (identifiants négatifs) sont fournis par "
@@ -423,6 +439,8 @@ Réponds uniquement à partir des extraits ci-dessus en respectant les règles s
         for chunk_id in dict.fromkeys(used_chunk_ids)
         if chunk_id in chunks_by_id and not abstained
     ]
+    if set(detected) - {ch.get("operator") for ch in cited_chunks}:
+        cited_chunks = []
     if not cited_chunks and (not abstained or not answer_text or language is not None):
         answer_text = _abstention(question, language)
         abstained = True
