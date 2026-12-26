@@ -8,7 +8,9 @@ from google.genai import types
 
 from app.config import settings
 from app.db import get_connection
-from app.operators import OperatorFilter, validate_operator
+from app.operators import (
+    INWI_FAQ_KEY, INWI_FAQ_URL, OperatorFilter, matches_official_source, validate_operator,
+)
 
 
 _CLIENT: genai.Client | None = None
@@ -95,6 +97,14 @@ def retrieve_chunks(
         clauses.append("c.operator = %(operator)s")
         params["operator"] = operator
 
+    # Never rank the retired wallet FAQ, even when searching all operators.
+    if operator in ("inwi", "all", None):
+        clauses.append(
+            "(d.operator <> 'inwi' OR (d.source_key = %(inwi_key)s "
+            "AND d.source_url = %(inwi_url)s))"
+        )
+        params.update(inwi_key=INWI_FAQ_KEY, inwi_url=INWI_FAQ_URL)
+
     if doc_type:
         clauses.append("d.doc_type = %(doc_type)s::text")
         params["doc_type"] = str(doc_type).strip()
@@ -143,6 +153,8 @@ def retrieve_chunks(
     with get_connection() as conn:
         rows = conn.execute(sql, params).fetchall()
         for row in rows:
+            if not matches_official_source(operator, row[15], row[7], row[9]):
+                continue
             chunk_id = row[0]
             document_id = row[1]
             chunk_index = row[2]

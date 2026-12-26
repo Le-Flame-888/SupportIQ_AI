@@ -86,7 +86,7 @@ class OperatorTests(unittest.TestCase):
     def test_operator_citations_and_invalid_id_abstention(self, connect, embed, generate, client):
         execute = connect.return_value.__enter__.return_value.execute
         execute.return_value.fetchall.return_value = [
-            (7, 2, 0, "text", "model", 1, {}, "faq", "FAQ", None,
+            (7, 2, 0, "text", "model", 1, {}, "inwi_money_faq", "FAQ", "https://inwi.ma/fr/faq",
              "help_page", "v1", "2026-12-01", {}, 0.95, "inwi")
         ]
         api = TestClient(app)
@@ -96,3 +96,34 @@ class OperatorTests(unittest.TestCase):
             self.assertEqual(result["abstained"], 7 not in ids)
             self.assertEqual([c["operator"] for c in result["citations"]],
                              ["inwi"] if 7 in ids else [])
+
+    @patch("app.retrieve.embed_query", return_value=[1.0])
+    @patch("app.retrieve.get_connection")
+    def test_inwi_rejects_stale_and_foreign_rows_without_retry(self, connect, embed):
+        execute = connect.return_value.__enter__.return_value.execute
+        def row(op, url):
+            return (7, 2, 0, "text", "model", 1, {}, "inwi_money_faq", "FAQ",
+                    url, "help_page", "v2", "2026-12-26", {}, .9, op)
+        execute.return_value.fetchall.return_value = [
+            row("orange", "https://inwi.ma/fr/faq"),
+            row("inwi", "https://inwimoney.ma/fr/faq"),
+        ]
+        self.assertEqual(retrieve_chunks("test", operator="inwi"), [])
+        execute.assert_called_once()
+        sql, params = execute.call_args.args
+        self.assertLess(sql.index("d.source_url = %(inwi_url)s"), sql.index("<=>"))
+        self.assertEqual(params["inwi_url"], "https://inwi.ma/fr/faq")
+        self.assertEqual(params["operator"], "inwi")
+
+    @patch("app.answer._get_client")
+    @patch("app.answer.retrieve_chunks")
+    def test_no_verified_inwi_evidence_abstains_before_generation(self, retrieve, client):
+        retrieve.return_value = [
+            dict(operator="orange", source_key="orange_money_faq", similarity=.99),
+            dict(operator="inwi", source_key="inwi_money_faq", similarity=.99,
+                 source_url="https://inwimoney.ma/fr/faq"),
+        ]
+        result = TestClient(app).post("/api/v1/ask", json={"question": "test", "operator": "inwi"})
+        self.assertTrue(result.json()["abstained"])
+        self.assertEqual(result.json()["citations"], [])
+        client.assert_not_called()

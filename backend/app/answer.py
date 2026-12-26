@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from app.config import settings
 from app.retrieve import retrieve_chunks
-from app.operators import OperatorFilter
+from app.operators import OperatorFilter, matches_official_source
 from google import genai
 from google.genai import types
 from google.genai.errors import APIError
@@ -364,12 +364,19 @@ def generate_answer(
         doc_version=doc_version,
     )
 
-    if session_chunks:
+    # An upload cannot substitute for a missing operator corpus in a scoped ask.
+    filtered_chunks = [
+        ch for ch in chunks
+        if matches_official_source(operator, ch.get("operator"), ch.get("source_key"), ch.get("source_url"))
+        and float(ch.get("similarity", 0.0)) >= min_similarity
+    ]
+    if session_chunks and (filtered_chunks or operator in (None, "all")):
         from app.uploads import rank_chunks
 
-        chunks = chunks + rank_chunks(question, session_chunks, top_k)
-
-    filtered_chunks = [ch for ch in chunks if float(ch.get("similarity", 0.0)) >= min_similarity]
+        uploads = [ch for ch in session_chunks if ch.get("source_scope") == "session"
+                   and ch.get("operator") is None and ch["chunk_id"] < 0]
+        filtered_chunks.extend(ch for ch in rank_chunks(question, uploads, top_k)
+                               if ch["similarity"] >= min_similarity)
 
     if not filtered_chunks:
         return {

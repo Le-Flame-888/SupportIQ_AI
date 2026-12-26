@@ -58,7 +58,8 @@ class UploadTests(unittest.TestCase):
         self.assertNotEqual(a, b)
         self.assertEqual(self.pdf("gamma", a), a)
         for key, expected, forbidden in [(a, "alpha", "beta"), (b, "beta", "gamma")]:
-            self.assertEqual(self.ask(key).json()["citations"][0]["source_title"], expected + ".pdf")
+            self.assertTrue(self.ask(key, "inwi").json()["abstained"])
+            self.assertEqual(self.ask(key, "all").json()["citations"][0]["source_title"], expected + ".pdf")
             prompt = self.generate.call_args.args[1]
             self.assertIn(expected, prompt)
             self.assertNotIn(forbidden, prompt)

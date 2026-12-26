@@ -1,56 +1,25 @@
-# Assistance inwi money
+# FAQ inwi - Paiements et recharges
 
-Source: https://inwimoney.ma/fr/faq
-Date de capture: 2026-12-24
-Version: draft-v1
+Source: https://inwi.ma/fr/faq
+Date de capture: 2026-12-26
+Version: v2
 
-## Comment augmenter mon plafond inwi money ?
+## Comment payer mes factures ?
 
-La FAQ inwi money distingue quatre plafonds de compte :
+Pour régler une facture inwi, vous pouvez utiliser inwi money, Myinwi ou le site inwi.ma. Le règlement est également possible en agence inwi, par prélèvement automatique, par virement ou via les applications et guichets automatiques des banques partenaires.
 
-- 1 000 DH : ouverture dans l’application.
-- 4 000 DH : pièce d’identité requise. Pour augmenter le plafond, sélectionner « Augmentation du plafond du compte » dans le menu de l’application.
-- 20 000 DH : présenter une pièce d’identité chez un agent inwi money ou en agence inwi.
-- 100 000 DH : apporter aussi un justificatif de domicile et un justificatif de revenus chez un agent ou en agence.
+## Comment recharger pour un proche avec un numéro inwi ?
 
-## Comment déposer des espèces sur mon compte inwi money ?
+Vous pouvez recharger le numéro inwi d’un proche avec l’application inwi money, Myinwi ou le site inwi.ma. Depuis le téléphone, composez *120#, lancez l’appel et sélectionnez « Recharges ».
 
-Le dépôt se fait chez un agent inwi money ou en agence inwi. Le montant encore disponible pour un dépôt correspond au plafond du compte moins son solde actuel.
+## Comment acheter une recharge ou un pass ?
 
-## Où retirer mon argent inwi money ?
+L’achat est possible dans inwi money, My inwi, l’espace client sur inwi.ma ou votre application bancaire. Vous pouvez aussi composer *120#, appeler le 120 ou vous rendre en agence inwi ou chez un revendeur.
 
-Le retrait est possible chez un agent inwi money, en agence inwi ou à un guichet automatique bancaire partenaire. Un SMS confirme le retrait.
+## Comment payer mon forfait flexi ?
 
-Pour un retrait du solde chez un agent ou en agence, les frais en DH TTC dépendent du montant retiré :
+Le forfait flexi peut être réglé avec inwi money, Myinwi, le site inwi.ma, une application bancaire ou un prélèvement automatique. Les agences inwi et les partenaires Wafacash, fawatir et Tasshilat acceptent aussi ce règlement.
 
-- De 1 à 500 DH : 8 DH.
-- De 501 à 1 000 DH : 16 DH.
-- De 1 001 à 5 000 DH : 24 DH.
-- De 5 001 à 10 000 DH : 30 DH.
-- De 10 001 à 20 000 DH : 60 DH.
+## Comment activer le pass Internet inwi ?
 
-Source: https://inwimoney.ma/fr/deposez-de-largent-sur-votre-compte-et-retirez-le-pres-de-chez-vous
-
-Au guichet automatique bancaire partenaire, les frais de retrait inwi money en DH TTC sont différents :
-
-- De 100 à 200 DH : 10 DH.
-- De 300 à 1 000 DH : 15 DH.
-- De 1 100 à 2 000 DH : 20 DH.
-
-Source: https://inwimoney.ma/fr/accedez-votre-argent-depuis-un-guichet-automatique-bancaire
-
-## Comment recevoir un transfert mobile inwi money ?
-
-Le bénéficiaire peut présenter son QR code inwi money à l’expéditeur. Le scan renseigne le numéro de téléphone du bénéficiaire. Un transfert vers mobile crédite directement le compte destinataire.
-
-## Quelle référence fournir pour une facture d’eau ou d’électricité ?
-
-Dans le réseau inwi money, le client peut présenter le numéro de contrat, de facture ou de police pour régler une facture d’eau ou d’électricité.
-
-## Comment protéger ou réinitialiser mon code PIN inwi money ?
-
-Le PIN inwi money est confidentiel. Ne le communiquez à personne, même à un interlocuteur qui se présente comme conseiller. En cas d’oubli, ouvrez l’application inwi money, touchez « Code PIN oublié ? » sur l’écran de connexion, puis suivez les instructions de réinitialisation.
-
-## Comment joindre l’assistance inwi money ?
-
-Pour une question ou une réclamation, composez le 430 depuis un mobile inwi ou le 0529 000 430 depuis une autre ligne.
+Pour activer le pass Internet, choisissez l’offre *3 dans inwi money ou sur un autre canal de recharge proposé, par exemple Myinwi ou inwi.ma. Avec une carte à gratter, ajoutez *3 après le code de recharge.
