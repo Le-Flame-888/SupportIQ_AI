@@ -2,7 +2,7 @@
 
 Source: https://inwimoney.ma/fr/faq
 Date de capture: 2026-12-24
-Version: draft-v1
+Version: v1
 
 ## Comment augmenter mon plafond inwi money ?
 

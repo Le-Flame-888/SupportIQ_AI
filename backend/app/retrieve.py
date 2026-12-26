@@ -91,10 +91,6 @@ def retrieve_chunks(
         "top_k": safe_top_k,
     }
 
-    if filtered:
-        clauses.append("c.operator = %(operator)s")
-        params["operator"] = operator
-
     if doc_type:
         clauses.append("d.doc_type = %(doc_type)s::text")
         params["doc_type"] = str(doc_type).strip()
@@ -119,80 +115,102 @@ def retrieve_chunks(
     # 12: captured_at
     # 13: doc_metadata
     # 14: similarity, 15: operator
-    # Materialize scoped candidates so HNSW cannot rank other operators first.
-    materialization = "MATERIALIZED" if filtered else ""
-    sql = f"""
-        WITH candidates AS {materialization} (
-            SELECT c.*, d.source_key, d.source_title, d.source_url, d.doc_type,
-                   d.doc_version, d.captured_at, d.metadata AS doc_metadata
-            FROM chunks c
-            JOIN documents d ON d.id = c.document_id AND d.operator = c.operator
-            WHERE {" AND ".join(clauses)}
-        )
-        SELECT
-            id AS chunk_id, document_id, chunk_index, content, embedding_model,
-            embedding_dim, metadata, source_key, source_title, source_url, doc_type,
-            doc_version, captured_at, doc_metadata,
-            1 - (c.embedding <=> %(vec)s::vector) AS similarity, operator
-        FROM candidates c
-        ORDER BY c.embedding <=> %(vec)s::vector ASC
-        LIMIT %(top_k)s
-    """
-
+    # Materialize operator-scoped candidates so HNSW cannot rank other operators first.
+    scopes = [operator] if filtered else (
+        ["orange", "inwi", "iam"] if operator == "all" else [None]
+    )
     results: list[dict[str, Any]] = []
     with get_connection() as conn:
-        rows = conn.execute(sql, params).fetchall()
-        for row in rows:
-            chunk_id = row[0]
-            document_id = row[1]
-            chunk_index = row[2]
-            content = row[3]
-            row_emb_model = row[4]
-            row_emb_dim = row[5]
-            c_meta = _normalize_metadata(row[6])
-            source_key = row[7]
-            source_title = row[8]
-            source_url = row[9]
-            row_doc_type = row[10]
-            row_doc_version = row[11]
-            captured_raw = row[12]
-            d_meta = _normalize_metadata(row[13])
-            similarity = float(row[14])
+        rows = []
+        for scope in scopes:
+            scope_clauses = list(clauses)
+            scope_params = dict(params)
+            if scope:
+                scope_clauses.append("c.operator = %(operator)s")
+                scope_params["operator"] = scope
+            materialization = "MATERIALIZED" if scope else ""
+            sql = f"""
+                WITH candidates AS {materialization} (
+                    SELECT c.*, d.source_key, d.source_title, d.source_url, d.doc_type,
+                           d.doc_version, d.captured_at, d.metadata AS doc_metadata
+                    FROM chunks c
+                    JOIN documents d ON d.id = c.document_id AND d.operator = c.operator
+                    WHERE {" AND ".join(scope_clauses)}
+                )
+                SELECT
+                    id AS chunk_id, document_id, chunk_index, content, embedding_model,
+                    embedding_dim, metadata, source_key, source_title, source_url, doc_type,
+                    doc_version, captured_at, doc_metadata,
+                    1 - (c.embedding <=> %(vec)s::vector) AS similarity, operator
+                FROM candidates c
+                ORDER BY c.embedding <=> %(vec)s::vector ASC
+                LIMIT %(top_k)s
+            """
+            rows.extend(conn.execute(sql, scope_params).fetchall())
 
-            captured_str = (
-                captured_raw.isoformat()
-                if hasattr(captured_raw, "isoformat")
-                else str(captured_raw)
-            )
-            merged_meta = {
-                **c_meta,
+    if operator == "all":
+        ranked_rows = sorted(rows, key=lambda row: float(row[14]), reverse=True)
+        best_by_operator = {}
+        for row in ranked_rows:
+            best_by_operator.setdefault(row[15], row)
+        balanced = sorted(best_by_operator.values(), key=lambda row: float(row[14]), reverse=True)
+        selected = balanced[:safe_top_k]
+        selected_ids = {row[0] for row in selected}
+        rows = selected + [
+            row for row in ranked_rows if row[0] not in selected_ids
+        ][:max(0, safe_top_k - len(selected))]
+
+    for row in rows:
+        chunk_id = row[0]
+        document_id = row[1]
+        chunk_index = row[2]
+        content = row[3]
+        row_emb_model = row[4]
+        row_emb_dim = row[5]
+        c_meta = _normalize_metadata(row[6])
+        source_key = row[7]
+        source_title = row[8]
+        source_url = row[9]
+        row_doc_type = row[10]
+        row_doc_version = row[11]
+        captured_raw = row[12]
+        d_meta = _normalize_metadata(row[13])
+        similarity = float(row[14])
+
+        captured_str = (
+            captured_raw.isoformat()
+            if hasattr(captured_raw, "isoformat")
+            else str(captured_raw)
+        )
+        merged_meta = {
+            **c_meta,
+            "operator": row[15],
+            "doc_type": row_doc_type,
+            "doc_version": row_doc_version,
+            "captured_at": captured_str,
+            "source_key": source_key,
+            "embedding_model": row_emb_model,
+            "embedding_dim": row_emb_dim,
+        }
+        results.append(
+            {
                 "operator": row[15],
+                "chunk_id": chunk_id,
+                "document_id": document_id,
+                "chunk_index": chunk_index,
+                "content": content,
+                "similarity": similarity,
+                "source_key": source_key,
+                "source_title": source_title,
+                "source_url": source_url,
                 "doc_type": row_doc_type,
                 "doc_version": row_doc_version,
                 "captured_at": captured_str,
-                "source_key": source_key,
                 "embedding_model": row_emb_model,
                 "embedding_dim": row_emb_dim,
+                "doc_metadata": d_meta,
+                "metadata": merged_meta,
             }
-            results.append(
-                {
-                    "operator": row[15],
-                    "chunk_id": chunk_id,
-                    "document_id": document_id,
-                    "chunk_index": chunk_index,
-                    "content": content,
-                    "similarity": similarity,
-                    "source_key": source_key,
-                    "source_title": source_title,
-                    "source_url": source_url,
-                    "doc_type": row_doc_type,
-                    "doc_version": row_doc_version,
-                    "captured_at": captured_str,
-                    "embedding_model": row_emb_model,
-                    "embedding_dim": row_emb_dim,
-                    "doc_metadata": d_meta,
-                    "metadata": merged_meta,
-                }
-            )
+        )
 
     return results

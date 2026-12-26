@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SupportIQ evaluation metrics</title>
+<style>
+:root { color-scheme: light; font: 15px system-ui, sans-serif; color: #16263a;
+        background: #f1f5f9; }
+body { margin: 0; }
+main { max-width: 1200px; margin: auto; padding: clamp(14px, 3vw, 36px); }
+h1 { margin-bottom: .4rem; }
+p { line-height: 1.55; color: #40526b; }
+.chart { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+         gap: 16px; }
+.metric, .summary { background: #fff; border: 1px solid #d7e0ea; border-radius: 10px;
+                    padding: 16px; }
+.metric h2 { font-size: 1rem; margin: 0 0 12px; }
+.axis, .bar-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 4.65rem;
+                  align-items: center; gap: 6px; }
+.axis { color: #475569; font-size: .72rem; margin-bottom: 4px; }
+.ticks { display: flex; justify-content: space-between; }
+.bar-row { font: .75rem ui-monospace, monospace; padding: 2px 0; }
+.track { height: 12px; position: relative; border-right: 1px solid #d9e2ec;
+         background: repeating-linear-gradient(to right, #d9e2ec 0 1px,
+                     transparent 1px 25%); }
+.fill { display: block; height: 100%; border-radius: 0 3px 3px 0; }
+.bar-row:focus-visible { outline: 2px solid #2058a3; }
+.value { text-align: right; }
+.summary { margin-top: 20px; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+td a { color: #2058a3; }
+.hash { overflow-wrap: anywhere; }
+small { display: block; color: #475569; }
+</style>
+</head>
+<body><main>
+<h1>SupportIQ evaluation metrics</h1>
+<p>Each metric groups 1 saved runs on the same 0–100% scale. Hover over a row
+for counts and match its run ID to the table. Runs may cover different questions or
+use different citation rules. Mean fact coverage is the sum of per-answer coverage
+divided by the number of scored answers.</p>
+<div class="chart"><section class="metric"><h2>Hit@1</h2><div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="bar-row" tabindex="0" title="eval_20261226_143319_054419 | Hit@1 | 100.00% (7/7)" aria-label="eval_20261226_143319_054419 | Hit@1 | 100.00% (7/7)"><span>R1</span><span class="track"><span class="fill" style="width:100.000000%;background:hsl(137 55% 40%)"></span></span><span class="value">100.00%</span></div></section><section class="metric"><h2>Hit@3</h2><div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="bar-row" tabindex="0" title="eval_20261226_143319_054419 | Hit@3 | 100.00% (7/7)" aria-label="eval_20261226_143319_054419 | Hit@3 | 100.00% (7/7)"><span>R1</span><span class="track"><span class="fill" style="width:100.000000%;background:hsl(137 55% 40%)"></span></span><span class="value">100.00%</span></div></section><section class="metric"><h2>Unanswerable Abstention</h2><div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="bar-row" tabindex="0" title="eval_20261226_143319_054419 | Unanswerable Abstention | 100.00% (2/2)" aria-label="eval_20261226_143319_054419 | Unanswerable Abstention | 100.00% (2/2)"><span>R1</span><span class="track"><span class="fill" style="width:100.000000%;background:hsl(137 55% 40%)"></span></span><span class="value">100.00%</span></div></section><section class="metric"><h2>Citation Presence</h2><div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="bar-row" tabindex="0" title="eval_20261226_143319_054419 | Citation Presence | 100.00% (7/7)" aria-label="eval_20261226_143319_054419 | Citation Presence | 100.00% (7/7)"><span>R1</span><span class="track"><span class="fill" style="width:100.000000%;background:hsl(137 55% 40%)"></span></span><span class="value">100.00%</span></div></section><section class="metric"><h2>Numeric Grounding</h2><div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="bar-row" tabindex="0" title="eval_20261226_143319_054419 | Numeric Grounding | 85.71% (6/7)" aria-label="eval_20261226_143319_054419 | Numeric Grounding | 85.71% (6/7)"><span>R1</span><span class="track"><span class="fill" style="width:85.710000%;background:hsl(137 55% 40%)"></span></span><span class="value">85.71%</span></div></section><section class="metric"><h2>Mean Fact Coverage</h2><div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="bar-row" tabindex="0" title="eval_20261226_143319_054419 | Mean Fact Coverage | 66.67% (2/3)" aria-label="eval_20261226_143319_054419 | Mean Fact Coverage | 66.67% (2/3)"><span>R1</span><span class="track"><span class="fill" style="width:66.670000%;background:hsl(137 55% 40%)"></span></span><span class="value">66.67%</span></div></section><section class="metric"><h2>Reliability Passes</h2><div class="axis" aria-hidden="true"><span></span><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div><div class="bar-row" tabindex="0" title="eval_20261226_143319_054419 | Reliability Passes | 77.78% (7/9)" aria-label="eval_20261226_143319_054419 | Reliability Passes | 77.78% (7/9)"><span>R1</span><span class="track"><span class="fill" style="width:77.780000%;background:hsl(137 55% 40%)"></span></span><span class="value">77.78%</span></div></section></div>
+<section class="summary"><h2>Runs</h2>
+<table><thead><tr><th>Run</th><th>Timestamp (UTC)</th><th>Questions</th>
+<th>Prompt SHA-256</th><th>Model</th></tr></thead><tbody><tr><th scope="row">R1</th><td><a href="eval_20261226_143319_054419.json">2026-12-26T14:33:19.054419+00:00</a></td><td>9</td><td><code class="hash">7e4e9d35847bcf8f84aa5bc0cd47095d224dc95e3a9a3186b15a4a1e8f6f9b6c</code></td><td>gemini-3.5-flash-lite<small>Used: gemini-3.5-flash-lite (9)</small></td></tr></tbody></table>
+</section></main></body></html>

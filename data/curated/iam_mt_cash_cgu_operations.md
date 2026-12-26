@@ -2,7 +2,7 @@
 
 Source: https://www.mtcash.ma/cgu/3/
 Date de capture: 2026-12-24
-Version: draft-v1
+Version: v1
 
 ## ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH
 
@@ -20,12 +20,12 @@ Pour un retrait en espèces dans un point de vente agréé MT Cash, les frais d�
 
 Source: https://www.mtcash.ma/services-mtcash/
 
-Pour un transfert, l’article 8 des conditions du M-Wallet renvoie au catalogue tarifaire disponible dans le réseau MT Cash et sur son site. Ne pas appliquer les frais de retrait à un transfert. Barème chiffré des transferts [A VERIFIER - SOURCE OFFICIELLE].
+Pour un transfert, l’article 8 des conditions du M-Wallet renvoie au catalogue tarifaire disponible dans le réseau MT Cash et sur son site. Ne pas appliquer les frais de retrait à un transfert (le barème chiffré des transferts n’est pas détaillé dans cet extrait).
 
 Source: https://www.mtcash.ma/cgu/15/
 
 ## ARTICLE 6 - CODES ET SECURITE
 
-La convention MT Cash distingue l’identifiant, qui correspond au numéro de mobile, et le mot de passe personnel. Gardez vos codes confidentiels. En cas d’oubli du PIN, demandez assistance au service client MT Cash au 420 depuis un mobile IAM ou au 0801000420 depuis un autre mobile ou un fixe. Procédure de réinitialisation du PIN dans l’application [A VERIFIER - SOURCE OFFICIELLE].
+La convention MT Cash distingue l’identifiant, qui correspond au numéro de mobile, et le mot de passe personnel. Gardez vos codes confidentiels. En cas d’oubli du PIN, demandez assistance au service client MT Cash au 420 depuis un mobile IAM ou au 0801000420 depuis un autre mobile ou un fixe (la procédure de réinitialisation du PIN dans l’application n’est pas détaillée dans cet extrait).
 
 Source: https://www.mtcash.ma/contact/

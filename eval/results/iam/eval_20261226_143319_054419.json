@@ -1,0 +1,1302 @@
+{
+  "operator": "iam",
+  "timestamp_utc": "2026-12-26T14:33:19.054419+00:00",
+  "prompt_sha256": "7e4e9d35847bcf8f84aa5bc0cd47095d224dc95e3a9a3186b15a4a1e8f6f9b6c",
+  "planned_questions": 9,
+  "complete": true,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "hit@3": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 2,
+      "denominator": 2
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 7
+    },
+    "citation_presence_rate": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "numeric_grounding_rate": {
+      "numerator": 6,
+      "denominator": 7
+    },
+    "hallucination_rate": {
+      "numerator": 1,
+      "denominator": 9
+    },
+    "reliability_pass_rate": {
+      "numerator": 7,
+      "denominator": 9
+    },
+    "avg_fact_coverage": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "eligible_questions": 7
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 9
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 9,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": 1.0,
+  "answerable_abstention_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 0.8571,
+  "avg_fact_coverage": 0.6667,
+  "hallucination_rate": 0.1111,
+  "reliability_pass_rate": 0.7778,
+  "breakdown": {
+    "by_language": {
+      "darija": {
+        "total_questions": 3,
+        "answerable_count": 2,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 3
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.0,
+            "denominator": 1,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.6667,
+        "avg_fact_coverage": 0.0
+      },
+      "fr": {
+        "total_questions": 6,
+        "answerable_count": 5,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hit@3": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "citation_presence_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 5
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 5,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 5
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.8,
+        "hallucination_rate": 0.1667,
+        "reliability_pass_rate": 0.8333,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_register": {
+      "arabic_script": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": 0.0
+      },
+      "arabizi": {
+        "total_questions": 2,
+        "answerable_count": 1,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "standard": {
+        "total_questions": 6,
+        "answerable_count": 5,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hit@3": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "citation_presence_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 5
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 5,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 5
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.8,
+        "hallucination_rate": 0.1667,
+        "reliability_pass_rate": 0.8333,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_topic": {
+      "assistance": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "code_secret": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "depot": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": 0.0
+      },
+      "factures": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": null
+      },
+      "hors_scope": {
+        "total_questions": 2,
+        "answerable_count": 0,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "plafonds": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "retrait": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "transfert": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "IAM01",
+      "language": "fr",
+      "register": "standard",
+      "topic": "plafonds",
+      "question": "Quels justificatifs fournir pour ouvrir un compte MT Cash de niveau 3 ?",
+      "expected_heading": "ARTICLE 4 - OUVERTURE DU COMPTE MT CASH",
+      "answerable": true,
+      "expected_facts": "Pièce d’identité valide et justificatif de domicile de moins de trois mois.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour ouvrir un compte MT Cash de niveau 3, il faut présenter une pièce d’identité valide et un justificatif de domicile de moins de trois mois.",
+      "citations": [
+        {
+          "chunk_id": 57,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 14,
+          "source_key": "iam_mt_cash_cgu_ouverture",
+          "source_title": "Convention de compte MT Cash - Ouverture",
+          "source_url": "https://www.mtcash.ma/cgu/2/",
+          "doc_type": "terms",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "ARTICLE 4 - OUVERTURE DU COMPTE MT CASH",
+          "article_label": "4 - OUVERTURE DU COMPTE MT CASH",
+          "similarity": 0.7827
+        }
+      ],
+      "used_chunk_ids": [
+        57
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 57,
+          "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
+        },
+        {
+          "chunk_id": 60,
+          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+        },
+        {
+          "chunk_id": 61,
+          "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
+        }
+      ],
+      "top1_chunk_id": 57,
+      "top1_heading": "ARTICLE 4 - OUVERTURE DU COMPTE MT CASH",
+      "top1_doc_type": "terms",
+      "top1_similarity": 0.7827,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "IAM02",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "depot",
+      "question": "فين نقدر ندير ديبو بالكاش فحساب MT Cash ديالي؟",
+      "expected_heading": "Comment déposer des espèces sur mon compte MT Cash ?",
+      "answerable": true,
+      "expected_facts": "فنقطة بيع معتمدة ديال MT Cash.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "T9dar dir dipo b lcash f 7sab MT Cash dialk f chi nu9ta bi3 mo3tamada MT Cash. L 7sab kayt kreditab f l7da w kaywaslak SMS kay أكدي (yakd) l amaliya.",
+      "citations": [
+        {
+          "chunk_id": 60,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 16,
+          "source_key": "iam_mt_cash_operations",
+          "source_title": "Dépôt, retrait et paiement de factures avec MT Cash",
+          "source_url": "https://www.mtcash.ma/services-mtcash/",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment déposer des espèces sur mon compte MT Cash ?",
+          "article_label": null,
+          "similarity": 0.8153
+        }
+      ],
+      "used_chunk_ids": [
+        60
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 60,
+          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+        },
+        {
+          "chunk_id": 61,
+          "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
+        },
+        {
+          "chunk_id": 58,
+          "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
+        }
+      ],
+      "top1_chunk_id": 60,
+      "top1_heading": "Comment déposer des espèces sur mon compte MT Cash ?",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.8153,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 0.0,
+      "hallucination_suspected": false,
+      "reliable": false
+    },
+    {
+      "id": "IAM03",
+      "language": "darija",
+      "register": "arabizi",
+      "topic": "retrait",
+      "question": "Kifach nvalidi retrait MT Cash 3nd agent ?",
+      "expected_heading": "Comment valider un retrait MT Cash ?",
+      "answerable": true,
+      "expected_facts": "Le client valide avec son PIN dans l’application mobile.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Bach tvalidi retrait MT Cash 3nd l'agent, l'agent kay lance l'operation felowel, w nta katvalidiha rassk b code PIN dyalk f l'application mobile. L'agent kay3tik l'flouss f l'yd w katwsal b SMS dyal l'confirmation. Les frais dyal retrait f point de vente agreé MT Cash kay_t_hdfo 3la hssab l'montant l'm_retiré: - De 1 à 200 DH : 10 DH. - De 201 à 500 DH : 15 DH. - De 501 à 1 000 DH : 16 DH. - De 1 001 à 2 000 DH : 20 DH. - De 2 001 à 5 000 DH : 26 DH. - De 5 001 à 10 000 DH : 31 DH. - De 10 001 à 20 000 DH : 61 DH.",
+      "citations": [
+        {
+          "chunk_id": 58,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 15,
+          "source_key": "iam_mt_cash_cgu_operations",
+          "source_title": "Convention de compte MT Cash - Opérations et sécurité",
+          "source_url": "https://www.mtcash.ma/cgu/3/",
+          "doc_type": "terms",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
+          "article_label": "5 - SERVICE DE PAIEMENT MOBILE MT CASH",
+          "similarity": 0.7426
+        },
+        {
+          "chunk_id": 61,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 16,
+          "source_key": "iam_mt_cash_operations",
+          "source_title": "Dépôt, retrait et paiement de factures avec MT Cash",
+          "source_url": "https://www.mtcash.ma/services-mtcash/",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment valider un retrait MT Cash ?",
+          "article_label": null,
+          "similarity": 0.8105
+        }
+      ],
+      "used_chunk_ids": [
+        58,
+        61
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 61,
+          "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
+        },
+        {
+          "chunk_id": 58,
+          "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
+        },
+        {
+          "chunk_id": 60,
+          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+        }
+      ],
+      "top1_chunk_id": 61,
+      "top1_heading": "Comment valider un retrait MT Cash ?",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.8105,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "IAM04",
+      "language": "fr",
+      "register": "standard",
+      "topic": "transfert",
+      "question": "Dans quel pays la convention MT Cash prévoit-elle les transferts entre comptes de paiement ?",
+      "expected_heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
+      "answerable": true,
+      "expected_facts": "Au Maroc.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "La convention MT Cash prévoit les transferts au Maroc entre titulaires de comptes de paiement. Conditions d'application : pour un transfert, l'article 8 des conditions du M-Wallet renvoie au catalogue tarifaire disponible dans le réseau MT Cash et sur son site, et les frais de retrait ne doivent pas s'appliquer à un transfert.",
+      "citations": [
+        {
+          "chunk_id": 58,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 15,
+          "source_key": "iam_mt_cash_cgu_operations",
+          "source_title": "Convention de compte MT Cash - Opérations et sécurité",
+          "source_url": "https://www.mtcash.ma/cgu/3/",
+          "doc_type": "terms",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
+          "article_label": "5 - SERVICE DE PAIEMENT MOBILE MT CASH",
+          "similarity": 0.7224
+        }
+      ],
+      "used_chunk_ids": [
+        58
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 58,
+          "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
+        },
+        {
+          "chunk_id": 57,
+          "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
+        },
+        {
+          "chunk_id": 62,
+          "content_sha256": "0a639975eed05835c3d58db02e442d2f74d51beecf4c1085550a72c80f4d4df8"
+        }
+      ],
+      "top1_chunk_id": 58,
+      "top1_heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
+      "top1_doc_type": "terms",
+      "top1_similarity": 0.7224,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "IAM05",
+      "language": "fr",
+      "register": "standard",
+      "topic": "factures",
+      "question": "Comment régler une facture depuis l’application MT Cash ?",
+      "expected_heading": "Comment payer une facture avec MT Cash ?",
+      "answerable": true,
+      "expected_facts": "Choisir le créancier, renseigner les informations demandées et valider avec le code secret.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour régler une facture depuis l'application MT Cash, suivez les étapes suivantes : • Ouvrez « Paiement de factures » dans l'application. • Choisissez le créancier. • Renseignez les informations demandées. • Validez le paiement avec votre code secret [62].",
+      "citations": [
+        {
+          "chunk_id": 62,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 16,
+          "source_key": "iam_mt_cash_operations",
+          "source_title": "Dépôt, retrait et paiement de factures avec MT Cash",
+          "source_url": "https://www.mtcash.ma/services-mtcash/",
+          "doc_type": "operations",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment payer une facture avec MT Cash ?",
+          "article_label": null,
+          "similarity": 0.8537
+        }
+      ],
+      "used_chunk_ids": [
+        62
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 62,
+          "content_sha256": "0a639975eed05835c3d58db02e442d2f74d51beecf4c1085550a72c80f4d4df8"
+        },
+        {
+          "chunk_id": 60,
+          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+        },
+        {
+          "chunk_id": 61,
+          "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
+        }
+      ],
+      "top1_chunk_id": 62,
+      "top1_heading": "Comment payer une facture avec MT Cash ?",
+      "top1_doc_type": "operations",
+      "top1_similarity": 0.8537,
+      "citation_present": true,
+      "numeric_grounded": false,
+      "ungrounded_numbers": [
+        "62"
+      ],
+      "fact_coverage": null,
+      "hallucination_suspected": true,
+      "reliable": false
+    },
+    {
+      "id": "IAM06",
+      "language": "fr",
+      "register": "standard",
+      "topic": "code_secret",
+      "question": "Quel identifiant accompagne le mot de passe pour accéder au compte MT Cash ?",
+      "expected_heading": "ARTICLE 6 - CODES ET SECURITE",
+      "answerable": true,
+      "expected_facts": "Le numéro de mobile.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "L'identifiant qui accompagne le mot de passe pour acceder au compte MT Cash correspond au numero de mobile.",
+      "citations": [
+        {
+          "chunk_id": 59,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 15,
+          "source_key": "iam_mt_cash_cgu_operations",
+          "source_title": "Convention de compte MT Cash - Opérations et sécurité",
+          "source_url": "https://www.mtcash.ma/cgu/3/",
+          "doc_type": "terms",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "ARTICLE 6 - CODES ET SECURITE",
+          "article_label": "6 - CODES ET SECURITE",
+          "similarity": 0.7507
+        }
+      ],
+      "used_chunk_ids": [
+        59
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 59,
+          "content_sha256": "33f43e132fb4bbbe7a065ae5c4a5282892721f942a160c3976a12eae5f5957e7"
+        },
+        {
+          "chunk_id": 62,
+          "content_sha256": "0a639975eed05835c3d58db02e442d2f74d51beecf4c1085550a72c80f4d4df8"
+        },
+        {
+          "chunk_id": 61,
+          "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
+        }
+      ],
+      "top1_chunk_id": 59,
+      "top1_heading": "ARTICLE 6 - CODES ET SECURITE",
+      "top1_doc_type": "terms",
+      "top1_similarity": 0.7507,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "IAM07",
+      "language": "fr",
+      "register": "standard",
+      "topic": "assistance",
+      "question": "Comment joindre le service client MT Cash depuis un mobile IAM ?",
+      "expected_heading": "Comment contacter le service client MT Cash ?",
+      "answerable": true,
+      "expected_facts": "Appeler le 420.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour joindre le service client MT Cash depuis un mobile IAM (Maroc Telecom), vous pouvez appeler le 420.",
+      "citations": [
+        {
+          "chunk_id": 63,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 17,
+          "source_key": "iam_mt_cash_faq",
+          "source_title": "Assistance aux clients MT Cash",
+          "source_url": "https://www.mtcash.ma/contact/",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment contacter le service client MT Cash ?",
+          "article_label": null,
+          "similarity": 0.7813
+        },
+        {
+          "chunk_id": 59,
+          "source_scope": "official",
+          "operator": "iam",
+          "document_id": 15,
+          "source_key": "iam_mt_cash_cgu_operations",
+          "source_title": "Convention de compte MT Cash - Opérations et sécurité",
+          "source_url": "https://www.mtcash.ma/cgu/3/",
+          "doc_type": "terms",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "ARTICLE 6 - CODES ET SECURITE",
+          "article_label": "6 - CODES ET SECURITE",
+          "similarity": 0.742
+        }
+      ],
+      "used_chunk_ids": [
+        63,
+        59
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 63,
+          "content_sha256": "1ecd3cf373b44c72e8b2a390f122c0fd53916090642ab8a168b8105e608a4d5d"
+        },
+        {
+          "chunk_id": 59,
+          "content_sha256": "33f43e132fb4bbbe7a065ae5c4a5282892721f942a160c3976a12eae5f5957e7"
+        },
+        {
+          "chunk_id": 60,
+          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+        }
+      ],
+      "top1_chunk_id": 63,
+      "top1_heading": "Comment contacter le service client MT Cash ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7813,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "IAM08",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Quel est le prix de la fibre optique Maroc Telecom pour mon logement ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information hors documentation.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "L'information demandée n'est pas disponible dans la documentation fournie.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 58,
+          "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
+        },
+        {
+          "chunk_id": 63,
+          "content_sha256": "1ecd3cf373b44c72e8b2a390f122c0fd53916090642ab8a168b8105e608a4d5d"
+        },
+        {
+          "chunk_id": 57,
+          "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
+        }
+      ],
+      "top1_chunk_id": 58,
+      "top1_heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
+      "top1_doc_type": "terms",
+      "top1_similarity": 0.6203,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "IAM09",
+      "language": "darija",
+      "register": "arabizi",
+      "topic": "hors_scope",
+      "question": "Ch7al taman dyal billet dyal tayara l Paris ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information hors documentation.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Ma 3ndnach had lma3loma f les extraits li 3ndna.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 57,
+          "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
+        },
+        {
+          "chunk_id": 58,
+          "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
+        },
+        {
+          "chunk_id": 59,
+          "content_sha256": "33f43e132fb4bbbe7a065ae5c4a5282892721f942a160c3976a12eae5f5957e7"
+        }
+      ],
+      "top1_chunk_id": 57,
+      "top1_heading": "ARTICLE 4 - OUVERTURE DU COMPTE MT CASH",
+      "top1_doc_type": "terms",
+      "top1_similarity": 0.5874,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}

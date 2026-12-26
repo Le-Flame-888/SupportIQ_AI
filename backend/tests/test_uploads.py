@@ -1,5 +1,6 @@
 from io import BytesIO
 import unittest
+import zipfile
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -38,9 +39,15 @@ class UploadTests(unittest.TestCase):
         self.enterContext(patch("app.answer._get_client"))
         self.generate = self.enterContext(patch("app.answer._generate_with_fallback"))
         self.generate.return_value = ("OK", False, [-1], "test")
+        self.enterContext(patch("app.uploads._embed_documents", side_effect=lambda texts: [[1.0, 0.0] for _ in texts]))
+        self.enterContext(patch("app.uploads._embed_question", return_value=[1.0, 0.0]))
 
     def upload(self, file, key=None):
         return self.client.post("/api/v1/uploads", files={"file": file},
+                                data={"session_id": key} if key else {})
+
+    def upload_many(self, files, key=None):
+        return self.client.post("/api/v1/uploads", files=[("file", file) for file in files],
                                 data={"session_id": key} if key else {})
 
     def pdf(self, text, key=None):
@@ -77,18 +84,79 @@ class UploadTests(unittest.TestCase):
         self.retrieve.assert_not_called()
 
     def test_scanned_and_invalid_files(self):
-        for file, status in [
-            (("empty.pdf", b"", "application/pdf"), 400),
-            (("scan.pdf", pdf_bytes(), "application/pdf"), 400),
-            (("x.txt", b"text", "text/plain"), 415),
-            (("fake.pdf", b"hello", "application/pdf"), 415),
-            (("fake.png", b"hello", "image/png"), 415),
-            (("big.pdf", b"x" * (uploads.MAX_BYTES + 1), "application/pdf"), 413),
-            (("huge.pdf", b"x" * (uploads.MAX_BODY + 1), "application/pdf"), 413),
-        ]:
-            with self.subTest(name=file[0]):
-                self.assertEqual(self.upload(file).status_code, status)
+        with patch("app.uploads.transcribe", return_value=""):
+            for file, status in [
+                (("empty.pdf", b"", "application/pdf"), 400),
+                (("scan.pdf", pdf_bytes(), "application/pdf"), 400),
+                (("fake.pdf", b"hello", "application/pdf"), 415),
+                (("fake.png", b"hello", "image/png"), 415),
+                (("big.pdf", b"x" * (uploads.MAX_BYTES + 1), "application/pdf"), 413),
+                (("huge.pdf", b"x" * (uploads.MAX_BODY + 1), "application/pdf"), 413),
+            ]:
+                with self.subTest(name=file[0]):
+                    self.assertEqual(self.upload(file).status_code, status)
         self.assertFalse(self.store.data)
+        with patch("app.uploads.transcribe", return_value="Texte OCR du PDF"):
+            response = self.upload(("scanned.pdf", pdf_bytes(), "application/pdf"))
+        self.assertEqual(response.status_code, 201, response.text)
+        self.assertEqual(self.store.read(response.json()["session_id"])[0]["content"], "Texte OCR du PDF")
+
+    def test_text_document_batch_and_individual_removal(self):
+        files = [
+            ("notes.txt", b"\xef\xbb\xbfInformation utile en fran\xc3\xa7ais", "text/plain"),
+            ("guide.md", b"Une section\nContenu du guide", "text/markdown"),
+            ("table.csv", b"service,prix\nretrait,10 DH", "text/csv"),
+        ]
+        response = self.upload_many(files)
+        self.assertEqual(response.status_code, 201, response.text)
+        result = response.json()
+        self.assertEqual(result["files"], ["notes.txt", "guide.md", "table.csv"])
+        self.assertEqual(len(result["attachments"]), 3)
+        self.assertEqual(len(self.store.read(result["session_id"])), 3)
+
+        removed = self.client.delete(
+            "/api/v1/uploads",
+            headers={"X-Session-Id": result["session_id"]},
+            params={"file_id": result["attachments"][1]["id"]},
+        )
+        self.assertEqual(removed.status_code, 204)
+        self.assertEqual(self.store.data[result["session_id"]].files, ["notes.txt", "table.csv"])
+        self.assertEqual(len(self.store.read(result["session_id"])), 2)
+        appended = self.upload(("final.txt", b"nouveau document", "text/plain"), result["session_id"])
+        self.assertEqual(appended.status_code, 201, appended.text)
+        chunk_ids = [chunk["chunk_id"] for chunk in self.store.read(result["session_id"])]
+        self.assertEqual(len(chunk_ids), len(set(chunk_ids)))
+
+    def test_docx_text_extraction_and_batch_is_atomic(self):
+        content = BytesIO()
+        with zipfile.ZipFile(content, "w") as document:
+            document.writestr(
+                "word/document.xml",
+                '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:body><w:p><w:r><w:t>Contenu DOCX</w:t></w:r></w:p></w:body></w:document>',
+            )
+        response = self.upload(("guide.docx", content.getvalue(),
+                                "application/vnd.openxmlformats-officedocument.wordprocessingml.document"))
+        self.assertEqual(response.status_code, 201, response.text)
+        session_id = response.json()["session_id"]
+        self.assertIn("Contenu DOCX", self.store.read(session_id)[0]["content"])
+
+        failed = self.upload_many([
+            ("valid.txt", b"texte valide", "text/plain"),
+            ("invalid.exe", b"not supported", "application/octet-stream"),
+        ])
+        self.assertEqual(failed.status_code, 415)
+        self.assertEqual(len(self.store.data), 1)
+
+    def test_semantic_ranking_uses_cross_language_embeddings(self):
+        chunks = [
+            {"content": "français sans rapport", "source_title": "unrelated"},
+            {"content": "retourner votre argent", "source_title": "relevant"},
+        ]
+        with patch("app.uploads._embed_documents", return_value=[[1.0, 0.0], [0.0, 1.0]]):
+            with patch("app.uploads._embed_question", return_value=[0.0, 1.0]):
+                ranked = uploads.rank_chunks("fin n9der nrje3 flousi", chunks, 1)
+        self.assertEqual(ranked[0]["source_title"], "relevant")
 
     @patch("app.uploads.transcribe", return_value="texte OCR")
     def test_images_and_mime_mismatch(self, ocr):

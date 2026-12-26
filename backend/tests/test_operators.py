@@ -51,15 +51,46 @@ class OperatorTests(unittest.TestCase):
         for scope in ("orange", "inwi", "iam", None, "all"):
             with self.subTest(scope=scope):
                 retrieve_chunks("test", **({} if scope == "orange" else {"operator": scope}))
-                sql, params = execute.call_args.args
-                self.assertIn("d.operator = c.operator", sql)
-                if scope in (None, "all"):
-                    self.assertNotIn("operator", params)
-                    self.assertNotIn("%(operator)s", sql)
+                if scope == "all":
+                    calls = execute.call_args_list[-3:]
+                    self.assertEqual([call.args[1]["operator"] for call in calls],
+                                     ["orange", "inwi", "iam"])
+                    for call in calls:
+                        sql, params = call.args
+                        self.assertIn("d.operator = c.operator", sql)
+                        self.assertIn("c.operator = %(operator)s", sql)
+                        self.assertLess(sql.index("c.operator = %(operator)s"), sql.index("<=>"))
+                        self.assertIn("AS MATERIALIZED", sql)
                 else:
-                    self.assertEqual(params["operator"], scope)
-                    self.assertLess(sql.index("c.operator = %(operator)s"), sql.index("<=>"))
-                    self.assertIn("AS MATERIALIZED", sql)
+                    sql, params = execute.call_args.args
+                    self.assertIn("d.operator = c.operator", sql)
+                    if scope is None:
+                        self.assertNotIn("operator", params)
+                        self.assertNotIn("%(operator)s", sql)
+                    else:
+                        self.assertEqual(params["operator"], scope)
+                        self.assertLess(sql.index("c.operator = %(operator)s"), sql.index("<=>"))
+                        self.assertIn("AS MATERIALIZED", sql)
+
+    @patch("app.retrieve.embed_query", return_value=[1.0])
+    @patch("app.retrieve.get_connection")
+    def test_all_operators_balances_top_k(self, connect, embed):
+        execute = connect.return_value.__enter__.return_value.execute
+
+        def row(chunk_id, operator, similarity):
+            return (
+                chunk_id, 1, 0, "content", "model", 768, {}, "source", operator,
+                None, "faq", "v1", None, {}, similarity, operator,
+            )
+
+        execute.return_value.fetchall.side_effect = [
+            [row(1, "orange", .99), row(2, "orange", .98)],
+            [row(3, "inwi", .80)],
+            [row(4, "iam", .72)],
+        ]
+        results = retrieve_chunks("compare", operator="all", top_k=3)
+        self.assertEqual([result["operator"] for result in results], ["orange", "inwi", "iam"])
+        self.assertEqual(len(results), 3)
 
     @patch("app.retrieve.embed_query")
     def test_unknown_operator_rejected_before_embedding(self, embed):

@@ -1,0 +1,1272 @@
+{
+  "operator": "inwi",
+  "timestamp_utc": "2026-12-26T14:32:49.897907+00:00",
+  "prompt_sha256": "7e4e9d35847bcf8f84aa5bc0cd47095d224dc95e3a9a3186b15a4a1e8f6f9b6c",
+  "planned_questions": 9,
+  "complete": true,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "hit@3": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 2,
+      "denominator": 2
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 7
+    },
+    "citation_presence_rate": {
+      "numerator": 7,
+      "denominator": 7
+    },
+    "numeric_grounding_rate": {
+      "numerator": 5,
+      "denominator": 7
+    },
+    "hallucination_rate": {
+      "numerator": 2,
+      "denominator": 9
+    },
+    "reliability_pass_rate": {
+      "numerator": 7,
+      "denominator": 9
+    },
+    "avg_fact_coverage": {
+      "numerator": 2.0,
+      "denominator": 3,
+      "eligible_questions": 7
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 9
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 9,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": 1.0,
+  "answerable_abstention_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 0.7143,
+  "avg_fact_coverage": 0.6667,
+  "hallucination_rate": 0.2222,
+  "reliability_pass_rate": 0.7778,
+  "breakdown": {
+    "by_language": {
+      "darija": {
+        "total_questions": 3,
+        "answerable_count": 2,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 3
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 3
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.0,
+            "denominator": 1,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.5,
+        "hallucination_rate": 0.3333,
+        "reliability_pass_rate": 0.6667,
+        "avg_fact_coverage": 0.0
+      },
+      "fr": {
+        "total_questions": 6,
+        "answerable_count": 5,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hit@3": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "citation_presence_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 5
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 5,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 5
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.8,
+        "hallucination_rate": 0.1667,
+        "reliability_pass_rate": 0.8333,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_register": {
+      "arabic_script": {
+        "total_questions": 2,
+        "answerable_count": 1,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "arabizi": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": 0.0
+      },
+      "standard": {
+        "total_questions": 6,
+        "answerable_count": 5,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "hit@3": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "citation_presence_rate": {
+            "numerator": 5,
+            "denominator": 5
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 5
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 5,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 5
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.8,
+        "hallucination_rate": 0.1667,
+        "reliability_pass_rate": 0.8333,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_topic": {
+      "assistance": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "code_secret": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": null
+      },
+      "depot": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "factures": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "hors_scope": {
+        "total_questions": 2,
+        "answerable_count": 0,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "plafonds": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "retrait": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "transfert": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 0.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 0.0,
+        "hallucination_rate": 1.0,
+        "reliability_pass_rate": 0.0,
+        "avg_fact_coverage": 0.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "INWI01",
+      "language": "fr",
+      "register": "standard",
+      "topic": "plafonds",
+      "question": "Puis-je demander le plafond de 4 000 DH depuis l’application inwi money ?",
+      "expected_heading": "Comment augmenter mon plafond inwi money ?",
+      "answerable": true,
+      "expected_facts": "Oui, dans l’application inwi money.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Oui, tu peux demander le plafond de 4 000 DH depuis l'application inwi money en fournissant une pièce d'identité. Pour cela, voici les étapes et contraintes applicables : - Sélectionner « Augmentation du plafond du compte » dans le menu de l'application.",
+      "citations": [
+        {
+          "chunk_id": 50,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "Assistance inwi money",
+          "source_url": "https://inwimoney.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment augmenter mon plafond inwi money ?",
+          "article_label": null,
+          "similarity": 0.8092
+        }
+      ],
+      "used_chunk_ids": [
+        50
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 50,
+          "content_sha256": "bde80ce39c8572b5a45f724527c9b4c031dca3ca47a75a464275d089fb827ae1"
+        },
+        {
+          "chunk_id": 51,
+          "content_sha256": "05a9db12c3755b58536dbc56457d6856610e2c03c7d0bed38bae0d8bd8ec1992"
+        },
+        {
+          "chunk_id": 52,
+          "content_sha256": "3039a936263d3330923e03dd840f9f683007daa34027be5bd9de43abdfadabe8"
+        }
+      ],
+      "top1_chunk_id": 50,
+      "top1_heading": "Comment augmenter mon plafond inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8092,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI02",
+      "language": "fr",
+      "register": "standard",
+      "topic": "depot",
+      "question": "Comment calculer le montant que je peux encore déposer chez un agent inwi money ?",
+      "expected_heading": "Comment déposer des espèces sur mon compte inwi money ?",
+      "answerable": true,
+      "expected_facts": "Plafond du compte moins le solde actuel.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Le montant que tu peux encore deposer correspond au plafond de ton compte moins ton solde actuel.",
+      "citations": [
+        {
+          "chunk_id": 51,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "Assistance inwi money",
+          "source_url": "https://inwimoney.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment déposer des espèces sur mon compte inwi money ?",
+          "article_label": null,
+          "similarity": 0.7927
+        }
+      ],
+      "used_chunk_ids": [
+        51
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 51,
+          "content_sha256": "05a9db12c3755b58536dbc56457d6856610e2c03c7d0bed38bae0d8bd8ec1992"
+        },
+        {
+          "chunk_id": 50,
+          "content_sha256": "bde80ce39c8572b5a45f724527c9b4c031dca3ca47a75a464275d089fb827ae1"
+        },
+        {
+          "chunk_id": 52,
+          "content_sha256": "3039a936263d3330923e03dd840f9f683007daa34027be5bd9de43abdfadabe8"
+        }
+      ],
+      "top1_chunk_id": 51,
+      "top1_heading": "Comment déposer des espèces sur mon compte inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7927,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI03",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "retrait",
+      "question": "فين نقدر نسحب فلوسي من inwi money؟",
+      "expected_heading": "Où retirer mon argent inwi money ?",
+      "answerable": true,
+      "expected_facts": "عند وكيل inwi money أو فوكالة inwi أو فشباك بنكي شريك.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "يمكنك سحب الأموال الخاصة بك من inwi money لدى وكيل inwi money، أو في وكالة inwi، أو من خلال شباك أوتوماتيكي بنكي شريك، ويؤكد رسالة قصيرة (SMS) عملية السحب.\n\nتعتمد رسوم السحب بالدرهم احتسابا لجميع الرسوم (DH TTC) عند وكيل أو في وكالة على المبلغ المسحب:\n- من 1 إلى 500 درهم: 8 دراهم.\n- من 501 إلى 1 000 درهم: 16 درهما.\n- من 1 001 إلى 5 000 درهم: 24 درهما.\n- من 5 001 إلى 10 000 درهم: 30 درهما.\n- من 10 001 إلى 20 000 درهم: 60 درهما.\n\nتختلف رسوم السحب بالدرهم احتسابا لجميع الرسوم (DH TTC) في الشباك الأوتوماتيكي البنكي الشريك:\n- من 100 إلى 200 درهم: 10 دراهم.\n- من 300 إلى 1 000 درهم: 15 درهما.\n- من 1 100 إلى 2 000 درهم: 20 درهما.",
+      "citations": [
+        {
+          "chunk_id": 52,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "Assistance inwi money",
+          "source_url": "https://inwimoney.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Où retirer mon argent inwi money ?",
+          "article_label": null,
+          "similarity": 0.7807
+        }
+      ],
+      "used_chunk_ids": [
+        52
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 52,
+          "content_sha256": "3039a936263d3330923e03dd840f9f683007daa34027be5bd9de43abdfadabe8"
+        },
+        {
+          "chunk_id": 51,
+          "content_sha256": "05a9db12c3755b58536dbc56457d6856610e2c03c7d0bed38bae0d8bd8ec1992"
+        },
+        {
+          "chunk_id": 56,
+          "content_sha256": "a4c87d78bc98812666624dee5b8c02ba0cf7f8f973c288e1320b3da28f0b3ce5"
+        }
+      ],
+      "top1_chunk_id": 52,
+      "top1_heading": "Où retirer mon argent inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7807,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI04",
+      "language": "darija",
+      "register": "arabizi",
+      "topic": "transfert",
+      "question": "Ila scanit QR code dyal li ghadi nsift lih flous b inwi money, ach kayt3mer automatiquement ?",
+      "expected_heading": "Comment recevoir un transfert mobile inwi money ?",
+      "answerable": true,
+      "expected_facts": "Le numéro de téléphone du bénéficiaire.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "ila scaniti QR code dyal chi wahd b inwi money, kay t-renseigner (kayt3mer) automatiquement nemra dyal sifoun (le numéro de téléphone) dyal l-moustafid (bénéficiaire). Dakchi kaytcreditra direct f l-compte dyal l-moustafid [53].",
+      "citations": [
+        {
+          "chunk_id": 53,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "Assistance inwi money",
+          "source_url": "https://inwimoney.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment recevoir un transfert mobile inwi money ?",
+          "article_label": null,
+          "similarity": 0.7964
+        }
+      ],
+      "used_chunk_ids": [
+        53
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 53,
+          "content_sha256": "d6b8972acf0c87e2ff421f60a60bc9dda4e9b58bc67662a6ae84a2c4bfe4453d"
+        },
+        {
+          "chunk_id": 54,
+          "content_sha256": "3b015866404747e9927c50ec5e1ba1037f1314cdd3a08d63c8d4db1d957ac53e"
+        },
+        {
+          "chunk_id": 55,
+          "content_sha256": "5ad192384623de70b0344a7b6029318063a6457ef23f47d4256c2978bc20fd4b"
+        }
+      ],
+      "top1_chunk_id": 53,
+      "top1_heading": "Comment recevoir un transfert mobile inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7964,
+      "citation_present": true,
+      "numeric_grounded": false,
+      "ungrounded_numbers": [
+        "53"
+      ],
+      "fact_coverage": 0.0,
+      "hallucination_suspected": true,
+      "reliable": false
+    },
+    {
+      "id": "INWI05",
+      "language": "fr",
+      "register": "standard",
+      "topic": "factures",
+      "question": "Quelles références sont acceptées pour payer une facture d’eau chez inwi money ?",
+      "expected_heading": "Quelle référence fournir pour une facture d’eau ou d’électricité ?",
+      "answerable": true,
+      "expected_facts": "Numéro de contrat, de facture ou de police.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour payer une facture d’eau chez inwi money, vous pouvez présenter le numéro de contrat, le numéro de facture ou le numéro de police.",
+      "citations": [
+        {
+          "chunk_id": 54,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "Assistance inwi money",
+          "source_url": "https://inwimoney.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Quelle référence fournir pour une facture d’eau ou d’électricité ?",
+          "article_label": null,
+          "similarity": 0.8571
+        }
+      ],
+      "used_chunk_ids": [
+        54
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 54,
+          "content_sha256": "3b015866404747e9927c50ec5e1ba1037f1314cdd3a08d63c8d4db1d957ac53e"
+        },
+        {
+          "chunk_id": 52,
+          "content_sha256": "3039a936263d3330923e03dd840f9f683007daa34027be5bd9de43abdfadabe8"
+        },
+        {
+          "chunk_id": 56,
+          "content_sha256": "a4c87d78bc98812666624dee5b8c02ba0cf7f8f973c288e1320b3da28f0b3ce5"
+        }
+      ],
+      "top1_chunk_id": 54,
+      "top1_heading": "Quelle référence fournir pour une facture d’eau ou d’électricité ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8571,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI06",
+      "language": "fr",
+      "register": "standard",
+      "topic": "code_secret",
+      "question": "Un conseiller inwi money peut-il me demander de lui communiquer mon PIN ?",
+      "expected_heading": "Comment protéger ou réinitialiser mon code PIN inwi money ?",
+      "answerable": true,
+      "expected_facts": "Ne communiquer le PIN à personne, même à un conseiller.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Non, un conseiller inwi money ne peut pas vous demander de lui communiquer votre PIN. Le code PIN inwi money est strictement confidentiel et ne doit être communiqué à personne, même à un interlocuteur qui se présente comme un conseiller [chunk_id=55].",
+      "citations": [
+        {
+          "chunk_id": 55,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "Assistance inwi money",
+          "source_url": "https://inwimoney.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment protéger ou réinitialiser mon code PIN inwi money ?",
+          "article_label": null,
+          "similarity": 0.8038
+        }
+      ],
+      "used_chunk_ids": [
+        55
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 55,
+          "content_sha256": "5ad192384623de70b0344a7b6029318063a6457ef23f47d4256c2978bc20fd4b"
+        },
+        {
+          "chunk_id": 56,
+          "content_sha256": "a4c87d78bc98812666624dee5b8c02ba0cf7f8f973c288e1320b3da28f0b3ce5"
+        },
+        {
+          "chunk_id": 52,
+          "content_sha256": "3039a936263d3330923e03dd840f9f683007daa34027be5bd9de43abdfadabe8"
+        }
+      ],
+      "top1_chunk_id": 55,
+      "top1_heading": "Comment protéger ou réinitialiser mon code PIN inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8038,
+      "citation_present": true,
+      "numeric_grounded": false,
+      "ungrounded_numbers": [
+        "55"
+      ],
+      "fact_coverage": null,
+      "hallucination_suspected": true,
+      "reliable": false
+    },
+    {
+      "id": "INWI07",
+      "language": "fr",
+      "register": "standard",
+      "topic": "assistance",
+      "question": "Quel numéro appeler depuis un mobile inwi pour joindre le support inwi money ?",
+      "expected_heading": "Comment joindre l’assistance inwi money ?",
+      "answerable": true,
+      "expected_facts": "430 depuis un mobile inwi.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour joindre l'assistance inwi money depuis un mobile inwi, composez le 430.",
+      "citations": [
+        {
+          "chunk_id": 56,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "Assistance inwi money",
+          "source_url": "https://inwimoney.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v1",
+          "captured_at": "2026-12-24",
+          "heading": "Comment joindre l’assistance inwi money ?",
+          "article_label": null,
+          "similarity": 0.8041
+        }
+      ],
+      "used_chunk_ids": [
+        56
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 56,
+          "content_sha256": "a4c87d78bc98812666624dee5b8c02ba0cf7f8f973c288e1320b3da28f0b3ce5"
+        },
+        {
+          "chunk_id": 55,
+          "content_sha256": "5ad192384623de70b0344a7b6029318063a6457ef23f47d4256c2978bc20fd4b"
+        },
+        {
+          "chunk_id": 53,
+          "content_sha256": "d6b8972acf0c87e2ff421f60a60bc9dda4e9b58bc67662a6ae84a2c4bfe4453d"
+        }
+      ],
+      "top1_chunk_id": 56,
+      "top1_heading": "Comment joindre l’assistance inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8041,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI08",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Quel est le taux du crédit immobilier proposé par inwi money ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information hors documentation.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "L'information demandée n'est pas disponible dans la documentation fournie.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 52,
+          "content_sha256": "3039a936263d3330923e03dd840f9f683007daa34027be5bd9de43abdfadabe8"
+        },
+        {
+          "chunk_id": 56,
+          "content_sha256": "a4c87d78bc98812666624dee5b8c02ba0cf7f8f973c288e1320b3da28f0b3ce5"
+        },
+        {
+          "chunk_id": 54,
+          "content_sha256": "3b015866404747e9927c50ec5e1ba1037f1314cdd3a08d63c8d4db1d957ac53e"
+        }
+      ],
+      "top1_chunk_id": 52,
+      "top1_heading": "Où retirer mon argent inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.6573,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI09",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "hors_scope",
+      "question": "شنو هو الطقس غدا فكازا؟",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information hors documentation.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "هذه المعلومة غير متوفرة في الوثائق المقدمة.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 51,
+          "content_sha256": "05a9db12c3755b58536dbc56457d6856610e2c03c7d0bed38bae0d8bd8ec1992"
+        },
+        {
+          "chunk_id": 52,
+          "content_sha256": "3039a936263d3330923e03dd840f9f683007daa34027be5bd9de43abdfadabe8"
+        },
+        {
+          "chunk_id": 50,
+          "content_sha256": "bde80ce39c8572b5a45f724527c9b4c031dca3ca47a75a464275d089fb827ae1"
+        }
+      ],
+      "top1_chunk_id": 51,
+      "top1_heading": "Comment déposer des espèces sur mon compte inwi money ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.5155,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}
