@@ -1366,7 +1366,6 @@
   50% { opacity: 0; }
 }
 
-<<<<<<< HEAD
 .operator-status {
   padding: 6px 10px;
   border: 1px solid #f89745;
@@ -1376,7 +1375,6 @@
 }
 .detected, .citation-operator { font-size: 12px; color: #ffbd86; }
 .detected { padding: 3px 8px; border-radius: 999px; background: #f8974514; }
-=======
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Inter Variable', sans-serif;
@@ -1453,4 +1451,3 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
->>>>>>> origin/main

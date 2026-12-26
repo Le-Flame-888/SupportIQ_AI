@@ -336,10 +336,7 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
   )
 }
 
-<<<<<<< HEAD
 const operators = { auto: 'Auto (Tous)', orange: 'Orange Money', inwi: 'Inwi Money', iam: 'MT Cash' }
-=======
-const operators = { orange: 'Orange Money', inwi: 'inwi money', iam: 'MT Cash' }
 
 function detectMessageLanguage(question, preferredLanguage) {
   if (/[\u0621-\u064a]/.test(question)) return 'ar'
@@ -348,16 +345,12 @@ function detectMessageLanguage(question, preferredLanguage) {
   }
   return preferredLanguage
 }
->>>>>>> origin/main
 
 function App() {
   const [session, setSession] = useState(null)
   const [uploadError, setUploadError] = useState('')
   const [fileBusy, setBusy] = useState(false)
   const picker = useRef(null)
-<<<<<<< HEAD
-  const wallet = 'Mobile Money'
-=======
   const folderPicker = useRef(null)
   const attachmentPreviewUrls = useRef(new Set())
   const [dragActive, setDragActive] = useState(false)
@@ -374,7 +367,6 @@ function App() {
     attachmentPreviewUrls.current.clear()
   }, [])
 
->>>>>>> origin/main
   useEffect(() => {
     if (!session) return
     const timer = setTimeout(() => {
@@ -553,11 +545,7 @@ function App() {
         body: JSON.stringify({
           question: trimmedQuestion,
           top_k: 3,
-<<<<<<< HEAD
           operator: 'auto',
-=======
-          operator: 'all',
->>>>>>> origin/main
           session_id: session?.session_id,
         }),
         signal: controller.signal,
@@ -763,28 +751,8 @@ function App() {
             void updateFiles(event.dataTransfer.files)
           }}>
           <div className="composer-bar__inner">
-<<<<<<< HEAD
-            <div className="source-tools">
-              <div className="operator-status">{operators.auto}</div>
-              <input hidden ref={picker} type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"
-                onChange={event => {
-                  const file = event.target.files[0]
-                  event.target.value = ''
-                  if (file) void updateFiles(file)
-                }} />
-              <button type="button" disabled={loading || busy || session?.files.length >= 5}
-                onClick={() => picker.current.click()}>
-                {fileBusy ? 'Traitement…' : '+ Joindre'}
-              </button>
-              <small>PDF ou image · 5 Mo · 30 min · Lecture par Gemini</small>
-            </div>
-            {session && (
-              <div className="source-tools" role="status">
-                <strong>Source utilisateur — session</strong>
-                <span>{session.files.join(' · ')}</span>
-                <button type="button" disabled={loading || busy} onClick={() => updateFiles(null)}>Tout retirer</button>
-=======
             <div className="composer-controls">
+              <div className="operator-status">{operators.auto}</div>
               <div aria-label="Choisir la langue de l’interface et du microphone" className="lang-selector" role="group">
                 {[
                   { id: 'fr', label: 'FR' },
@@ -804,7 +772,6 @@ function App() {
                     {option.label}
                   </button>
                 ))}
->>>>>>> origin/main
               </div>
               <span className="composer-controls__hint">Réponse dans la langue de votre question</span>
               {messages.length > 0 && (
