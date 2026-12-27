@@ -42,19 +42,38 @@ Le jeu a servi à la mise au point. Les résultats ne suffisent donc pas à esti
 
 Le contrôle numérique recherche les nombres normalisés dans les extraits, la question ou les faits attendus. Un montant présent dans ces textes peut ainsi être attribué à la mauvaise opération sans déclencher d’alerte. Une **validation humaine et sémantique** sur des questions inédites dans les trois formes linguistiques devrait vérifier les montants, leurs conditions d’application et la correspondance entre affirmations et sources.
 
-## 4. Correctifs locaux après audit
-
-Les trois modifications vérifiées restent locales, hors de `origin/main` et sans commit. Les résultats historiques ci-dessus précèdent ces changements.
+## 4. Correctifs appliqués après l’audit de décembre 2026
 
 | Fichier | Comportement vérifié |
 |---|---|
 | [answer.py](../backend/app/answer.py) | En l’absence d’identifiant de citation valide après filtrage, le système remplace la réponse par une abstention, y compris en mode texte libre. |
 | [main.py](../backend/app/main.py) | Les exceptions sont journalisées côté serveur. Le client reçoit un message générique avec le statut 503 pour la santé de la base ou 502 pour le traitement de la question. |
 | [db.py](../backend/app/db.py) | Une connexion directe initialise l’extension `vector` avant que les connexions ordinaires n’enregistrent ses types. |
+| [reliability.py](../backend/app/reliability.py) | Le contrôle numérique ignore les citations entre crochets correspondant à des `chunk_id` réellement récupérés (`[64]`, `[chunk_id=76]`), sans relâcher la détection de nombres non étayés. |
 
-**Vérification locale : 14 tests unitaires réussis sur 14.** Les contrôles ciblés ont utilisé des doublures pour les services externes et l’ordre d’initialisation. La connexion à la base existante et la disponibilité de `pgvector` ont également été vérifiées. L’initialisation sur une base vierge reste à confirmer en conditions réelles.
+**Vérification locale : 59 tests unitaires réussis sur 59 (`python -m unittest discover -s tests -v`).** Les tests couvrent le routage multi-opérateur (`auto` / manuel), l’isolation des brouillons et des URLs obsolètes, la langue de réponse (`fr`, `ar`, `arabizi`), les pièces jointes de session, la voix (STT/TTS) et les métriques de fiabilité.
 
-## 5. Illustrations
+## 5. Extension multi-opérateur : Inwi Money (v2) et MT Cash (v1)
+
+Le corpus actif en base Neon regroupe désormais **12 documents et 36 extraits (`chunks`)** répartis sur trois opérateurs (`orange` : 7 docs / 24 extraits, `inwi` : 1 doc / 5 extraits, `iam` : 4 docs / 7 extraits). Les deux jeux complémentaires ont été évalués le 27 décembre 2026 avec `gemini-3.5-flash-lite` et `top_k = 3` :
+
+| Indicateur | Inwi Money v2 (`9` questions) | MT Cash / IAM v1 (`9` questions) |
+|---|---:|---:|
+| Jeu de questions | [test_questions_inwi.csv](../eval/test_questions_inwi.csv) | [test_questions_iam.csv](../eval/test_questions_iam.csv) |
+| Résultat sauvegardé | [eval_20261227_165428_864134.json](../eval/results/inwi/eval_20261227_165428_864134.json) | [eval_20261227_165657_127236.json](../eval/results/iam/eval_20261227_165657_127236.json) |
+| Hit@1 | **6/6 (100 %)** | **7/7 (100 %)** |
+| Hit@3 | **6/6 (100 %)** | **7/7 (100 %)** |
+| Abstention hors documentation | **3/3 (100 %)** | **2/2 (100 %)** |
+| Présence de citations | **6/6 (100 %)** | **7/7 (100 %)** |
+| Ancrage numérique | **6/6 (100 %)** | **7/7 (100 %)** |
+| Couverture moyenne des faits évaluables | **5,0/5 (100 %)** | 2,0/3 (66,67 %) |
+| Fiabilité globale | **9/9 (100 %)** | **8/9 (88,89 %)** |
+
+**Limites observées sur l’extension multi-opérateur :**
+- **Périmètre Inwi v2** : le portail `inwimoney.ma` étant indisponible (HTTP 503), la fiche [inwi_money_faq.md](../data/curated/inwi_money_faq.md) (`https://inwi.ma/fr/faq`) couvre uniquement les paiements de factures, recharges, pass Internet et forfait Flexi. Les questions de transfert d’argent ou de plafonds Inwi Money déclenchent l’abstention attendue (`INWI07`).
+- **Dérive de script sur `IAM02`** : sur la question *« فين نقدر ندير ديبو بالكاش فحساب MT Cash ديالي؟ »* (darija en caractères arabes), le modèle a répondu en arabizi sans accent (`point de vente agree`), ce qui a fait échouer le motif lexical `approved_point_of_sale` (`fact_coverage = 0.0`) bien que le bon extrait ait été retrouvé au rang 1.
+
+## 6. Illustrations
 
 Les trois premières captures proviennent de l’application locale sur [localhost:5173](http://localhost:5173). Elles illustrent son comportement après les correctifs et restent distinctes des résultats historiques.
 

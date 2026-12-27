@@ -250,7 +250,23 @@ def check_numeric_grounding(
     expected_facts: str = "",
 ) -> dict[str, Any]:
     """Vérifie que tous les nombres de la réponse proviennent des extraits, de la question ou du calcul attendu."""
-    answer_nums = extract_normalized_numbers(answer_text)
+    retrieved_ids = {
+        str(ch["chunk_id"])
+        for ch in retrieved_chunks
+        if ch.get("chunk_id") is not None
+    }
+    cleaned_answer = answer_text or ""
+    if retrieved_ids:
+        cleaned_answer = re.sub(
+            r"\[(?:\s*chunk_id\s*=\s*)?(\s*\d+(?:\s*,\s*\d+)*\s*)\]",
+            lambda m: (
+                " "
+                if all(part.strip() in retrieved_ids for part in m.group(1).split(","))
+                else m.group(0)
+            ),
+            cleaned_answer,
+        )
+    answer_nums = extract_normalized_numbers(cleaned_answer)
 
     context_parts = [question or "", expected_facts or ""]
     for ch in retrieved_chunks:

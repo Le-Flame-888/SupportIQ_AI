@@ -149,9 +149,18 @@ class TestReliabilityMetrics(unittest.TestCase):
         bad = check_numeric_grounding(
             "Le plafond initial est 5 000 DH.", chunks, question="Plafond initial ?"
         )
+        cited = check_numeric_grounding(
+            "Le plafond initial est 1 000 DH [1] [chunk_id=1].", chunks, question="Plafond initial ?"
+        )
+        bad_cite = check_numeric_grounding(
+            "Le plafond initial est 1 000 DH [999].", chunks, question="Plafond initial ?"
+        )
         self.assertTrue(ok["numeric_grounded"])
         self.assertFalse(bad["numeric_grounded"])
         self.assertEqual(bad["ungrounded_numbers"], ["5000"])
+        self.assertTrue(cited["numeric_grounded"])
+        self.assertFalse(bad_cite["numeric_grounded"])
+        self.assertEqual(bad_cite["ungrounded_numbers"], ["999"])
 
     def test_multilingual_fact_coverage_and_reliability(self) -> None:
         cov = check_expected_facts_coverage(

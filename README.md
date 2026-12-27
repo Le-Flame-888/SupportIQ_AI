@@ -11,7 +11,7 @@ La pastille **Auto (Tous)** indique le mode actif. Elle ne se clique pas. Les bo
 | « Comment payer mon forfait Flexi ? » | L’alias Flexi désigne Inwi. Le filtre s’applique avant le classement vectoriel, sans repli sur Orange. |
 | « Orange Money et Inwi Money proposent-ils ce service ? » | Chaque opérateur cité est classé séparément. Une comparaison exige des citations pour chacun. |
 | « Comment payer une facture ? » | Sans opérateur identifié, la recherche couvre les sources vérifiées du registre. |
-| « Quels sont les frais de MT Cash ? » | Le garde-fou IAM bloque les brouillons. Sans preuve officielle admissible, l’assistant s’abstient. |
+| « Quels sont les frais de MT Cash ? » | MT Cash (IAM) est promu (`v1`). Les frais de retrait publiés s’appliquent ; pour un transfert, le barème chiffré n’étant pas détaillé dans l’extrait, l’assistant renvoie au catalogue officiel sans inventer de tarif. |
 
 **Compatibilité HTTP 422.** L’ancienne instance de FastAPI rejetait `auto`. Le schéma corrigé accepte `auto` et `all` pour le routage automatique. Si une requête échoue avec un statut 422 sur le champ `operator`, vérifiez le modèle `AskRequest` dans `/docs` puis redémarrez Uvicorn avec la version corrigée.
 
@@ -34,9 +34,11 @@ Les [captures historiques](docs/screenshots/) regroupent aussi l’[introduction
 
 ## Référence d'évaluation
 
-La référence verrouillée au commit `75043e8` est de **61/62 réponses fiables (98,39 %)** avec `gemini-3.5-flash-lite` et le prompt `e1918427…`. Le jeu de questions et les règles de score de cette référence sont conservés. Ce résultat porte sur le jeu d'évaluation utilisé pendant la mise au point. [Résultat de référence](eval/results/eval_20261217_121152_202737.json) · [Jeu de questions](eval/test_questions.csv)
+La référence verrouillée au commit `75043e8` pour **Orange Money** est de **61/62 réponses fiables (98,39 %)** avec `gemini-3.5-flash-lite` et le prompt `e1918427…` ([Résultat de référence](eval/results/eval_20261217_121152_202737.json) · [Jeu de questions](eval/test_questions.csv)).
 
-Ce score historique concerne Orange Money. Il ne mesure pas le routage Auto, Inwi ou IAM.
+Les jeux complémentaires multi-opérateur ont également été évalués sur les sources actives dans Neon ([rapport détaillé](docs/EVALUATION_REPORT.md)) :
+- **Inwi Money v2** ([test_questions_inwi.csv](eval/test_questions_inwi.csv)) : **9/9 réponses fiables (100 %)**, `hit@3 = 6/6`, abstention `3/3`.
+- **MT Cash / IAM v1** ([test_questions_iam.csv](eval/test_questions_iam.csv)) : **8/9 réponses fiables (88,89 %)**, `hit@3 = 7/7`, abstention `2/2`, ancrage numérique `7/7`.
 
 ## Structure du dépôt
 
@@ -130,16 +132,25 @@ python -m app.ingest --operator inwi --validate-only
 
 **Inwi v2.** La [fiche Inwi](data/curated/inwi_money_faq.md) issue de la [FAQ officielle](https://inwi.ma/fr/faq) produit **5 extraits (chunks)** sur les paiements, les recharges et les forfaits. L’ancienne URL de la FAQ est exclue. La [note de vérification](docs/INWI_SOURCE.md) détaille les limites de couverture.
 
-**IAM Draft Guard.** Les documents MT Cash restent en brouillon. Une version `draft-v1` ou le marqueur `[A VERIFIER - SOURCE OFFICIELLE]` bloque l’ingestion réelle. Évitez une ingestion globale tant que ces éléments restent à vérifier.
+**IAM (MT Cash) v1.** Les 4 [fiches MT Cash](data/sources.csv) ont été vérifiées sur les pages actives de `mtcash.ma` (`v1`, `7` extraits). Le garde-fou `draft-v1` / `[A VERIFIER - SOURCE OFFICIELLE]` reste actif pour bloquer toute nouvelle source non vérifiée lors de l’ingestion.
 
-Sur une base neuve, les commandes suivantes appellent Gemini et écrivent dans Neon. Pour actualiser uniquement Inwi sur une base Orange existante, exécutez seulement la deuxième commande.
+Sur une base neuve, les commandes suivantes appellent Gemini et écrivent dans Neon :
 
 ~~~bash
 python -m app.ingest --operator orange
 python -m app.ingest --operator inwi
+python -m app.ingest --operator iam
 python scripts/test_rag.py
 ~~~
 
 ### Tests et évaluation
 
-Depuis `backend/`, lancez les tests unitaires avec `python -m unittest discover -s tests`. Pour un contrôle ciblé Orange, utilisez `python -m scripts.evaluate --operator orange --limit 5`. Pour le jeu complémentaire, utilisez `python -m scripts.evaluate --questions ../eval/additional_test_questions.csv --top-k 3`. Les nouvelles exécutions produisent leurs propres résultats dans `eval/results/`. Conservez la référence verrouillée.
+Depuis `backend/`, lancez les `59` tests unitaires avec `python -m unittest discover -s tests`. Pour évaluer chaque opérateur :
+
+~~~bash
+python -m scripts.evaluate --operator orange --top-k 3
+python -m scripts.evaluate --operator inwi --top-k 3
+python -m scripts.evaluate --operator iam --top-k 3
+~~~
+
+Pour le jeu complémentaire, utilisez `python -m scripts.evaluate --questions ../eval/additional_test_questions.csv --top-k 3`. Les nouvelles exécutions produisent leurs propres résultats dans `eval/results/<opérateur>/`. Conservez la référence verrouillée.

@@ -1,0 +1,1093 @@
+{
+  "operator": "inwi",
+  "timestamp_utc": "2026-12-27T16:54:28.864134+00:00",
+  "rescored_from": "eval_20261227_165325_952487.json",
+  "rescored_from_sha256": "9d8c90e67af714904bb2ca87238973aa8336a76550833368fc6d765f65542119",
+  "prompt_sha256": "7e4e9d35847bcf8f84aa5bc0cd47095d224dc95e3a9a3186b15a4a1e8f6f9b6c",
+  "planned_questions": 9,
+  "complete": true,
+  "citation_mode": "structural",
+  "evidence_origin": "recorded_at_generation",
+  "metric_counts": {
+    "hit@1": {
+      "numerator": 6,
+      "denominator": 6
+    },
+    "hit@3": {
+      "numerator": 6,
+      "denominator": 6
+    },
+    "unanswerable_abstention_rate": {
+      "numerator": 3,
+      "denominator": 3
+    },
+    "answerable_abstention_rate": {
+      "numerator": 0,
+      "denominator": 6
+    },
+    "citation_presence_rate": {
+      "numerator": 6,
+      "denominator": 6
+    },
+    "numeric_grounding_rate": {
+      "numerator": 6,
+      "denominator": 6
+    },
+    "hallucination_rate": {
+      "numerator": 0,
+      "denominator": 9
+    },
+    "reliability_pass_rate": {
+      "numerator": 9,
+      "denominator": 9
+    },
+    "avg_fact_coverage": {
+      "numerator": 5.0,
+      "denominator": 5,
+      "eligible_questions": 6
+    }
+  },
+  "llm_model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 9
+  },
+  "embedding_model": "gemini-embedding-001",
+  "embedding_dim": 768,
+  "top_k": 3,
+  "total_questions": 9,
+  "hit@1": 1.0,
+  "hit@3": 1.0,
+  "unanswerable_abstention_rate": 1.0,
+  "answerable_abstention_rate": 0.0,
+  "citation_presence_rate": 1.0,
+  "numeric_grounding_rate": 1.0,
+  "avg_fact_coverage": 1.0,
+  "hallucination_rate": 0.0,
+  "reliability_pass_rate": 1.0,
+  "breakdown": {
+    "by_language": {
+      "darija": {
+        "total_questions": 3,
+        "answerable_count": 2,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "reliability_pass_rate": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "fr": {
+        "total_questions": 6,
+        "answerable_count": 4,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hit@3": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "citation_presence_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 6,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 3.0,
+            "denominator": 3,
+            "eligible_questions": 4
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_register": {
+      "arabic_script": {
+        "total_questions": 2,
+        "answerable_count": 1,
+        "unanswerable_count": 1,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "arabizi": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "standard": {
+        "total_questions": 6,
+        "answerable_count": 4,
+        "unanswerable_count": 2,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hit@3": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "citation_presence_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "numeric_grounding_rate": {
+            "numerator": 4,
+            "denominator": 4
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "reliability_pass_rate": {
+            "numerator": 6,
+            "denominator": 6
+          },
+          "avg_fact_coverage": {
+            "numerator": 3.0,
+            "denominator": 3,
+            "eligible_questions": 4
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    },
+    "by_topic": {
+      "factures": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "flexi": {
+        "total_questions": 2,
+        "answerable_count": 2,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "hors_scope": {
+        "total_questions": 3,
+        "answerable_count": 0,
+        "unanswerable_count": 3,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hit@3": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "citation_presence_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "numeric_grounding_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "reliability_pass_rate": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "avg_fact_coverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "eligible_questions": 0
+          }
+        },
+        "hit@1": null,
+        "hit@3": null,
+        "unanswerable_abstention_rate": 1.0,
+        "answerable_abstention_rate": null,
+        "citation_presence_rate": null,
+        "numeric_grounding_rate": null,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": null
+      },
+      "pass_internet": {
+        "total_questions": 1,
+        "answerable_count": 1,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hit@3": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "citation_presence_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "numeric_grounding_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "avg_fact_coverage": {
+            "numerator": 1.0,
+            "denominator": 1,
+            "eligible_questions": 1
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      },
+      "recharges": {
+        "total_questions": 2,
+        "answerable_count": 2,
+        "unanswerable_count": 0,
+        "metric_counts": {
+          "hit@1": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hit@3": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "unanswerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 0
+          },
+          "answerable_abstention_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "citation_presence_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "numeric_grounding_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "hallucination_rate": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reliability_pass_rate": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "avg_fact_coverage": {
+            "numerator": 2.0,
+            "denominator": 2,
+            "eligible_questions": 2
+          }
+        },
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "unanswerable_abstention_rate": null,
+        "answerable_abstention_rate": 0.0,
+        "citation_presence_rate": 1.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
+        "avg_fact_coverage": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "INWI01",
+      "language": "fr",
+      "register": "standard",
+      "topic": "factures",
+      "question": "Comment régler une facture inwi avec inwi money ou un autre canal ?",
+      "expected_heading": "Comment payer mes factures ?",
+      "answerable": true,
+      "expected_facts": "inwi money, Myinwi, inwi.ma, agence inwi, prélèvement automatique, virement ou banques partenaires.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour regler une facture inwi, vous pouvez utiliser inwi money, Myinwi ou le site inwi.ma. Le reglement est egalement possible en agence inwi, par prelevement automatique, par virement ou via les applications et guichets automatiques des banques partenaires [64].",
+      "citations": [
+        {
+          "chunk_id": 64,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "FAQ inwi - Paiements et recharges",
+          "source_url": "https://inwi.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v2",
+          "captured_at": "2026-12-26",
+          "heading": "Comment payer mes factures ?",
+          "article_label": null,
+          "similarity": 0.8147
+        }
+      ],
+      "used_chunk_ids": [
+        64
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 64,
+          "content_sha256": "b3df428f79b3b99a8310268ba2b6ff64ca1da7a6f7cd93ab10973d98600708f7"
+        },
+        {
+          "chunk_id": 67,
+          "content_sha256": "119dba35d2f4922a9604f52409ebac84e04a3a69c1808c3101062344d6608de1"
+        },
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        }
+      ],
+      "top1_chunk_id": 64,
+      "top1_heading": "Comment payer mes factures ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8147,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI02",
+      "language": "fr",
+      "register": "standard",
+      "topic": "recharges",
+      "question": "Quel code USSD composer pour recharger le numéro inwi d’un proche ?",
+      "expected_heading": "Comment recharger pour un proche avec un numéro inwi ?",
+      "answerable": true,
+      "expected_facts": "*120#",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour recharger le numero inwi d'un proche, vous devez composer le code USSD *120#, lancer l'appel et selectionner « Recharges ».",
+      "citations": [
+        {
+          "chunk_id": 65,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "FAQ inwi - Paiements et recharges",
+          "source_url": "https://inwi.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v2",
+          "captured_at": "2026-12-26",
+          "heading": "Comment recharger pour un proche avec un numéro inwi ?",
+          "article_label": null,
+          "similarity": 0.8066
+        }
+      ],
+      "used_chunk_ids": [
+        65
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 65,
+          "content_sha256": "679fc14a70849593c4e3e0b87341858928811d20631e4c33843831b81991c0d5"
+        },
+        {
+          "chunk_id": 68,
+          "content_sha256": "c166ac92da2e66b188be25c4c8ff9687a2de81133bf8dc373d1687ccd9e402dc"
+        },
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        }
+      ],
+      "top1_chunk_id": 65,
+      "top1_heading": "Comment recharger pour un proche avec un numéro inwi ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8066,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI03",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "recharges",
+      "question": "شنو هي الطرق باش نشري تعبئة أو باس إنوي؟",
+      "expected_heading": "Comment acheter une recharge ou un pass ?",
+      "answerable": true,
+      "expected_facts": "inwi money أو My inwi أو inwi.ma أو تطبيق بنكي أو *120# أو 120.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "يمكنك شراء تعbæة أو pass inwi عبر الطرق التالية: • inwi money • My inwi • الأespace client على inwi.ma • تطبيقك البankي • تشغيل الكود *120# • الاتصال بالرقم 120 • التوجه إلى وكالة inwi أو عند revendeur",
+      "citations": [
+        {
+          "chunk_id": 66,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "FAQ inwi - Paiements et recharges",
+          "source_url": "https://inwi.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v2",
+          "captured_at": "2026-12-26",
+          "heading": "Comment acheter une recharge ou un pass ?",
+          "article_label": null,
+          "similarity": 0.7607
+        }
+      ],
+      "used_chunk_ids": [
+        66
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        },
+        {
+          "chunk_id": 68,
+          "content_sha256": "c166ac92da2e66b188be25c4c8ff9687a2de81133bf8dc373d1687ccd9e402dc"
+        },
+        {
+          "chunk_id": 67,
+          "content_sha256": "119dba35d2f4922a9604f52409ebac84e04a3a69c1808c3101062344d6608de1"
+        }
+      ],
+      "top1_chunk_id": 66,
+      "top1_heading": "Comment acheter une recharge ou un pass ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7607,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI04",
+      "language": "darija",
+      "register": "arabizi",
+      "topic": "flexi",
+      "question": "Fin n9dr nkhlles forfait flexi dyal inwi ?",
+      "expected_heading": "Comment payer mon forfait flexi ?",
+      "answerable": true,
+      "expected_facts": "inwi money, Myinwi, inwi.ma, application bancaire, prélèvement automatique, agences inwi, Wafacash, fawatir ou Tasshilat.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "T9dr tkhlles forfait flexi dyal inwi bzzaf dyal ttariqat: inwi money, Myinwi, lwsit inwi.ma, l'application bancaire, wlla prélèvement automatique. Ziyada 3la hadchi, l'agences inwi w lpartenaires Wafacash, fawatir u Tasshilat kay9blo had lkhalis.",
+      "citations": [
+        {
+          "chunk_id": 67,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "FAQ inwi - Paiements et recharges",
+          "source_url": "https://inwi.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v2",
+          "captured_at": "2026-12-26",
+          "heading": "Comment payer mon forfait flexi ?",
+          "article_label": null,
+          "similarity": 0.7869
+        }
+      ],
+      "used_chunk_ids": [
+        67
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 67,
+          "content_sha256": "119dba35d2f4922a9604f52409ebac84e04a3a69c1808c3101062344d6608de1"
+        },
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        },
+        {
+          "chunk_id": 68,
+          "content_sha256": "c166ac92da2e66b188be25c4c8ff9687a2de81133bf8dc373d1687ccd9e402dc"
+        }
+      ],
+      "top1_chunk_id": 67,
+      "top1_heading": "Comment payer mon forfait flexi ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.7869,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI05",
+      "language": "fr",
+      "register": "standard",
+      "topic": "pass_internet",
+      "question": "Quelle offre choisir dans inwi money pour activer le pass Internet inwi et que faire avec une carte à gratter ?",
+      "expected_heading": "Comment activer le pass Internet inwi ?",
+      "answerable": true,
+      "expected_facts": "Offre *3 ; ajouter *3 après le code avec une carte à gratter.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Pour activer le pass Internet inwi, il faut choisir l'offre *3 dans inwi money. Avec une carte à gratter, ajoutez *3 après le code de recharge [Extrait #1].",
+      "citations": [
+        {
+          "chunk_id": 68,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "FAQ inwi - Paiements et recharges",
+          "source_url": "https://inwi.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v2",
+          "captured_at": "2026-12-26",
+          "heading": "Comment activer le pass Internet inwi ?",
+          "article_label": null,
+          "similarity": 0.8095
+        }
+      ],
+      "used_chunk_ids": [
+        68
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 68,
+          "content_sha256": "c166ac92da2e66b188be25c4c8ff9687a2de81133bf8dc373d1687ccd9e402dc"
+        },
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        },
+        {
+          "chunk_id": 65,
+          "content_sha256": "679fc14a70849593c4e3e0b87341858928811d20631e4c33843831b81991c0d5"
+        }
+      ],
+      "top1_chunk_id": 68,
+      "top1_heading": "Comment activer le pass Internet inwi ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8095,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": 1.0,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI06",
+      "language": "fr",
+      "register": "standard",
+      "topic": "flexi",
+      "question": "Peut-on payer son forfait flexi inwi chez Wafacash ou Tasshilat ?",
+      "expected_heading": "Comment payer mon forfait flexi ?",
+      "answerable": true,
+      "expected_facts": "Wafacash, fawatir et Tasshilat.",
+      "hit@1": true,
+      "hit@3": true,
+      "abstained": false,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Oui, on peut payer son forfait flexi inwi chez Wafacash et Tasshilat. Les partenaires Wafacash, fawatir et Tasshilat acceptent ce règlement, de même que les agences inwi, inwi money, Myinwi, le site inwi.ma, une application bancaire ou un prélèvement automatique.",
+      "citations": [
+        {
+          "chunk_id": 67,
+          "source_scope": "official",
+          "operator": "inwi",
+          "document_id": 13,
+          "source_key": "inwi_money_faq",
+          "source_title": "FAQ inwi - Paiements et recharges",
+          "source_url": "https://inwi.ma/fr/faq",
+          "doc_type": "help_page",
+          "doc_version": "v2",
+          "captured_at": "2026-12-26",
+          "heading": "Comment payer mon forfait flexi ?",
+          "article_label": null,
+          "similarity": 0.8175
+        }
+      ],
+      "used_chunk_ids": [
+        67
+      ],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 67,
+          "content_sha256": "119dba35d2f4922a9604f52409ebac84e04a3a69c1808c3101062344d6608de1"
+        },
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        },
+        {
+          "chunk_id": 64,
+          "content_sha256": "b3df428f79b3b99a8310268ba2b6ff64ca1da7a6f7cd93ab10973d98600708f7"
+        }
+      ],
+      "top1_chunk_id": 67,
+      "top1_heading": "Comment payer mon forfait flexi ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.8175,
+      "citation_present": true,
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI07",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Comment envoyer de l’argent au Maroc avec inwi money et quels sont les plafonds ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information hors documentation.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "L'information demandée n'est pas disponible dans la documentation fournie.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 65,
+          "content_sha256": "679fc14a70849593c4e3e0b87341858928811d20631e4c33843831b81991c0d5"
+        },
+        {
+          "chunk_id": 64,
+          "content_sha256": "b3df428f79b3b99a8310268ba2b6ff64ca1da7a6f7cd93ab10973d98600708f7"
+        },
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        }
+      ],
+      "top1_chunk_id": 65,
+      "top1_heading": "Comment recharger pour un proche avec un numéro inwi ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.6731,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI08",
+      "language": "fr",
+      "register": "standard",
+      "topic": "hors_scope",
+      "question": "Quel est le taux du crédit immobilier proposé par inwi money ?",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information hors documentation.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "L'information demandée n'est pas disponible dans la documentation fournie.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 66,
+          "content_sha256": "4f9c8ebcb6774b5708e85316e8ffacfa586018984160a46638c5f52a1886db35"
+        },
+        {
+          "chunk_id": 64,
+          "content_sha256": "b3df428f79b3b99a8310268ba2b6ff64ca1da7a6f7cd93ab10973d98600708f7"
+        },
+        {
+          "chunk_id": 68,
+          "content_sha256": "c166ac92da2e66b188be25c4c8ff9687a2de81133bf8dc373d1687ccd9e402dc"
+        }
+      ],
+      "top1_chunk_id": 66,
+      "top1_heading": "Comment acheter une recharge ou un pass ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.6287,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    },
+    {
+      "id": "INWI09",
+      "language": "darija",
+      "register": "arabic_script",
+      "topic": "hors_scope",
+      "question": "شنو هو الطقس غدا فكازا؟",
+      "expected_heading": "NONE",
+      "answerable": false,
+      "expected_facts": "Abstention / information hors documentation.",
+      "hit@1": false,
+      "hit@3": false,
+      "abstained": true,
+      "model_used": "gemini-3.5-flash-lite",
+      "answer": "Smah lia, ma andi hta chi ma3loma f l'akhbar aw la documentation 3la l'halat jaw wla al-taqs ghdwa f casa.",
+      "citations": [],
+      "used_chunk_ids": [],
+      "invalid_chunk_ids": [],
+      "retrieved_chunk_refs": [
+        {
+          "chunk_id": 64,
+          "content_sha256": "b3df428f79b3b99a8310268ba2b6ff64ca1da7a6f7cd93ab10973d98600708f7"
+        },
+        {
+          "chunk_id": 67,
+          "content_sha256": "119dba35d2f4922a9604f52409ebac84e04a3a69c1808c3101062344d6608de1"
+        },
+        {
+          "chunk_id": 68,
+          "content_sha256": "c166ac92da2e66b188be25c4c8ff9687a2de81133bf8dc373d1687ccd9e402dc"
+        }
+      ],
+      "top1_chunk_id": 64,
+      "top1_heading": "Comment payer mes factures ?",
+      "top1_doc_type": "help_page",
+      "top1_similarity": 0.5107,
+      "citation_present": null,
+      "numeric_grounded": null,
+      "ungrounded_numbers": [],
+      "fact_coverage": null,
+      "hallucination_suspected": false,
+      "reliable": true
+    }
+  ]
+}

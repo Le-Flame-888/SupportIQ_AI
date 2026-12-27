@@ -1,10 +1,10 @@
 id,language,register,topic,question,expected_heading,answerable,expected_facts
-INWI01,fr,standard,plafonds,Puis-je demander le plafond de 4 000 DH depuis l’application inwi money ?,Comment augmenter mon plafond inwi money ?,true,"Oui, dans l’application inwi money."
-INWI02,fr,standard,depot,Comment calculer le montant que je peux encore déposer chez un agent inwi money ?,Comment déposer des espèces sur mon compte inwi money ?,true,Plafond du compte moins le solde actuel.
-INWI03,darija,arabic_script,retrait,فين نقدر نسحب فلوسي من inwi money؟,Où retirer mon argent inwi money ?,true,عند وكيل inwi money أو فوكالة inwi أو فشباك بنكي شريك.
-INWI04,darija,arabizi,transfert,"Ila scanit QR code dyal li ghadi nsift lih flous b inwi money, ach kayt3mer automatiquement ?",Comment recevoir un transfert mobile inwi money ?,true,Le numéro de téléphone du bénéficiaire.
-INWI05,fr,standard,factures,Quelles références sont acceptées pour payer une facture d’eau chez inwi money ?,Quelle référence fournir pour une facture d’eau ou d’électricité ?,true,"Numéro de contrat, de facture ou de police."
-INWI06,fr,standard,code_secret,Un conseiller inwi money peut-il me demander de lui communiquer mon PIN ?,Comment protéger ou réinitialiser mon code PIN inwi money ?,true,"Ne communiquer le PIN à personne, même à un conseiller."
-INWI07,fr,standard,assistance,Quel numéro appeler depuis un mobile inwi pour joindre le support inwi money ?,Comment joindre l’assistance inwi money ?,true,430 depuis un mobile inwi.
+INWI01,fr,standard,factures,Comment régler une facture inwi avec inwi money ou un autre canal ?,Comment payer mes factures ?,true,"inwi money, Myinwi, inwi.ma, agence inwi, prélèvement automatique, virement ou banques partenaires."
+INWI02,fr,standard,recharges,Quel code USSD composer pour recharger le numéro inwi d’un proche ?,Comment recharger pour un proche avec un numéro inwi ?,true,*120#
+INWI03,darija,arabic_script,recharges,شنو هي الطرق باش نشري تعبئة أو باس إنوي؟,Comment acheter une recharge ou un pass ?,true,inwi money أو My inwi أو inwi.ma أو تطبيق بنكي أو *120# أو 120.
+INWI04,darija,arabizi,flexi,Fin n9dr nkhlles forfait flexi dyal inwi ?,Comment payer mon forfait flexi ?,true,"inwi money, Myinwi, inwi.ma, application bancaire, prélèvement automatique, agences inwi, Wafacash, fawatir ou Tasshilat."
+INWI05,fr,standard,pass_internet,Quelle offre choisir dans inwi money pour activer le pass Internet inwi et que faire avec une carte à gratter ?,Comment activer le pass Internet inwi ?,true,"Offre *3 ; ajouter *3 après le code avec une carte à gratter."
+INWI06,fr,standard,flexi,Peut-on payer son forfait flexi inwi chez Wafacash ou Tasshilat ?,Comment payer mon forfait flexi ?,true,"Wafacash, fawatir et Tasshilat."
+INWI07,fr,standard,hors_scope,Comment envoyer de l’argent au Maroc avec inwi money et quels sont les plafonds ?,NONE,false,Abstention / information hors documentation.
 INWI08,fr,standard,hors_scope,Quel est le taux du crédit immobilier proposé par inwi money ?,NONE,false,Abstention / information hors documentation.
 INWI09,darija,arabic_script,hors_scope,شنو هو الطقس غدا فكازا؟,NONE,false,Abstention / information hors documentation.

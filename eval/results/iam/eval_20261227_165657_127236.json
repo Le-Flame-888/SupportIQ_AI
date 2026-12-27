@@ -1,6 +1,8 @@
 {
   "operator": "iam",
-  "timestamp_utc": "2026-12-26T14:33:19.054419+00:00",
+  "timestamp_utc": "2026-12-27T16:56:57.127236+00:00",
+  "rescored_from": "eval_20261227_165558_378437.json",
+  "rescored_from_sha256": "b6f8e5f8939089c9b841a6cd1dd66f0430b994bfe01261706f4e34bb8154958d",
   "prompt_sha256": "7e4e9d35847bcf8f84aa5bc0cd47095d224dc95e3a9a3186b15a4a1e8f6f9b6c",
   "planned_questions": 9,
   "complete": true,
@@ -28,15 +30,15 @@
       "denominator": 7
     },
     "numeric_grounding_rate": {
-      "numerator": 6,
+      "numerator": 7,
       "denominator": 7
     },
     "hallucination_rate": {
-      "numerator": 1,
+      "numerator": 0,
       "denominator": 9
     },
     "reliability_pass_rate": {
-      "numerator": 7,
+      "numerator": 8,
       "denominator": 9
     },
     "avg_fact_coverage": {
@@ -58,10 +60,10 @@
   "unanswerable_abstention_rate": 1.0,
   "answerable_abstention_rate": 0.0,
   "citation_presence_rate": 1.0,
-  "numeric_grounding_rate": 0.8571,
+  "numeric_grounding_rate": 1.0,
   "avg_fact_coverage": 0.6667,
-  "hallucination_rate": 0.1111,
-  "reliability_pass_rate": 0.7778,
+  "hallucination_rate": 0.0,
+  "reliability_pass_rate": 0.8889,
   "breakdown": {
     "by_language": {
       "darija": {
@@ -143,15 +145,15 @@
             "denominator": 5
           },
           "numeric_grounding_rate": {
-            "numerator": 4,
+            "numerator": 5,
             "denominator": 5
           },
           "hallucination_rate": {
-            "numerator": 1,
+            "numerator": 0,
             "denominator": 6
           },
           "reliability_pass_rate": {
-            "numerator": 5,
+            "numerator": 6,
             "denominator": 6
           },
           "avg_fact_coverage": {
@@ -165,9 +167,9 @@
         "unanswerable_abstention_rate": 1.0,
         "answerable_abstention_rate": 0.0,
         "citation_presence_rate": 1.0,
-        "numeric_grounding_rate": 0.8,
-        "hallucination_rate": 0.1667,
-        "reliability_pass_rate": 0.8333,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
         "avg_fact_coverage": 1.0
       }
     },
@@ -304,15 +306,15 @@
             "denominator": 5
           },
           "numeric_grounding_rate": {
-            "numerator": 4,
+            "numerator": 5,
             "denominator": 5
           },
           "hallucination_rate": {
-            "numerator": 1,
+            "numerator": 0,
             "denominator": 6
           },
           "reliability_pass_rate": {
-            "numerator": 5,
+            "numerator": 6,
             "denominator": 6
           },
           "avg_fact_coverage": {
@@ -326,9 +328,9 @@
         "unanswerable_abstention_rate": 1.0,
         "answerable_abstention_rate": 0.0,
         "citation_presence_rate": 1.0,
-        "numeric_grounding_rate": 0.8,
-        "hallucination_rate": 0.1667,
-        "reliability_pass_rate": 0.8333,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
         "avg_fact_coverage": 1.0
       }
     },
@@ -518,15 +520,15 @@
             "denominator": 1
           },
           "numeric_grounding_rate": {
-            "numerator": 0,
-            "denominator": 1
-          },
-          "hallucination_rate": {
             "numerator": 1,
             "denominator": 1
           },
-          "reliability_pass_rate": {
+          "hallucination_rate": {
             "numerator": 0,
+            "denominator": 1
+          },
+          "reliability_pass_rate": {
+            "numerator": 1,
             "denominator": 1
           },
           "avg_fact_coverage": {
@@ -540,9 +542,9 @@
         "unanswerable_abstention_rate": null,
         "answerable_abstention_rate": 0.0,
         "citation_presence_rate": 1.0,
-        "numeric_grounding_rate": 0.0,
-        "hallucination_rate": 1.0,
-        "reliability_pass_rate": 0.0,
+        "numeric_grounding_rate": 1.0,
+        "hallucination_rate": 0.0,
+        "reliability_pass_rate": 1.0,
         "avg_fact_coverage": null
       },
       "hors_scope": {
@@ -773,10 +775,10 @@
       "hit@3": true,
       "abstained": false,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "Pour ouvrir un compte MT Cash de niveau 3, il faut présenter une pièce d’identité valide et un justificatif de domicile de moins de trois mois.",
+      "answer": "Pour ouvrir un compte MT Cash de niveau 3 (avec un plafond de solde de 20 000 DH), il faut présenter une pièce d'identité valide et un justificatif de domicile de moins de trois mois [chunk_id=76].",
       "citations": [
         {
-          "chunk_id": 57,
+          "chunk_id": 76,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 14,
@@ -792,24 +794,24 @@
         }
       ],
       "used_chunk_ids": [
-        57
+        76
       ],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 57,
+          "chunk_id": 76,
           "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
         },
         {
-          "chunk_id": 60,
-          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+          "chunk_id": 79,
+          "content_sha256": "a86a45756cc962242e69508230bf06018734faa94f902334ca44709d9acdecd7"
         },
         {
-          "chunk_id": 61,
+          "chunk_id": 80,
           "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
         }
       ],
-      "top1_chunk_id": 57,
+      "top1_chunk_id": 76,
       "top1_heading": "ARTICLE 4 - OUVERTURE DU COMPTE MT CASH",
       "top1_doc_type": "terms",
       "top1_similarity": 0.7827,
@@ -833,10 +835,10 @@
       "hit@3": true,
       "abstained": false,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "T9dar dir dipo b lcash f 7sab MT Cash dialk f chi nu9ta bi3 mo3tamada MT Cash. L 7sab kayt kreditab f l7da w kaywaslak SMS kay أكدي (yakd) l amaliya.",
+      "answer": "T9dar diri depu b lcash f 1 point de vente agree MT Cash mni katkon mjiha b piéce d'identité dialk. Le compte dyalk kaytsred fih l'argent f lwaqt w katwsalk SMS kay أكدي l-depot. Hadi hia l'information li kayna f l'extrait [79].",
       "citations": [
         {
-          "chunk_id": 60,
+          "chunk_id": 79,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 16,
@@ -848,31 +850,31 @@
           "captured_at": "2026-12-24",
           "heading": "Comment déposer des espèces sur mon compte MT Cash ?",
           "article_label": null,
-          "similarity": 0.8153
+          "similarity": 0.8141
         }
       ],
       "used_chunk_ids": [
-        60
+        79
       ],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 60,
-          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+          "chunk_id": 79,
+          "content_sha256": "a86a45756cc962242e69508230bf06018734faa94f902334ca44709d9acdecd7"
         },
         {
-          "chunk_id": 61,
+          "chunk_id": 80,
           "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
         },
         {
-          "chunk_id": 58,
+          "chunk_id": 77,
           "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
         }
       ],
-      "top1_chunk_id": 60,
+      "top1_chunk_id": 79,
       "top1_heading": "Comment déposer des espèces sur mon compte MT Cash ?",
       "top1_doc_type": "operations",
-      "top1_similarity": 0.8153,
+      "top1_similarity": 0.8141,
       "citation_present": true,
       "numeric_grounded": true,
       "ungrounded_numbers": [],
@@ -893,25 +895,10 @@
       "hit@3": true,
       "abstained": false,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "Bach tvalidi retrait MT Cash 3nd l'agent, l'agent kay lance l'operation felowel, w nta katvalidiha rassk b code PIN dyalk f l'application mobile. L'agent kay3tik l'flouss f l'yd w katwsal b SMS dyal l'confirmation. Les frais dyal retrait f point de vente agreé MT Cash kay_t_hdfo 3la hssab l'montant l'm_retiré: - De 1 à 200 DH : 10 DH. - De 201 à 500 DH : 15 DH. - De 501 à 1 000 DH : 16 DH. - De 1 001 à 2 000 DH : 20 DH. - De 2 001 à 5 000 DH : 26 DH. - De 5 001 à 10 000 DH : 31 DH. - De 10 001 à 20 000 DH : 61 DH.",
+      "answer": "Bach tvalidi retrait MT Cash 3nd l'agent, khassk ttbte l'iwaqaein dial l'khdamat b'had l'maratil: • L'agent kay lance retrait f'point de vente agreé MT Cash. • Katvalideh nte rassek b'code PIN dialk f'l'application mobile. • L'agent kay rdd lik l'flouss (l'especes) o kat tslla b'SMS de confirmation.",
       "citations": [
         {
-          "chunk_id": 58,
-          "source_scope": "official",
-          "operator": "iam",
-          "document_id": 15,
-          "source_key": "iam_mt_cash_cgu_operations",
-          "source_title": "Convention de compte MT Cash - Opérations et sécurité",
-          "source_url": "https://www.mtcash.ma/cgu/3/",
-          "doc_type": "terms",
-          "doc_version": "v1",
-          "captured_at": "2026-12-24",
-          "heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
-          "article_label": "5 - SERVICE DE PAIEMENT MOBILE MT CASH",
-          "similarity": 0.7426
-        },
-        {
-          "chunk_id": 61,
+          "chunk_id": 80,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 16,
@@ -927,25 +914,24 @@
         }
       ],
       "used_chunk_ids": [
-        58,
-        61
+        80
       ],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 61,
+          "chunk_id": 80,
           "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
         },
         {
-          "chunk_id": 58,
+          "chunk_id": 77,
           "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
         },
         {
-          "chunk_id": 60,
-          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+          "chunk_id": 79,
+          "content_sha256": "a86a45756cc962242e69508230bf06018734faa94f902334ca44709d9acdecd7"
         }
       ],
-      "top1_chunk_id": 61,
+      "top1_chunk_id": 80,
       "top1_heading": "Comment valider un retrait MT Cash ?",
       "top1_doc_type": "operations",
       "top1_similarity": 0.8105,
@@ -969,10 +955,10 @@
       "hit@3": true,
       "abstained": false,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "La convention MT Cash prévoit les transferts au Maroc entre titulaires de comptes de paiement. Conditions d'application : pour un transfert, l'article 8 des conditions du M-Wallet renvoie au catalogue tarifaire disponible dans le réseau MT Cash et sur son site, et les frais de retrait ne doivent pas s'appliquer à un transfert.",
+      "answer": "La convention MT Cash prévoit les transferts entre comptes de paiement au Maroc.",
       "citations": [
         {
-          "chunk_id": 58,
+          "chunk_id": 77,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 15,
@@ -988,24 +974,24 @@
         }
       ],
       "used_chunk_ids": [
-        58
+        77
       ],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 58,
+          "chunk_id": 77,
           "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
         },
         {
-          "chunk_id": 57,
+          "chunk_id": 76,
           "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
         },
         {
-          "chunk_id": 62,
-          "content_sha256": "0a639975eed05835c3d58db02e442d2f74d51beecf4c1085550a72c80f4d4df8"
+          "chunk_id": 81,
+          "content_sha256": "1473eba096753e677ce6b341831078418747713eb240b49c0e7dc582a3c15841"
         }
       ],
-      "top1_chunk_id": 58,
+      "top1_chunk_id": 77,
       "top1_heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
       "top1_doc_type": "terms",
       "top1_similarity": 0.7224,
@@ -1029,10 +1015,10 @@
       "hit@3": true,
       "abstained": false,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "Pour régler une facture depuis l'application MT Cash, suivez les étapes suivantes : • Ouvrez « Paiement de factures » dans l'application. • Choisissez le créancier. • Renseignez les informations demandées. • Validez le paiement avec votre code secret [62].",
+      "answer": "Pour régler une facture depuis l'application MT Cash, voici les étapes à suivre : - Ouvrez « Paiement de factures » dans l'application MT Cash. - Choisissez le créancier. - Renseignez les informations demandées. - Validez le paiement avec votre code secret. Le paiement des factures disponibles sur l'application est gratuit.",
       "citations": [
         {
-          "chunk_id": 62,
+          "chunk_id": 81,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 16,
@@ -1044,39 +1030,37 @@
           "captured_at": "2026-12-24",
           "heading": "Comment payer une facture avec MT Cash ?",
           "article_label": null,
-          "similarity": 0.8537
+          "similarity": 0.856
         }
       ],
       "used_chunk_ids": [
-        62
+        81
       ],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 62,
-          "content_sha256": "0a639975eed05835c3d58db02e442d2f74d51beecf4c1085550a72c80f4d4df8"
+          "chunk_id": 81,
+          "content_sha256": "1473eba096753e677ce6b341831078418747713eb240b49c0e7dc582a3c15841"
         },
         {
-          "chunk_id": 60,
-          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+          "chunk_id": 79,
+          "content_sha256": "a86a45756cc962242e69508230bf06018734faa94f902334ca44709d9acdecd7"
         },
         {
-          "chunk_id": 61,
+          "chunk_id": 80,
           "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
         }
       ],
-      "top1_chunk_id": 62,
+      "top1_chunk_id": 81,
       "top1_heading": "Comment payer une facture avec MT Cash ?",
       "top1_doc_type": "operations",
-      "top1_similarity": 0.8537,
+      "top1_similarity": 0.856,
       "citation_present": true,
-      "numeric_grounded": false,
-      "ungrounded_numbers": [
-        "62"
-      ],
+      "numeric_grounded": true,
+      "ungrounded_numbers": [],
       "fact_coverage": null,
-      "hallucination_suspected": true,
-      "reliable": false
+      "hallucination_suspected": false,
+      "reliable": true
     },
     {
       "id": "IAM06",
@@ -1091,10 +1075,10 @@
       "hit@3": true,
       "abstained": false,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "L'identifiant qui accompagne le mot de passe pour acceder au compte MT Cash correspond au numero de mobile.",
+      "answer": "L'identifiant qui accompagne le mot de passe pour accéder au compte MT Cash correspond au numéro de mobile.",
       "citations": [
         {
-          "chunk_id": 59,
+          "chunk_id": 78,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 15,
@@ -1106,31 +1090,31 @@
           "captured_at": "2026-12-24",
           "heading": "ARTICLE 6 - CODES ET SECURITE",
           "article_label": "6 - CODES ET SECURITE",
-          "similarity": 0.7507
+          "similarity": 0.7613
         }
       ],
       "used_chunk_ids": [
-        59
+        78
       ],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 59,
-          "content_sha256": "33f43e132fb4bbbe7a065ae5c4a5282892721f942a160c3976a12eae5f5957e7"
+          "chunk_id": 78,
+          "content_sha256": "f0b9616b3e718d6ce51c684935b978f7f2fcda987b59112ccb14e7c9686b91d6"
         },
         {
-          "chunk_id": 62,
-          "content_sha256": "0a639975eed05835c3d58db02e442d2f74d51beecf4c1085550a72c80f4d4df8"
+          "chunk_id": 79,
+          "content_sha256": "a86a45756cc962242e69508230bf06018734faa94f902334ca44709d9acdecd7"
         },
         {
-          "chunk_id": 61,
+          "chunk_id": 80,
           "content_sha256": "c7aaf4a652a209126b9e783c28887ba53090c76a6846d7dd34c84d8941986266"
         }
       ],
-      "top1_chunk_id": 59,
+      "top1_chunk_id": 78,
       "top1_heading": "ARTICLE 6 - CODES ET SECURITE",
       "top1_doc_type": "terms",
-      "top1_similarity": 0.7507,
+      "top1_similarity": 0.7613,
       "citation_present": true,
       "numeric_grounded": true,
       "ungrounded_numbers": [],
@@ -1151,10 +1135,10 @@
       "hit@3": true,
       "abstained": false,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "Pour joindre le service client MT Cash depuis un mobile IAM (Maroc Telecom), vous pouvez appeler le 420.",
+      "answer": "Pour joindre le service client MT Cash depuis un mobile IAM (Maroc Telecom), vous pouvez appeler le 420. Conditions d'application : cette ligne est accessible pour contacter le service client, notamment pour demander assistance en cas d'oubli du PIN ou pour faire opposition [Extrait #1, Extrait #2].",
       "citations": [
         {
-          "chunk_id": 63,
+          "chunk_id": 82,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 17,
@@ -1169,7 +1153,7 @@
           "similarity": 0.7813
         },
         {
-          "chunk_id": 59,
+          "chunk_id": 78,
           "source_scope": "official",
           "operator": "iam",
           "document_id": 15,
@@ -1181,29 +1165,29 @@
           "captured_at": "2026-12-24",
           "heading": "ARTICLE 6 - CODES ET SECURITE",
           "article_label": "6 - CODES ET SECURITE",
-          "similarity": 0.742
+          "similarity": 0.7487
         }
       ],
       "used_chunk_ids": [
-        63,
-        59
+        82,
+        78
       ],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 63,
+          "chunk_id": 82,
           "content_sha256": "1ecd3cf373b44c72e8b2a390f122c0fd53916090642ab8a168b8105e608a4d5d"
         },
         {
-          "chunk_id": 59,
-          "content_sha256": "33f43e132fb4bbbe7a065ae5c4a5282892721f942a160c3976a12eae5f5957e7"
+          "chunk_id": 78,
+          "content_sha256": "f0b9616b3e718d6ce51c684935b978f7f2fcda987b59112ccb14e7c9686b91d6"
         },
         {
-          "chunk_id": 60,
-          "content_sha256": "6456685576afa9e2ee46d27ac4a232b3ff393797375bbf5a9ae54ca43b4db181"
+          "chunk_id": 79,
+          "content_sha256": "a86a45756cc962242e69508230bf06018734faa94f902334ca44709d9acdecd7"
         }
       ],
-      "top1_chunk_id": 63,
+      "top1_chunk_id": 82,
       "top1_heading": "Comment contacter le service client MT Cash ?",
       "top1_doc_type": "help_page",
       "top1_similarity": 0.7813,
@@ -1233,19 +1217,19 @@
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 58,
+          "chunk_id": 77,
           "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
         },
         {
-          "chunk_id": 63,
+          "chunk_id": 82,
           "content_sha256": "1ecd3cf373b44c72e8b2a390f122c0fd53916090642ab8a168b8105e608a4d5d"
         },
         {
-          "chunk_id": 57,
+          "chunk_id": 76,
           "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
         }
       ],
-      "top1_chunk_id": 58,
+      "top1_chunk_id": 77,
       "top1_heading": "ARTICLE 5 - SERVICE DE PAIEMENT MOBILE MT CASH",
       "top1_doc_type": "terms",
       "top1_similarity": 0.6203,
@@ -1269,25 +1253,25 @@
       "hit@3": false,
       "abstained": true,
       "model_used": "gemini-3.5-flash-lite",
-      "answer": "Ma 3ndnach had lma3loma f les extraits li 3ndna.",
+      "answer": "Had lma3louma ma kaynach f lwata2i9 li 3ndi.",
       "citations": [],
       "used_chunk_ids": [],
       "invalid_chunk_ids": [],
       "retrieved_chunk_refs": [
         {
-          "chunk_id": 57,
+          "chunk_id": 76,
           "content_sha256": "52e0eff4d81feb0d4c22e6d1f5bbfdd72ab0dc5994278da9d5b58aa0e79ffbdc"
         },
         {
-          "chunk_id": 58,
+          "chunk_id": 77,
           "content_sha256": "0f1d663563a746a26f31308347eeea81702f0bba84b16940470e7570d8833bb2"
         },
         {
-          "chunk_id": 59,
-          "content_sha256": "33f43e132fb4bbbe7a065ae5c4a5282892721f942a160c3976a12eae5f5957e7"
+          "chunk_id": 81,
+          "content_sha256": "1473eba096753e677ce6b341831078418747713eb240b49c0e7dc582a3c15841"
         }
       ],
-      "top1_chunk_id": 57,
+      "top1_chunk_id": 76,
       "top1_heading": "ARTICLE 4 - OUVERTURE DU COMPTE MT CASH",
       "top1_doc_type": "terms",
       "top1_similarity": 0.5874,
