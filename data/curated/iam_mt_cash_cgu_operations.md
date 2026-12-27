@@ -26,6 +26,6 @@ Source: https://www.mtcash.ma/cgu/15/
 
 ## ARTICLE 6 - CODES ET SECURITE
 
-La convention MT Cash distingue l’identifiant, qui correspond au numéro de mobile, et le mot de passe personnel. Gardez vos codes confidentiels. En cas d’oubli du PIN, demandez assistance au service client MT Cash au 420 depuis un mobile IAM ou au 0801000420 depuis un autre mobile ou un fixe (la procédure de réinitialisation du PIN dans l’application n’est pas détaillée dans cet extrait).
+La convention MT Cash distingue l’identifiant, qui correspond au numéro de mobile, et le mot de passe personnel. Gardez vos codes confidentiels et modifiez-les régulièrement ; après trois tentatives de mot de passe erronées, l’accès au service peut être temporairement refusé. En cas d’oubli du PIN ou pour faire opposition, demandez assistance au service client MT Cash au 420 depuis un mobile IAM ou au 0801000420 depuis un autre mobile ou un fixe (la procédure de réinitialisation du PIN dans l’application n’est pas détaillée dans cet extrait).
 
 Source: https://www.mtcash.ma/contact/

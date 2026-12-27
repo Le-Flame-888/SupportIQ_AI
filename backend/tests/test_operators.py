@@ -80,7 +80,7 @@ class OperatorTests(unittest.TestCase):
                 self.assertLess(sql.index("d.source_url) IN"), sql.index("<=>"))
                 if scope in (None, "all", "auto"):
                     self.assertNotIn("operator", params)
-                    self.assertEqual(set(params["ops"]), {"orange", "inwi"})
+                    self.assertEqual(set(params["ops"]), {"orange", "inwi", "iam"})
                     self.assertIn("PARTITION BY operator", sql)
                 else:
                     self.assertEqual(params["operator"], scope)
@@ -106,7 +106,7 @@ class OperatorTests(unittest.TestCase):
         ]
         for mode in ("all", "auto"):
             results = retrieve_chunks("compare", operator=mode, top_k=2)
-            self.assertEqual([result["operator"] for result in results], ["orange", "inwi"])
+            self.assertEqual([result["operator"] for result in results], ["iam", "orange"])
 
     @patch("app.retrieve.embed_query")
     def test_unknown_operator_rejected_before_embedding(self, embed):
@@ -231,11 +231,17 @@ class AutoRoutingTests(unittest.TestCase):
         self.generate.assert_not_called()
 
     def test_iam_draft_blocks_single_and_comparison(self):
-        for q in ("Maroc Télécom", "IAM", "Inwi et MT Cash", "إنوي و إم تي كاش"):
-            out = self.ask(q, [self.inwi, self.iam], operator="auto")
-            self.assertIn("iam", out["detected_operators"])
-            self.assertNotIn("iam", self.execute.call_args.args[1]["ops"])
-            self.assertTrue(out["abstained"])
+        from app import operators as ops_mod, retrieve as ret_mod
+        without_iam = tuple(item for item in ops_mod.VERIFIED_SOURCES if item[0] != "iam")
+        with (
+            patch.object(ops_mod, "VERIFIED_SOURCES", without_iam),
+            patch.object(ret_mod, "VERIFIED_SOURCES", without_iam),
+        ):
+            for q in ("Maroc Télécom", "IAM", "Inwi et MT Cash", "إنوي و إم تي كاش"):
+                out = self.ask(q, [self.inwi, self.iam], operator="auto")
+                self.assertIn("iam", out["detected_operators"])
+                self.assertNotIn("iam", self.execute.call_args.args[1]["ops"])
+                self.assertTrue(out["abstained"])
         self.generate.assert_not_called()
 
     def test_comparison_requires_both_citations(self):
@@ -254,7 +260,7 @@ class AutoRoutingTests(unittest.TestCase):
         self.generate.return_value = ("OK", False, [1, 2, 3], "test")
         out = self.ask("Comment payer ?", [self.orange, self.inwi, self.iam])
         self.assertEqual(out["detected_operators"], [])
-        self.assertEqual([c["operator"] for c in out["citations"]], ["orange", "inwi"])
+        self.assertEqual([c["operator"] for c in out["citations"]], ["orange", "inwi", "iam"])
 
     def test_frontend_auto_payload_accepts_both_aliases(self):
         for mode in ("auto", "all"):

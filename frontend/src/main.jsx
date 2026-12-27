@@ -1,10 +1,11 @@
 import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import * as Tooltip from '@radix-ui/react-tooltip'
 import { useReducedMotion } from 'framer-motion'
+import { Loader2, Square, Volume2 } from 'lucide-react'
 import './index.css'
 import { useVoice } from './useVoice'
 import { EyeTracker } from './components/EyeTracker'
-import CursorRingField from './components/ui/cursor-ring-field'
 import GreetingPreloader from './components/ui/components-preloaders-greetings'
 import { ShiningText } from './components/ui/shining-text'
 import { PromptInputBox } from './components/ai-prompt-box'
@@ -23,17 +24,17 @@ const starterQuestions = {
   fr: [
     'Comment envoyer de l’argent au Maroc avec Orange Money ?',
     'Comment payer mon forfait Flexi avec Inwi Money ?',
-    'Quels sont les frais de transfert entre Inwi Money et MT Cash ?',
+    'Comment payer une facture avec Orange Money ou inwi money ?',
   ],
   ar: [
     'كيفاش نصيفط الفلوس فالمغرب مع أورنج موني؟',
     'كيفاش نخلص فورفي فليكسي مع إنوي موني؟',
-    'شحال مصاريف التحويل بين إنوي موني و إم تي كاش؟',
+    'كيفاش نخلص فاتورة مع أورنج موني ولا إنوي موني؟',
   ],
   arabizi: [
     'Kifach nsift flous f lmaghrib b Orange Money?',
     'Kifach nkhlles forfait Flexi b Inwi Money?',
-    'Ch7al frais dyal transfert bin Inwi Money w MT Cash?',
+    'Kifach nkhlles factoura b Orange Money wla inwi money?',
   ],
 }
 const welcomeCopy = {
@@ -69,36 +70,11 @@ function Icon({ name, className = 'size-4' }) {
     viewBox: '0 0 24 24',
   }
 
-  if (name === 'send') {
-    return (
-      <svg {...props}>
-        <path d="M12 19V5" />
-        <path d="m5 12 7-7 7 7" />
-      </svg>
-    )
-  }
-
   if (name === 'plus') {
     return (
       <svg {...props}>
         <path d="M12 5v14" />
         <path d="M5 12h14" />
-      </svg>
-    )
-  }
-
-  if (name === 'paperclip') {
-    return (
-      <svg {...props}>
-        <path d="m21.4 11.1-8.9 8.9a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5" />
-      </svg>
-    )
-  }
-
-  if (name === 'folder') {
-    return (
-      <svg {...props}>
-        <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
       </svg>
     )
   }
@@ -353,20 +329,48 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
         text={isStreaming ? streamedAnswer : result.answer}
       />
       {!abstained && <CitationList citations={result.citations} />}
-      {!isStreaming && (
-        <div className="listen-tools">
-          <button type="button" className="voice-btn" disabled={voice.micActive}
-            aria-pressed={Boolean(playback.phase)}
-            onClick={() => voice.listen(id, result.answer, language)}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              {playback.phase ? <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />
-                : <path d="M3 9h4l5-4v14l-5-4H3z M16 8q4 4 0 8 M19 5q7 7 0 14" />}
-            </svg>
-            {playback.phase === 'loading' ? 'Préparation… Annuler' : playback.phase ? 'Arrêter' : 'Écouter'}
-          </button>
-          {playback.error && <span className="upload-error" role="alert">{playback.error}</span>}
-        </div>
-      )}
+      {!isStreaming && (() => {
+        const listenLabel =
+          playback.phase === 'loading'
+            ? 'Annuler la lecture'
+            : playback.phase
+              ? 'Arrêter la lecture'
+              : 'Écouter'
+        return (
+          <div className="listen-tools">
+            <Tooltip.Provider delayDuration={250}>
+              <Tooltip.Root>
+                <Tooltip.Trigger asChild>
+                  <button
+                    type="button"
+                    className="voice-btn"
+                    data-phase={playback.phase || 'idle'}
+                    disabled={voice.micActive}
+                    aria-label={listenLabel}
+                    aria-pressed={Boolean(playback.phase)}
+                    onClick={() => voice.listen(id, result.answer, language)}
+                  >
+                    {playback.phase === 'loading' ? (
+                      <Loader2 aria-hidden="true" className="voice-btn__spinner" size={16} strokeWidth={1.9} />
+                    ) : playback.phase ? (
+                      <Square aria-hidden="true" fill="currentColor" size={12} strokeWidth={0} />
+                    ) : (
+                      <Volume2 aria-hidden="true" size={16} strokeWidth={1.85} />
+                    )}
+                  </button>
+                </Tooltip.Trigger>
+                <Tooltip.Portal>
+                  <Tooltip.Content className="composer-tooltip" side="bottom" sideOffset={6}>
+                    {listenLabel}
+                    <Tooltip.Arrow className="composer-tooltip__arrow" />
+                  </Tooltip.Content>
+                </Tooltip.Portal>
+              </Tooltip.Root>
+            </Tooltip.Provider>
+            {playback.error && <span className="upload-error" role="alert">{playback.error}</span>}
+          </div>
+        )
+      })()}
       <InspectionDetails result={result} />
     </article>
   )
@@ -584,6 +588,7 @@ function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           question: trimmedQuestion,
+          language: responseLanguage,
           top_k: 3,
           operator: 'auto',
           session_id: session?.session_id,
@@ -669,17 +674,6 @@ function App() {
     <>
       <GreetingPreloader greetings={supportGreetings} intervalMs={460} />
       <div className="app-shell" data-language={language}>
-        <div aria-hidden="true" className="app-background">
-          <CursorRingField
-            background="transparent"
-            density={220}
-            dotSize={400}
-            interactive={!prefersReducedMotion}
-            speed={prefersReducedMotion ? 12 : 26}
-            style={{ minWidth: 0, minHeight: 0, opacity: 0.48, pointerEvents: 'none' }}
-            key={prefersReducedMotion ? 'reduced-motion' : 'interactive'}
-          />
-        </div>
         <main className="workspace" id="main-content">
           {messages.length === 0 ? (
             <section
@@ -789,7 +783,6 @@ function App() {
           }}>
           <div className="composer-bar__inner">
             <div className="composer-controls">
-              <div className="operator-status">{operators.auto}</div>
               <div aria-label="Choisir la langue de l’interface et du microphone" className="lang-selector" role="group">
                 {[
                   { id: 'fr', label: 'FR' },
@@ -810,7 +803,7 @@ function App() {
                   </button>
                 ))}
               </div>
-              <span className="composer-controls__hint">Réponse dans la langue de votre question</span>
+              <span className="composer-controls__hint">Réponse selon la langue choisie ou détectée</span>
               {messages.length > 0 && (
                 <button
                   className="reset-btn"
