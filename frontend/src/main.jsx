@@ -1,16 +1,16 @@
-import { StrictMode, Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { StrictMode, cloneElement, isValidElement, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as Tooltip from '@radix-ui/react-tooltip'
-import { useReducedMotion } from 'framer-motion'
-import { Loader2, Square, Volume2 } from 'lucide-react'
+import ReactMarkdown from 'react-markdown'
+import { Check, Copy, Loader2, Square, Volume2 } from 'lucide-react'
 import './index.css'
 import { useVoice } from './useVoice'
 import { EyeTracker } from './components/EyeTracker'
+import { TextEffect } from '@/components/motion-primitives/text-effect'
 import GreetingPreloader from './components/ui/components-preloaders-greetings'
 import { ShiningText } from './components/ui/shining-text'
 import { PromptInputBox } from './components/ai-prompt-box'
 
-const ReactMarkdown = lazy(() => import('react-markdown'))
 const apiBase = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 const maxQuestionLength = 1000
 const supportGreetings = [
@@ -116,8 +116,81 @@ function sourceLink(value) {
   }
 }
 
-function AnswerText({ text, language, isStreaming = false }) {
+const REVEAL_SPEED = 30
+const SEGMENT_SPEED = 20
+const SEGMENT_STAGGER_S = 0.03 / REVEAL_SPEED
+
+function countSegments(text) {
+  return Array.from(String(text || '')).length
+}
+
+function animateInlineChildren(children, cursor) {
+  if (Array.isArray(children)) {
+    return children.map((child, idx) => (
+      <span key={idx} style={{ display: 'contents' }}>
+        {animateInlineChildren(child, cursor)}
+      </span>
+    ))
+  }
+  if (typeof children === 'string') {
+    const segments = countSegments(children)
+    if (!children.trim()) return children
+    const delay = cursor.count * SEGMENT_STAGGER_S
+    cursor.count += segments
+    return (
+      <TextEffect
+        as="span"
+        className="inline"
+        delay={delay}
+        per="char"
+        preset="fade"
+        speedReveal={REVEAL_SPEED}
+        speedSegment={SEGMENT_SPEED}
+      >
+        {children}
+      </TextEffect>
+    )
+  }
+  if (isValidElement(children) && children.props?.children !== undefined) {
+    return cloneElement(children, {
+      children: animateInlineChildren(children.props.children, cursor),
+    })
+  }
+  return children
+}
+
+const AnswerText = memo(function AnswerText({ text, language, isStreaming = false, onStreamComplete }) {
   const isArabic = language === 'ar'
+  // Lock reveal animation to true for the lifetime of a newly streamed message so
+  // switching isStreaming -> false never unmounts TextEffect mid-fade.
+  const [animateReveal] = useState(isStreaming)
+  const totalSegments = useMemo(() => countSegments(text), [text])
+  const cursor = useRef({ count: 0 })
+  cursor.current.count = 0
+
+  useEffect(() => {
+    if (!isStreaming) return
+    const revealMs = Math.ceil((totalSegments * SEGMENT_STAGGER_S + 0.3 / SEGMENT_SPEED) * 1000)
+    const timer = window.setTimeout(() => onStreamComplete?.(), Math.min(revealMs, 4500))
+    return () => window.clearTimeout(timer)
+  }, [isStreaming, onStreamComplete, totalSegments])
+
+  const components = useMemo(() => {
+    const wrapBlock = (Tag, props) => {
+      const { node: _node, children, ...rest } = props
+      if (!animateReveal) return <Tag dir="auto" {...rest}>{children}</Tag>
+      return <Tag dir="auto" {...rest}>{animateInlineChildren(children, cursor.current)}</Tag>
+    }
+
+    return {
+      p: (props) => wrapBlock('p', props),
+      li: (props) => wrapBlock('li', props),
+      h1: (props) => wrapBlock('h1', props),
+      h2: (props) => wrapBlock('h2', props),
+      h3: (props) => wrapBlock('h3', props),
+    }
+  }, [animateReveal])
+
   return (
     <div
       aria-busy={isStreaming}
@@ -125,24 +198,15 @@ function AnswerText({ text, language, isStreaming = false }) {
       dir={isArabic ? 'rtl' : 'auto'}
       lang={isArabic ? 'ar' : undefined}
     >
-      <Suspense fallback={<p aria-hidden="true" className="answer-body__loading" />}>
-        <ReactMarkdown
-          disallowedElements={['img']}
-          components={{
-            p: ({ node: _node, ...props }) => <p dir="auto" {...props} />,
-            li: ({ node: _node, ...props }) => <li dir="auto" {...props} />,
-            h1: ({ node: _node, ...props }) => <h1 dir="auto" {...props} />,
-            h2: ({ node: _node, ...props }) => <h2 dir="auto" {...props} />,
-            h3: ({ node: _node, ...props }) => <h3 dir="auto" {...props} />,
-          }}
-        >
-          {text}
-        </ReactMarkdown>
-      </Suspense>
-      {isStreaming && <span aria-hidden="true" className="streaming-cursor" />}
+      <ReactMarkdown
+        disallowedElements={['img']}
+        components={components}
+      >
+        {text}
+      </ReactMarkdown>
     </div>
   )
-}
+})
 
 function asArray(value) {
   return Array.isArray(value) ? value : []
@@ -267,28 +331,23 @@ function InspectionDetails({ result }) {
 function AssistantMessage({ result, isLatest, isStreaming, language, onStreamComplete, voice, id }) {
   const playback = voice.state.id === id ? voice.state : {}
   const abstained = Boolean(result.abstained)
-  const [streamedAnswer, setStreamedAnswer] = useState('')
+  const [copied, setCopied] = useState(false)
+  const copyTimerRef = useRef(0)
   const citedOperators = [...new Set(asArray(result.citations).map((citation) => citation.operator).filter(Boolean))]
 
-  useEffect(() => {
-    if (!isStreaming) return
+  useEffect(() => () => window.clearTimeout(copyTimerRef.current), [])
 
-    const characters = Array.from(result.answer)
-    const chunkSize = Math.max(1, Math.ceil(characters.length / 160))
-    let visibleLength = 0
-
-    const intervalId = window.setInterval(() => {
-      visibleLength = Math.min(visibleLength + chunkSize, characters.length)
-      setStreamedAnswer(characters.slice(0, visibleLength).join(''))
-
-      if (visibleLength >= characters.length) {
-        window.clearInterval(intervalId)
-        onStreamComplete()
-      }
-    }, 24)
-
-    return () => window.clearInterval(intervalId)
-  }, [isStreaming, onStreamComplete, result.answer])
+  async function handleCopy() {
+    if (!navigator.clipboard?.writeText || !result.answer) return
+    try {
+      await navigator.clipboard.writeText(result.answer)
+      setCopied(true)
+      window.clearTimeout(copyTimerRef.current)
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      setCopied(false)
+    }
+  }
 
   return (
     <article className="msg-assistant">
@@ -305,28 +364,33 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
           </span>
           <span>SupportIQ</span>
         </div>
-        {result.detected_operators?.length > 0 && (
-          <span className="detected">Détecté : {asArray(result.detected_operators).map(id => operators[id]).join(' · ')}</span>
-        )}
-        <span
-          className={`status-text ${
-            abstained ? 'status-text--abstained' : 'status-text--grounded'
-          }`}
-        >
-          {abstained ? 'Hors documentation' : 'Sourcé'}
-        </span>
+        <div className="msg-assistant__meta">
+          {result.detected_operators?.length > 0 && (
+            <span className="detected">Détecté : {asArray(result.detected_operators).map(op => operators[op] || op).join(' · ')}</span>
+          )}
+          <span
+            className={`status-text ${
+              abstained ? 'status-text--abstained' : 'status-text--grounded'
+            }`}
+          >
+            {abstained ? 'Hors documentation' : 'Sourcé'}
+          </span>
+        </div>
       </div>
       {citedOperators.length > 0 && (
         <div className="operator-badges" aria-label="Opérateurs des sources">
           {citedOperators.map((operator) => (
-            <span className="operator-badge" key={operator}>{operators[operator]}</span>
+            <span className="operator-badge" data-operator={operator} key={operator}>
+              {operators[operator] || operator}
+            </span>
           ))}
         </div>
       )}
       <AnswerText
         isStreaming={isStreaming}
         language={language}
-        text={isStreaming ? streamedAnswer : result.answer}
+        onStreamComplete={onStreamComplete}
+        text={result.answer}
       />
       {!abstained && <CitationList citations={result.citations} />}
       {!isStreaming && (() => {
@@ -336,9 +400,30 @@ function AssistantMessage({ result, isLatest, isStreaming, language, onStreamCom
             : playback.phase
               ? 'Arrêter la lecture'
               : 'Écouter'
+        const copyLabel = copied ? 'Copié !' : 'Copier la réponse'
         return (
           <div className="listen-tools">
             <Tooltip.Provider delayDuration={250}>
+              <Tooltip.Root>
+                <Tooltip.Trigger asChild>
+                  <button
+                    type="button"
+                    className={`voice-btn${copied ? ' is-copied' : ''}`}
+                    aria-label={copyLabel}
+                    onClick={() => void handleCopy()}
+                  >
+                    {copied
+                      ? <Check aria-hidden="true" size={15} strokeWidth={2.1} />
+                      : <Copy aria-hidden="true" size={15} strokeWidth={1.85} />}
+                  </button>
+                </Tooltip.Trigger>
+                <Tooltip.Portal>
+                  <Tooltip.Content className="composer-tooltip" side="bottom" sideOffset={6}>
+                    {copyLabel}
+                    <Tooltip.Arrow className="composer-tooltip__arrow" />
+                  </Tooltip.Content>
+                </Tooltip.Portal>
+              </Tooltip.Root>
               <Tooltip.Root>
                 <Tooltip.Trigger asChild>
                   <button
@@ -402,9 +487,11 @@ function App() {
     }
   }
 
-  useEffect(() => () => {
-    for (const url of attachmentPreviewUrls.current) URL.revokeObjectURL(url)
-    attachmentPreviewUrls.current.clear()
+  useEffect(() => {
+    return () => {
+      for (const url of attachmentPreviewUrls.current) URL.revokeObjectURL(url)
+      attachmentPreviewUrls.current.clear()
+    }
   }, [])
 
   useEffect(() => {
@@ -508,7 +595,6 @@ function App() {
   const threadRef = useRef(null)
   const followOutputRef = useRef(true)
   const messageId = useRef(0)
-  const prefersReducedMotion = useReducedMotion()
   const handleStreamComplete = useCallback(() => setStreamingMessageId(null), [])
 
   useEffect(() => {

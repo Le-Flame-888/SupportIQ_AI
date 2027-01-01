@@ -84,6 +84,11 @@ class LanguageTests(unittest.TestCase):
         for fields, wrong, right in [
             ({}, "L plafond هو 4 000 DH", "L plafond howa 4 000 DH"),
             ({"language": "ar"}, "السقف 4 000 DH\n- Paliers disponibles", "السقف 4 000 DH"),
+            (
+                {"language": "ar"},
+                "T9dar diri depu f point de vente agree MT Cash w SMS kay أكدي.",
+                "تقدر دير الإيداع في نقطة بيع معتمدة MT Cash.",
+            ),
         ]:
             self.generate.reset_mock()
             self.generate.side_effect = [reply(wrong), reply(right)]

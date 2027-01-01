@@ -5,6 +5,29 @@ import path from "path"
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
+          if (
+            id.includes('framer-motion') ||
+            id.includes('motion-dom') ||
+            id.includes('motion-utils') ||
+            id.includes('/motion/') ||
+            id.includes('\\motion\\') ||
+            id.includes('gsap')
+          ) {
+            return 'motion'
+          }
+          if (id.includes('lucide-react') || id.includes('@radix-ui')) return 'ui-vendor'
+          if (id.includes('/react/') || id.includes('\\react\\') || id.includes('react-dom') || id.includes('scheduler')) {
+            return 'react-vendor'
+          }
+        },
+      },
+    },
+  },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },

@@ -252,12 +252,17 @@ def _wrong_script(text: str, language: ResponseLanguage | None) -> bool:
     if language == "arabizi":
         return bool(re.search(r"[\u0621-\u064a]", text))
     if language == "ar":
-        # Allow Latin brand names, units and short labels inside Arabic prose.
-        return any(
+        # Allow Latin brand names, units and short labels inside Arabic prose,
+        # while catching Latin-only lines or predominantly Arabizi replies with a token Arabic word.
+        if any(
             not re.search(r"[\u0621-\u064a]", line)
             and len(re.findall(r"[A-Za-zÀ-ÿ]{3,}", line)) >= 2
             for line in text.splitlines()
-        )
+        ):
+            return True
+        arabic_chars = len(re.findall(r"[\u0621-\u064a]", text))
+        latin_chars = len(re.findall(r"[A-Za-zÀ-ÿ]", text))
+        return latin_chars >= 20 and latin_chars > arabic_chars
     return False
 
 
