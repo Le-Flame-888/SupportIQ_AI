@@ -31,11 +31,17 @@ app.add_middleware(
 )
 
 
+class HistoryMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1, max_length=2000)
+
+
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=1000)
     language: ResponseLanguage | None = Field(
         default=None, description="Response language. Omit to follow the question."
     )
+    history: list[HistoryMessage] = Field(default_factory=list, max_length=12)
     session_id: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_-]{43}$")
     operator: OperatorFilter = "auto"
     top_k: int = Field(default=3, ge=1, le=10)
@@ -97,6 +103,7 @@ def ask_question(payload: AskRequest):
         out = generate_answer(
             question=payload.question, top_k=payload.top_k,
             operator=payload.operator,
+            history=[item.model_dump() for item in payload.history],
             session_chunks=uploads_for_request, language=payload.language,
         )
     except Exception:
@@ -106,7 +113,10 @@ def ask_question(payload: AskRequest):
     citations = [CitationItem(**cite) for cite in out["citations"]]
 
     auto = payload.operator in AUTO_MODES
-    detected = detect_operators(payload.question) if auto else ()
+    if auto:
+        detected = tuple(out["detected_operators"]) if "detected_operators" in out else detect_operators(payload.question)
+    else:
+        detected = ()
     return AskResponse(
         operator_mode="auto" if auto else "manual",
         detected_operators=list(detected),

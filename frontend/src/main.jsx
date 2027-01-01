@@ -570,6 +570,15 @@ function App() {
     if (!trimmedQuestion || loading || busy) return
     const responseLanguage = detectMessageLanguage(trimmedQuestion, language)
 
+    const priorMessages = addUserMessage ? messages : messages.slice(0, -1)
+    const history = priorMessages
+      .map((item) => ({
+        role: item.role,
+        content: (item.role === 'user' ? item.text : item.result?.answer || '').trim().slice(0, 1500),
+      }))
+      .filter((item) => item.content.length > 0)
+      .slice(-6)
+
     voice.stop()
     setError(null)
     followOutputRef.current = true
@@ -589,6 +598,7 @@ function App() {
         body: JSON.stringify({
           question: trimmedQuestion,
           language: responseLanguage,
+          history,
           top_k: 3,
           operator: 'auto',
           session_id: session?.session_id,
